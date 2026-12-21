@@ -85,7 +85,7 @@ A teljes működő kód és a részletes leírás ezen fájl mellett található
   statikus könyvtárat (hosztolt, ezen a gépen lefordítva és lefuttatva).
 - [`rust_calls_c/`](rust_calls_c) — bare-metal `no_std` Rust firmware hív
   egy C könyvtárat egy Cortex-M4-en, QEMU alatt elindítva és ellenőrizve.
-- [`README.md`](README.md) — a teljes memóriaelrendezés-összehasonlítás,
+- [`README.md`](Documentation/README.md) — a teljes memóriaelrendezés-összehasonlítás,
   a build lépések mindkét irányhoz, valamint a méret/komplexitás
   összehasonlítás részletesen. Ez teljes egészében a Claude code generált dokumentációja.
 

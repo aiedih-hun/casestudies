@@ -216,7 +216,7 @@ Extract the ZIP, open the project directory in a terminal and execute:
 docker compose up --build
 
 
-Open [http://localhost:8501](http://localhost:8501?utm_source=chatgpt.com).
+Open [http://localhost:8501](http://localhost:8501).
 
 Option 2 — VS Code
 

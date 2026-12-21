@@ -59,7 +59,7 @@ Elkészült az Enkóder labor weboldal, jelenleg privát hozzáféréssel.
 - Léptethető inkrementszámláló és forgásirányváltás.
 - Kétféle sebességmérés, hibabecslés és bitszámítás.
 - A 7/3–7/4. feladat gyakorlása ellenőrzéssel, levezetéssel és új adatsorokkal.
-[Offline változat letöltése](outputs/enkoder-labor.html) — böngészőben megnyitható, telepítés nélkül.
+[Offline változat letöltése](Site/enkoder-site.html) — böngészőben megnyitható, telepítés nélkül.
 [...]
 ```
 

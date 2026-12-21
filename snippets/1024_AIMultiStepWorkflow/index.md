@@ -79,8 +79,6 @@ A vizsgált adatnak természetesen vannak korlátai is: egyetlen év adatairól 
 
 ![A Reveal.js-prezentáció egy diája](image/slide_hourly.png "Reveal.js-dia")
 
-A generált PDF-jelentés itt érhető el: [`report.pdf`](report.pdf)
-
 A Reveal.js-prezentáció a `slides/index.html` megnyitásával futtatható helyben, internetkapcsolat nélkül is.
 
 ## Tapasztalatok

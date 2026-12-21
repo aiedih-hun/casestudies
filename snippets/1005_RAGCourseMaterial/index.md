@@ -96,7 +96,7 @@ Awesome, just a few feedbacks about the returned ipynb file:
 4. Extract Tests to separate sections under code
 5. Make hints less obvious. Do not tell the exact solution code
 6. Remove all parts under "## 📊 Production Best Practices" line (including this one)
-7. Add an 4. exercise that builds an interactive QA interface with CLI or Streamlit
+7. Add a fourth exercise that builds an interactive QA interface with CLI or Streamlit
 ```
 
 ### A kérdések és szerkesztések szétválasztása
