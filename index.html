@@ -1,0 +1,46 @@
+---
+layout: default
+codename: Index
+title: Index
+tags: snippets skipfromindex
+authors: Csorba Kristóf
+---
+
+<div class="home">
+
+  {% assign skippedTags = 'afhf skipfromindex' %}
+  {% assign skippedPageTag = 'skipfromindex' %}
+
+  {% capture allTags %}
+  {% for p in site.pages %} {% for t in p.tags %} {{t}} {% endfor %} {% endfor %}
+  {% endcapture %}
+  {% assign allTagsArrayWithDuplicates = allTags | split : ' ' | sort %}
+
+  {% assign prev = "" %}
+  {% capture allTags %}
+  {% for t in allTagsArrayWithDuplicates %}
+    {% if prev != t %} {% unless skippedTags contains t %} {{t}} {% endunless %} {% endif %}
+    {% assign prev = t %}
+  {% endfor %}
+  {% endcapture %}
+  {% assign allTagsArray = allTags | split : ' ' | sort %}
+
+  <p style="border:3px; border-style:solid; border-color:#000000; padding: 1em;">Minden címke:
+    {% for t in allTagsArray %} <a href="#{{t}}">{{t}}</a> {% endfor %}</p>
+
+{% for tag in allTagsArray %}
+  <h2 style="border:3px; border-style:solid; border-color:#000000; padding: 0.2em; margin-top: 0.5em; margin-bottom: 0.3em;" id="{{tag}}">{{tag}}</h2>
+  <ul style="margin-top: 0;">
+  {% for page in site.pages %}
+    {% if page.tags contains tag %}
+    {% unless page.tags contains skippedPageTag %}
+    <li>
+      <a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a> <small>{{page.tags}} ({{page.authors}})</small>
+    </li>
+    {% endunless %}
+    {% endif %}
+  {% endfor %}
+  </ul>
+{% endfor %}
+
+</div>
