@@ -1,46 +1,43 @@
 ---
 layout: default
 codename: Index
-title: Index
+title: AI esettanulmányok
 tags: snippets skipfromindex
 authors: Csorba Kristóf
 ---
 
 <div class="home">
+  <section class="catalogue-intro" id="case-studies">
+    <p class="section-kicker">AI EDIH · TUDÁSTÁR</p>
+    <h2>AI esettanulmányok</h2>
+    <p>Fedezd fel, hogyan segíti a mesterséges intelligencia a mindennapi munkát, a tanulást és az innovációt.</p>
+  </section>
 
-  {% assign skippedTags = 'afhf skipfromindex' %}
-  {% assign skippedPageTag = 'skipfromindex' %}
-
-  {% capture allTags %}
-  {% for p in site.pages %} {% for t in p.tags %} {{t}} {% endfor %} {% endfor %}
-  {% endcapture %}
-  {% assign allTagsArrayWithDuplicates = allTags | split : ' ' | sort %}
-
-  {% assign prev = "" %}
-  {% capture allTags %}
-  {% for t in allTagsArrayWithDuplicates %}
-    {% if prev != t %} {% unless skippedTags contains t %} {{t}} {% endunless %} {% endif %}
-    {% assign prev = t %}
-  {% endfor %}
-  {% endcapture %}
-  {% assign allTagsArray = allTags | split : ' ' | sort %}
-
-  <p style="border:3px; border-style:solid; border-color:#000000; padding: 1em;">Minden címke:
-    {% for t in allTagsArray %} <a href="#{{t}}">{{t}}</a> {% endfor %}</p>
-
-{% for tag in allTagsArray %}
-  <h2 style="border:3px; border-style:solid; border-color:#000000; padding: 0.2em; margin-top: 0.5em; margin-bottom: 0.3em;" id="{{tag}}">{{tag}}</h2>
-  <ul style="margin-top: 0;">
-  {% for page in site.pages %}
-    {% if page.tags contains tag %}
-    {% unless page.tags contains skippedPageTag %}
-    <li>
-      <a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a> <small>{{page.tags}} ({{page.authors}})</small>
-    </li>
-    {% endunless %}
-    {% endif %}
-  {% endfor %}
-  </ul>
-{% endfor %}
-
+  <div class="case-study-grid">
+    {% assign sortedPages = site.pages | sort: "title" %}
+    {% for page in sortedPages %}
+      {% if page.tags contains 'mieset' %}
+        {% unless page.tags contains 'skipfromindex' %}
+          {% assign pageAuthors = page.authors | default: page.author %}
+          <article class="case-study-card">
+            <a class="case-study-title" href="{{ page.url | prepend: site.baseurl }}">
+              <span class="case-study-code">{% if page.codename %}{{ page.codename }}{% else %}AI ESETTANULMÁNY{% endif %}</span>
+              <h3>{{ page.title }}</h3>
+              <span class="case-study-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="case-study-details">
+              {% if pageAuthors %}<p class="case-study-author">{{ pageAuthors }}</p>{% endif %}
+              <div class="case-study-tags">
+                {% for tag in page.tags %}
+                  {% unless tag == 'snippets' or tag == 'mieset' or tag == 'skipfromindex' %}
+                    <span>{{ tag }}</span>
+                  {% endunless %}
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+  </div>
 </div>

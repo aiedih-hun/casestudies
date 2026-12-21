@@ -2,33 +2,47 @@
 ---
 
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="hu">
   <head>
     <meta charset="UTF-8">
-    <title>Snippets (BME AUT)</title>
+    <meta name="description" content="AI EDIH Hungary esettanulmányok: gyakorlati példák a mesterséges intelligencia alkalmazására.">
+    <meta name="theme-color" content="#171321">
+    <title>{{ page.title }} | AI EDIH Hungary</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="{{site.baseurl}}/stylesheets/normalize.css" media="screen">
-    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,700' rel='stylesheet' type='text/css'>
-    <link rel="stylesheet" type="text/css" href="{{site.baseurl}}/stylesheets/stylesheet.css" media="screen">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{site.baseurl}}/stylesheets/github-light.css" media="screen">
+    <link rel="stylesheet" type="text/css" href="{{site.baseurl}}/stylesheets/stylesheet.css" media="screen">
   </head>
   <body>
     <section class="page-header">
-      <h1 class="project-name">Snippets</h1>
-      <h2 class="project-tagline">Példákon keresztül mindenféléről</h2>
-      <a href="{{site.baseurl}}/index.html" class="btn">Kezdőlap</a>
-      <a href="{{site.baseurl}}/mieset.html" class="btn">MI Esettanulmányok</a>
-      <a href="{{site.baseurl}}/alkfejl.html" class="btn">Alkalmazásfejlesztés</a>
-      <a href="{{site.baseurl}}/fullList.html" class="btn">Kódnévvel</a>
-      <a href="https://github.com/bmeaut/snippets" class="btn">GitHub oldal</a>
+      <div class="header-inner">
+        <div class="brand-row">
+          <a class="brand" href="{{site.baseurl}}/index.html" aria-label="AI EDIH Hungary – esettanulmányok">
+            <img src="{{site.baseurl}}/assets/aiedih-logo.png" alt="AI EDIH Hungary">
+          </a>
+          <nav class="site-nav" aria-label="Fő navigáció">
+            <a href="{{site.baseurl}}/index.html#case-studies">Esettanulmányok</a>
+            <a href="{{site.baseurl}}/fullList.html">Kódnévvel</a>
+            <a href="https://github.com/bmeaut/snippets">GitHub</a>
+          </nav>
+        </div>
+        <div class="header-copy">
+          <p class="eyebrow"><span></span> AI EDIH HUNGARY · GYAKORLATI PÉLDÁK</p>
+          <h1 class="project-name">Mesterséges intelligencia a gyakorlatban</h1>
+          <p class="project-tagline">Válogatott esettanulmányok valódi projektekről és AI-megoldásokról.</p>
+        </div>
+      </div>
     </section>
 
-<section class="main-content">
-{{ content }}
+    <main class="main-content">
+      {{ content }}
 
-<footer class="site-footer">
-  <p>Szerző: {{ page.authors }}</p>
-</footer>
-</section>
-</body>
+      <footer class="site-footer">
+        {% assign pageAuthors = page.authors | default: page.author %}
+        {% if pageAuthors %}<p>Szerző: {{ pageAuthors }}</p>{% endif %}
+        <p>AI EDIH Hungary · Esettanulmányok</p>
+      </footer>
+    </main>
+  </body>
 </html>
