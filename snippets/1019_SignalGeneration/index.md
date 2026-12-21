@@ -39,10 +39,11 @@ The results obtained are developed and gathered in a runnable Jupyter notebook f
 1. Navigate to the [Jupyter.org](https://jupyter.org/) web page, scroll down to where you can find "Jupyter Notebook: The Classic Notebook Interface" and click "Try it in your browser".  
 2. This will open up another page, where you can click on the "Jupyter Notebook" under the "Applications" section.  
 3. After clicking on it, an introduction notebook file from Jupyter will be visible now. Navigate to "File" in the top left corner and click "Open...".  
-4. After the list of Files open in a new page, you can upload the "signals.ipnyb" file from the top right corner, using the "Upload" button.  
+4. After the list of Files open in a new page, you can upload the "signals.ipynb" file from the top right corner, using the "Upload" button.
 5. After opening the file, make sure to select the "Python 3.13 (XPython)" kernel and press "Select".  
 6. Each "cell" in the notebook has a short description that you can read beforehand to briefly understand what to expect as an output. After reading, you can run the cell by clicking on the code cell under the description and pressing the play button at the top of the page in the hot bar.  
-7. Note that the last two cells gather all the functionality (generation, plotting and exporting of 3 distinct signals) of the previous ones into an interactive UI. The last cell contains a refined UI implementation based on the previous cell. There you can configure parameters for each signal, generate it, and export it into a CSV file with a configurable filename. The exported CSV file can be found in the same directory where you uploaded the "signals.ipynb" file.  
+7. Note that the last two cells gather all the functionality (generation, plotting and exporting of 3 distinct signals) of the previous ones into an interactive UI. The last cell contains a refined UI implementation based on the previous cell. There you can configure parameters for each signal, generate it, and export it into a CSV file with a configurable filename. The exported CSV file can be found in the same directory where you uploaded the "signals.ipynb" file.
+
 ---
 ## Workflow Details
 To make the outputs of the AI model more deterministic, I chose to start the session with a prompt that includes context on what the task is and simple ground rules for the model on how to proceed throughout developing the project. 
@@ -67,13 +68,12 @@ The model responded – after 27 seconds – with a structured list of clarifyin
 5. **Domain focus** (what field I want to explore): The options given were audio/acoustics, software-defined radio, biomedical signals, vibration analysis, or other fields.  
 The model here is attempting to extract the specifications of the project to handle this complex task. 
 #### ***User***
-```
-1. I was mainly thinking, simulate real world signals, by adding noise and some bias to them. We can also create them for test signals. I am open to suggestions to make things more practical.
-2. For example, we can start with a basic sine wave, then sensor measurement signals, then ECG signals
-3. Plotting + CSV export would be good. (You can suggest otherwise)
-4. I was initially thinking that Numpy and Matplotlib would be good. Jupyter notebook is a good environment for others to be able to run blocks of the code.
-5. It is a short multi-domain project.
-```
+
+    1. I was mainly thinking, simulate real world signals, by adding noise and some bias to them. We can also create them for test signals. I am open to suggestions to make things more practical.
+    2. For example, we can start with a basic sine wave, then sensor measurement signals, then ECG signals
+    3. Plotting + CSV export would be good. (You can suggest otherwise)
+    4. I was initially thinking that Numpy and Matplotlib would be good. Jupyter notebook is a good environment for others to be able to run blocks of the code.
+    5. It is a short multi-domain project.
 
 ### Outlining, Planning and Implementing the Scripts
 From this point, the model followed an identical structure to develop each of the signal generation scripts. The general structure followed by the model was composed of a proposed plan, questions before proceeding, and after it received the answers, it created a short Markdown cell which included a description of the script and then a Code cell which included the runnable script itself, and then it ended by stating the expected output and a checkpoint to make sure whether what was generated was up to my expectation. The model only moved on to the next signal task if I prompted it to do so. The detailed structure composition can also be visualized as follows:
