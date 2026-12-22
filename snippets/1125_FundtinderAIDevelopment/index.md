@@ -1,10 +1,12 @@
 ---
 layout: default
 codename: FundtinderAIDevelopment
-title: Befektetőket és projektötletgazdákat összekötő alkalmazásfejlesztés támogatása AI-al
+title: Befektetőket és projektötletgazdákat összekötő alkalmazásfejlesztés támogatása AI-val
 tags: snippets mieset
 authors: Somogyi Norbert
 ---
+
+# Befektetőket és projektötletgazdákat összekötő alkalmazásfejlesztés támogatása AI-val
 
 ## A feladat
 
