@@ -38,7 +38,7 @@ A forráskód és a mért adatok:
 - A modellnevek gyorsan változnak: `gemini-2.5-flash` néhány hónap alatt "no longer
   available to new users" lett. A legmegbízhatóbb forrás maga az API hibaüzenete
   (megmondja a jelenleg ajánlott modellt), illetve a `GET /v1beta/models` lista
-  endpoint. Hardvode-olni nem ajánlott modell neveket ebből fakadóan.
+  endpoint. Hardcode-olni nem ajánlott modell neveket ebből fakadóan.
 - A free tier kvóták modellenként nagyon eltérőek, és nem feltétlenül csak
   percenkéntiek: a zászlóshajó `gemini-3.8-flash` napi 20 darab kérésre volt
   limitálva, míg a `gemini-3.5-flash-lite` sokkal nagyobb napi kerettel rendelkezett. Case

@@ -67,7 +67,7 @@ Az adatok elmentése után rátértem a másik ágra, vagyis amikor nem config e
 Generate the word document without utilizing any subscribtion-based API. Use a Function node and solve the generation in JavaScript if neccessary.
 ```
 
-Ez egy rendkívül hosszú beszélgetéssé nőte ki magát a ChatGPT-vel, ugyanis több, továbbra sem ingyenes alternatívát is javasolt, majd olyan node-okat említett amik már nem léteznek, vagy soha nem is voltak. Ezután megpróbálta JavaScript-ben megoldani a feladatot. Ez elsőre sikeresnek is tűnt, de tesztelés során kiderült, hogy az n8n nem engedélyezi külső Node modulok import-ját a Function node-okban (és más nodeban sem). Miután ezt közöltem vele, az MI azt javasolta, hogy töltsem le én magam a szükséges Node modult a docker konténerbe, amiben a workflow fut, így jutottunk a következő problémához: hogyan is tehetem ezt meg egy Docker Desktop-ban generált konténerrel?
+Ez egy rendkívül hosszú beszélgetéssé nőtte ki magát a ChatGPT-vel, ugyanis több, továbbra sem ingyenes alternatívát is javasolt, majd olyan node-okat említett amik már nem léteznek, vagy soha nem is voltak. Ezután megpróbálta JavaScript-ben megoldani a feladatot. Ez elsőre sikeresnek is tűnt, de tesztelés során kiderült, hogy az n8n nem engedélyezi külső Node modulok import-ját a Function node-okban (és más nodeban sem). Miután ezt közöltem vele, az MI azt javasolta, hogy töltsem le én magam a szükséges Node modult a docker konténerbe, amiben a workflow fut, így jutottunk a következő problémához: hogyan is tehetem ezt meg egy Docker Desktop-ban generált konténerrel?
 
 ### Kitérő: saját Docker környezet létrehozása
 
@@ -122,7 +122,7 @@ A válaszban több pontos debug tervet kaptam:
 
 ### Workflow refactor
 
-Miután kiderült, hogy a static storage nem alkalmas a céljaimra, kézenfekvő volt, hogy a Config Excel fájlt egyáltalán ne is emailben küldjem a workflow-ba, hanem egyszerűen betegyem a Word dokumentumot generáló noda app mappájába.
+Miután kiderült, hogy a static storage nem alkalmas a céljaimra, kézenfekvő volt, hogy a Config Excel fájlt egyáltalán ne is emailben küldjem a workflow-ba, hanem egyszerűen betegyem a Word dokumentumot generáló node app mappájába.
 
 ```
 Modify the nodeapp so that it retrieves the students' data from an Excel file within its folder.

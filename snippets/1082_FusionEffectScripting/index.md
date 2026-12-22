@@ -12,10 +12,10 @@ authors: Hartmann Ábel
 
 ## Motiváció 
 
-A DaVinci Resolve videó utómunka szoftver előnyös tulajdonságai közé tartozik, hogy az egyébként is gazdag, beépített effect könyvtárából bármiylen effectet tetszőleges végrehajtási struktúrába szervezhetünk, gráf képében.
+A DaVinci Resolve videó utómunka szoftver előnyös tulajdonságai közé tartozik, hogy az egyébként is gazdag, beépített effect könyvtárából bármilyen effectet tetszőleges végrehajtási struktúrába szervezhetünk, gráf képében.
 A több effectből felépített szerkezeteket csoportokba rendezhetjük, de akár macrot is létrehozhatunk belőlük, ekkor saját képünkre szabhatjuk, hogy milyen beállításokhoz legyen hozzáférésünk a macron keresztül.
 Az egyszerű effecteket tartalmazó gyári könyvtárból a legtöbb komplex effect felépíthető, de előfordulhat, hogy ez sem elegendő vagy csak egyszerűen képtelenek vagyunk ezen előre gyártott komponensek segítségével megoldani a feladatot.
-A DaVinci Resolve lehetőséget nyújt arra, hogy a Fusion effect könyvtárat saját elemekkel bővítsük, amelyeket lua scriptekkel valósíthatunk meg, hasonlóan ahhoz, ahogyan a szoftver egyéb nézeteiben írhatunk python sripteket több szerkesztési művelet összevonására akár.
+A DaVinci Resolve lehetőséget nyújt arra, hogy a Fusion effect könyvtárat saját elemekkel bővítsük, amelyeket lua scriptekkel valósíthatunk meg, hasonlóan ahhoz, ahogyan a szoftver egyéb nézeteiben írhatunk python scripteket több szerkesztési művelet összevonására akár.
 Korábban voltak már próbálkozásaim hasonló scriptek írására, de nem igazán jártam sikerrel, és a hagyományos programozási módszerek sokkal több energia befektetést igényeltek volna, mint amennyi idő alatt a beépített komponensek segítségével megoldottam a volna a problémát.
 Az AI eszközök segíthetnek ezen a problémám, így itt az ideje újra próbálkozni.
 
@@ -40,7 +40,7 @@ A fejlesztői dokumentációk közül, a nem elavult, hiteles verziók legegysze
 
 ### *Eszközválasztás, előkészítés*
 
-A tökéletes, működő megoldás önmagában nem elegendő szempont. A DaVinci Resolve mellett eleve szól a nagy képességű ingyenes verziója, a kompakt, jól rendezhető layoutja és a workflowja maga. Ahhoz, hogy értelme legyen scripteket készíteni hozzá, azoknak valóban gyorsítaniuk kell a munkát, és nem igényelhet bonyolult promtokat és speciális tudást, gyorsan és egyszerűen kell tudnunk generálni őket, lehetőleg ingyen.
+A tökéletes, működő megoldás önmagában nem elegendő szempont. A DaVinci Resolve mellett eleve szól a nagy képességű ingyenes verziója, a kompakt, jól rendezhető layoutja és a workflowja maga. Ahhoz, hogy értelme legyen scripteket készíteni hozzá, azoknak valóban gyorsítaniuk kell a munkát, és nem igényelhet bonyolult promptokat és speciális tudást, gyorsan és egyszerűen kell tudnunk generálni őket, lehetőleg ingyen.
 A fentebb részletezett problémák alapján az világos, hogy olyan AI eszközre van szükség, amelyet a hiteles Fusion scripting dokumentáció irányába tudunk kényszeríteni. Egyszerű, speciális tudást nem igénylő, bárki számára ingyen elérhető szolgáltatás gyanánt a Google Gemini Notebook (Notebook LM) alkalmazását választottam, a példa fejlesztés ennek segítségével kerül bemutatásra.
 
 Az eszköz kifejezetten jegyzet feldolgozásra optimalizált, így bármely, az adott sessionbe feltöltött dokumentum erős prioritást élvez a megoldások keresésében. 

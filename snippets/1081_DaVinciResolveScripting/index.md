@@ -31,7 +31,7 @@ A DaVinci Resolve alapvetően egy jól használható, elterjedt szoftver, érdem
 Van például két olyan apró tevékenység ezzel kapcsolatban, amely teljesen feleslegesen vesz el időt:
 
 1. A nem sorban beillesztett fileok sorrendbe helyezése kézzel.
-2. A törölt felvételek/részletek után maradt üres rések a timelineon, amelyek miatt időnként sokat kéne oldalra görgetni, ezért össze szoktam húzni őket, megszűntetve a réseket, hogy tömörebben helyezkedjenek el.
+2. A törölt felvételek/részletek után maradt üres rések a timelineon, amelyek miatt időnként sokat kéne oldalra görgetni, ezért össze szoktam húzni őket, megszüntetve a réseket, hogy tömörebben helyezkedjenek el.
 
 
 ## Script fejlesztés AI eszköz segítségével
@@ -44,7 +44,7 @@ Azt is érdemes kiemelni, hogy a felhasználói tudás a gyakorlatban tutorial v
 
 ### *Eszközválasztás, előkészítés*
 
-A tökéletes, működő megoldás önmagában nem elegendő szempont. A DaVinci Resolve mellett eleve szól a nagy képességű ingyenes verziója, a kompakt, jól rendezhető layoutja és a workflowja maga. Ahhoz, hogy értelme legyen scripteket készíteni hozzá, azoknak valóban gyorsítaniuk kell a munkát, és nem igényelhet bonyolult promtokat és speciális tudást, gyorsan és egyszerűen kell tudnunk generálni őket, lehetőleg ingyen.
+A tökéletes, működő megoldás önmagában nem elegendő szempont. A DaVinci Resolve mellett eleve szól a nagy képességű ingyenes verziója, a kompakt, jól rendezhető layoutja és a workflowja maga. Ahhoz, hogy értelme legyen scripteket készíteni hozzá, azoknak valóban gyorsítaniuk kell a munkát, és nem igényelhet bonyolult promptokat és speciális tudást, gyorsan és egyszerűen kell tudnunk generálni őket, lehetőleg ingyen.
 A fentebb részletezett problémák alapján az világos, hogy olyan AI eszközre van szükség, amelyet a hiteles dokumentációk irányába tudunk kényszeríteni. Egyszerű, speciális tudást nem igénylő, bárki számára ingyen elérhető szolgáltatás gyanánt a Google Gemini Notebook (Notebook LM) alkalmazását választottam, a példa fejlesztés ennek segítségével kerül bemutatásra.
 
 Az eszköz kifejezetten jegyzet feldolgozásra optimalizált, így bármely, az adott sessionbe feltöltött dokumentum erős prioritást élvez a megoldások keresésében. 
@@ -86,7 +86,7 @@ Copy your SortTimelineClips.py file into this Edit folder
 A telepítési ajánlásokat követve, a saját script megjelent a DaVinci Resolveon belül, és könnyedén hozzáköthettem egy szabad billentyűkombinációhoz.
 
 Négy, tesztként használt clipet véletlenszerűen beillesztettem egy új Timelinera:
-![Véletlenyszerűen a Timelinera illesztett clipek](image/dvrscript_1.PNG){: width="1080"}
+![Véletlenszerűen a Timelinera illesztett clipek](image/dvrscript_1.PNG){: width="1080"}
 Ezután a saját scripthez kötött billentyűkombináció segítségével meghívtam a rendezést.
 ![Clipek az első rendezési teszt után](image/dvrscript_2.PNG){: width="1080"}
 
@@ -103,7 +103,7 @@ Refine the script in order to clear out all parts of original clip insertions fr
 MI:
 Visszaadta a script egy javított változatát, amely az eredeti, sorba nem rendezett clipek linkelt audio részét is törli, illetve azok kezdő timecodától kezdve illeszti be az új rendezett clip készletet.
 
-A script futtatása azonban nem végezte el a feladatot a tesztelés során. A DaVini Resolve rendelkezik beépített Console alkalmazással, amelyet megnyitva megtekinthetjük az error logot. Ennek tartalmát átadtam az AI számára.
+A script futtatása azonban nem végezte el a feladatot a tesztelés során. A DaVinci Resolve rendelkezik beépített Console alkalmazással, amelyet megnyitva megtekinthetjük az error logot. Ennek tartalmát átadtam az AI számára.
 
 USER:
 ```
@@ -119,7 +119,7 @@ TypeError: cannot use 'BlackmagicFusion.PyRemoteObject' as a set element (unhash
 ```
 
 MI:
-A mesterséges intelligencia egy adatszerkezeti problémát talált, ezt jaívtva ismét visszaadott egy frissített kódot.
+A mesterséges intelligencia egy adatszerkezeti problémát talált, ezt javítva ismét visszaadott egy frissített kódot.
 
 A script ezúttal már sikeresen lefutott, ezt a beépített Console is visszaigazolta:
 ![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_3.PNG){: width="560"}
@@ -129,7 +129,7 @@ A hatása pedig az alábbi képen látható:
 ***Ábra:** látható, hogy a rendező script valóban a file neve szerint sorba rendezte a nyers clipeket, és nem hagyott maga után eltakarítani való clip komponenseket. Ami változott, hogy eltérő módszerrel történik a clipek timecode számítása, ezért apró réseket figyelhetünk meg a clipek közt.*
 
 
-### *Clip-közi réseket eltűntető script fejlesztése*
+### *Clip-közi réseket eltüntető script fejlesztése*
 
 #### Prompt, teszt és javítás
 
@@ -142,7 +142,7 @@ MI:
 Eredményül adott egy ClearGap.py scriptet, de első kipróbáláskor error log jelent meg a belső konzolon:
 ![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_5.PNG){: width="560"}
 
-A logot visszaadva az AI eszköznek, két iteráció kellett, hogy technikailag működőképes kódot adjon vissza, azonban ami a sorba rendező script esetén csak egy feature volt, ugyanez a timecode számolási szisztéma került alkalmazásra. Itt az apró gapek generálása a timelineon már bugként értelmezhető, hiszen pont a gapek teljes eltűntetése lenne az új script eredeti célja. 
+A logot visszaadva az AI eszköznek, két iteráció kellett, hogy technikailag működőképes kódot adjon vissza, azonban ami a sorba rendező script esetén csak egy feature volt, ugyanez a timecode számolási szisztéma került alkalmazásra. Itt az apró gapek generálása a timelineon már bugként értelmezhető, hiszen pont a gapek teljes eltüntetése lenne az új script eredeti célja. 
 
 A nehézségek itt kezdődtek, ugyanis az AI valamiért képtelen volt észlelni a clipek 'duration' értékével való abszolút kalkuláció és a sima hozzáfűző függvény közt fennálló különbségeket. 3-4 iterációnyi sikertelen próbálkozás után magam néztem bele a kódba és hasonlítottam össze a clipek elhelyezését azzal, ahogy a sorba rendező script első próbálkozása még gapek nélkül működött. A különbséget ralizálva explicite utasítottam az AI-t, hogy melyik módszerén változtasson.
 
@@ -153,7 +153,7 @@ simply do not use duration and current_record_frame parts only append clips one 
 
 MI:
 Kijavította a bugot, amit eredetileg szerettem volna tőle. Visszaadta a javított script kódját.
-Lefuttatva, ezúttal hibátlnul működött, ahogyan az alábbi képen is megfigyelhető:
+Lefuttatva, ezúttal hibátlanul működött, ahogyan az alábbi képen is megfigyelhető:
 ![Az elkészült gap eltávolító script eredménye.](image/dvrscript_6.PNG){: width="1080"}
 
 

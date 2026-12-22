@@ -6,7 +6,7 @@ tags: snippets mieset
 authors: Győry Ádám
 ---
 # Task description (briefly):
-(You can find more detalied description about the application and it's features following the link below)
+(You can find more detailed description about the application and it's features following the link below)
 * I used AI to generate parts of a flashcard application.
 * The app can import flashcards from TXT files; each card has audio, a term side, and a definition side.
 * Questions are scheduled with the [SM-2](https://super-memory.com/english/ol/sm2.htm) algorithm.

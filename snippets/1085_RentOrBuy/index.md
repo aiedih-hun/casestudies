@@ -48,14 +48,14 @@ A két módszer eredményeit összehasonlíthatjuk idődiagramon, de aki a vizsg
   * bérleti kaució havi bérleti díj egységekben kifejezve
 
 - Mit tartalmazzon a mérleg vásárlási oldala?
-  * Az egyetlen nyereség oldali pozitív tétel, az ingatlan teljes névleges aktuális értéke, amely az éves növekedési ütemmel a kamatos kamat hatása szerint nő. Az vásárlási önrész által lekötött saját tőkét nem tekintjük külön, az a lakás értkével együtt dolgozik.
-  * A többi tételt működési költségként tekintjük és kihagyott piaci befektetési lehetőségként fogjuk fel, így a veszteség nemcsak a kiadás névleges értéke, hanem mindegyik tételnél a futamidő egyes idpontjaira vetített jövőérték. Az egyik a vagyonszerzési illeték ami csak a kezdeti időpillanatban fizetendő, a másik pedig a havi törlesztőrészlet ami folyamatosan kumulálódik is.
+  * Az egyetlen nyereség oldali pozitív tétel, az ingatlan teljes névleges aktuális értéke, amely az éves növekedési ütemmel a kamatos kamat hatása szerint nő. Az vásárlási önrész által lekötött saját tőkét nem tekintjük külön, az a lakás értékével együtt dolgozik.
+  * A többi tételt működési költségként tekintjük és kihagyott piaci befektetési lehetőségként fogjuk fel, így a veszteség nemcsak a kiadás névleges értéke, hanem mindegyik tételnél a futamidő egyes időpontjaira vetített jövőérték. Az egyik a vagyonszerzési illeték ami csak a kezdeti időpillanatban fizetendő, a másik pedig a havi törlesztőrészlet ami folyamatosan kumulálódik is.
   * Mellékszámításként az annuitásos hitel maradék tőkerészét is mindig kiszámítjuk, hiszen a bank felé van egy ilyen tartozásunk is.
   * A vásárlás oldali teljes eredmény az ingatlan aktuális értéke, csökkentve a maradék hitel tőkerész értékével és kivonva a költség tételek adott időpillanatra vetített értékeit.
 
 - Mit tartalmazzon a mérleg bérlési oldala?
   * A vásárlásba fektetett önrész megmarad, azt tekintsük úgy, mintha lakás helyett egyéb piaci eszközökbe fektetnénk és azzal a hozammal érvényesül a tőke értékének növekedése, kamatos kamat hatásával. Ez az egyetlen nyereség oldali pozitív tétel.
-  * A többi tételt működési költségként tekintjük és kihagyott piaci befektetési lehetőségként fogjuk fel, így a veszteség nemcsak a kiadás névleges értéke, hanem mindegyik tételnél a futamidő egyes idpontjaira vetített jövőérték. Az egyik bérleti kaució ami csak a kezdeti időpillanatban fizetendő és a névleges értéke a miénk marad minden időpillanatban (csak nem kamatozik), a másik pedig a havi bérleti díj amely esetén az összköltség folyamatosan kumulálódik is.
+  * A többi tételt működési költségként tekintjük és kihagyott piaci befektetési lehetőségként fogjuk fel, így a veszteség nemcsak a kiadás névleges értéke, hanem mindegyik tételnél a futamidő egyes időpontjaira vetített jövőérték. Az egyik bérleti kaució ami csak a kezdeti időpillanatban fizetendő és a névleges értéke a miénk marad minden időpillanatban (csak nem kamatozik), a másik pedig a havi bérleti díj amely esetén az összköltség folyamatosan kumulálódik is.
   * A bérlés oldali teljes eredmény az befektett önrész mértékű pénz aktuális értéke, kivonva a költség tételek adott időpillanatra vetített értékeit.
 
 - Hiányzó tényezők a számításokban:
@@ -83,7 +83,7 @@ Az alkalmazás készítése 2026.11.01. dátummal történt.
 A fenti szempontokat sorba véve egy nyers promptot készítettem elő, majd azt kiegészítettem néhány egyéb technikai utasítással, mint például:
 * legyen grafikus UI, a százalékos ráták, arányszámok sliderek segítségével legyenek hangolhatók
 * legyen a program python alapú
-* könnyen karbatartható és módosítható legyen, tartozzon hozzá VS Code devcontainer fejlesztési lehetőség is
+* könnyen karbantartható és módosítható legyen, tartozzon hozzá VS Code devcontainer fejlesztési lehetőség is
 * az egyes időpillanatokra számított részeredmények táblázatos formában is elérhetők legyenek, ne csak grafikonként
 
 A matematikai össszefüggéseket, annuitásos hitel számítási képletet, bonyolultabb egyenleteket igyekeztem matematikai formában átadni, ahol lehetett.
@@ -256,13 +256,13 @@ Important modeling limitation: Acquisition duty is modeled using the requested f
 
 Az eredményül kapott letölthető alkalmazás futtatva, a következő felhasználói felület jelenik meg:
 
-![Alkalmazás képernyő péla 1.](rentorbuy_1.PNG)
+![Alkalmazás képernyő példa 1.](rentorbuy_1.PNG)
 
-![Alkalmazás képernyő péla 2.](rentorbuy_2.PNG)
+![Alkalmazás képernyő példa 2.](rentorbuy_2.PNG)
 
 A grafikonos eredmény nézet mellett lehetőség van táblázatos formában megtekinteni a részeredményeket, akár éves, akár havi felbontással is, amelyet akár le is tölthetünk:
 
-![Alkalmazás képernyő péla táblázat nézet](rentorbuy_3.PNG)
+![Alkalmazás képernyő példa táblázat nézet](rentorbuy_3.PNG)
 
 A képernyőképeken látható példában mai viszonyokra hasonlító értékeltségek, és közepesen konzervatív hozam beállítások szerepelnek.
 
@@ -282,9 +282,9 @@ Reális beállítások mellett, az egyszeri lakásvásárló számára elszomor�
 
 ### *Javítási lehetőségek*
 
-* Komplex inflációs tényező figyelembe vétele. Könyen belátható, hogy az infláció az esetek nagy részében vásárlási módszernek kedvez, hiszen a hitel törlesztő reál értékét is roncsolja, nem beszélve a bérleti díjak emelkedéséről. Ugyanakkor rontja az ingatlan valódi értéknövekedését is, tehát a hatás nem egyoldalú. Az infláció tényezőként való megfelelő hozzáadásával tovább növekedhetne a modellünk pontossága.
+* Komplex inflációs tényező figyelembe vétele. Könnyen belátható, hogy az infláció az esetek nagy részében vásárlási módszernek kedvez, hiszen a hitel törlesztő reál értékét is roncsolja, nem beszélve a bérleti díjak emelkedéséről. Ugyanakkor rontja az ingatlan valódi értéknövekedését is, tehát a hatás nem egyoldalú. Az infláció tényezőként való megfelelő hozzáadásával tovább növekedhetne a modellünk pontossága.
 * Új beállítások lehetőségek a vagyonszerzési illetékhez, hogy egyértelműen lehessen beállítani az adóalapot, arra az esetre gondolva, ha csak különbözet után kell fizetni.
 
 ### *A letölthető alkalmazás*
 
-[Rent or Buy alkalmazés (.zip)](rent_vs_buy.zip)
+[Rent or Buy alkalmazás (.zip)](rent_vs_buy.zip)

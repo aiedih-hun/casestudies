@@ -25,7 +25,7 @@ authors: Honvéd Péter
 Egy privát megkeresésű projekt keretén belül egy teljesen önálló kalória és tápanyag számláló Android alkalmazás fejlesztése volt a cél. A feladat üzletileg nem kritikus, azonban kitételek voltak a következők:
 * `Compose` deklaratív felület leíró keretrendszer használata
 * Modern architektúrális minták alkalmazása (MVVM előnyben részesítve)
-* Adat-Domain-Megjelenítési rétegekre tagolás, laza csatolással (dependecy injection könyvtár használatával)
+* Adat-Domain-Megjelenítési rétegekre tagolás, laza csatolással (dependency injection könyvtár használatával)
 * `SQLite` adatbázis használata perzisztens adattárolásra
 
 ## Elvárások
@@ -38,7 +38,7 @@ A feladat megvalósítása során a hatékonyság növelése érdekében a repet
 |Konkrét implementációk|Alkalmazni kívánt technológiák|Azokat lefedő importálandó könyvtárak verziókkal együtt|
 |Mappa szerkezet|Rétegek és specifikáció megadása|Rétegek kialakítása, azok szeparálása, elhelyezése|
 |Adatmodell|Adatmodellt leíró specifikáció (pl.: DBML)|Adatmodell konkrét implementációja|
-|Felhasználói felület|képernyőtervek|Felületet leíró implemetáció|
+|Felhasználói felület|képernyőtervek|Felületet leíró implementáció|
 
 Az egyes fázisok a fenti sorrendben kerültek elkészítésre és az egyes fázisokban az AI-t, csak, mint segítség alkalmaztam és a válaszait felülvizsgáltam.
 Maga az üzleti logika részének a fejlesztésében csak debug célzattal vettem igénybe, mivel arra törekedtem, hogy az alkalmazás lényegi részébe minél kevesebb generált kód kerüljön és a belső működéssel teljesen tisztába legyek.
@@ -554,4 +554,4 @@ A fejlesztés során az alábbi általános tanulságok vonhatóak le.
 * Specifikus könyvtárverziókkal, dependenciákkal átfogóan csak limitáltan tud segíteni. A bizonyos kompatibilitások ellenőrzésére első körben érdemesebb lehet a kiadó weboldalaihoz fordulni, probléma esetén Stack Overflow, és csak ha sokadik próbálkozásra sem sikerül, lehet érdemes az LLM-el is megpróbálni.
 * Ha gyorsan szeretnénk valami végletekig egyszerű, azonban nagyon repetitív feladatot elvégezni, érdemes lehet LLM-mel scripteket generálni erre. Mappaszerkezet, struktúra kialakításában, de akár fájlok között kikereséshez, módosításban Powershell vagy Bash scriptek írásával rengeteg órát tud megspórolni. A feladat definiálása ilyen esetekben többnyire egyszerű, a modellek pedig gyorsabban gépelnek és több beépített függvényt ismernek.
 * Egy platformfüggetlen specifikáció alapján képes volt nem csupán platformspecifikus implementációt generálni, hanem használni a platform adottságait. Az adatmodell generálása során az adatmodellt nem csupán szintaktikailag, hanem logikailag is értelmezni tudta és felhívta a figyelmet dizájnból adódó problémákra. Érdemes lehet minél több dokumentációval és platformfüggetlen leírásokkal promptolni, hogy ki tudja használni a platform adottságait.
-* Erős képek elemzésében. Kis leírást és pár képet követően hatékony megjelenítéssel kapcsolatos funkciók és kódok gyors prototipizálásában és generálásban. Szem előtt kell tartani, hogy a kontextus befejeztével ugyanazon bemenetre más kimenetet generál, ennek következtében az eredmények nem feltétlen kompatibilisek. Ennek orvoslására érdemes lehet dizájnt értintő megszorításokat is a kontextusba tenni, illetve lehetőség szerint megőrizni a korábbi kontextust. 
+* Erős képek elemzésében. Kis leírást és pár képet követően hatékony megjelenítéssel kapcsolatos funkciók és kódok gyors prototipizálásában és generálásban. Szem előtt kell tartani, hogy a kontextus befejeztével ugyanazon bemenetre más kimenetet generál, ennek következtében az eredmények nem feltétlen kompatibilisek. Ennek orvoslására érdemes lehet dizájnt érintő megszorításokat is a kontextusba tenni, illetve lehetőség szerint megőrizni a korábbi kontextust. 

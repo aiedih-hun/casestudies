@@ -18,7 +18,7 @@ Az egész beszélgetés ablak a GitHub Copilotban VS 2026 alatt időközönként
 - Minél összetettebb egy projekt, annál lassabb, és annál több hibával dolgozott az MI.
 - Érdemes elkerülni a túlságosan általános promptokat, például: "adj hozzá 'valami' designt a projekthez hogy jobban nézzen ki".
 - Ugyanakkor viszont azt vettem észre, hogy bizonyos esetekben meg tudja oldani az általánosabb promptokat is (több kevesebb sikerrel).
-- Fontos a verziókövetés MI használatánál: volt egy pár prompt az én projektemben is, ami teljesen tévútra terelte az MI-t, verziókövetés nélkül sokkal nehezebbb volt az eredeti, már működő projektet visszaállítani.
+- Fontos a verziókövetés MI használatánál: volt egy pár prompt az én projektemben is, ami teljesen tévútra terelte az MI-t, verziókövetés nélkül sokkal nehezebb volt az eredeti, már működő projektet visszaállítani.
 
 
 ## A munkafolyamat tanulságos részletei
@@ -82,7 +82,7 @@ API Endpoints Created:
 - GET/POST /api/leagues/:id/matches
 ```
 
-Itt létrehozta a projektben az ahhoz tartozó backendet, REST API-t használva a frontenddel való kommunikációra. Ekkor még a frontendben sokminden nem működött megfelelően, így a következő promptokkal azoknak a javítására fókuszáltam.
+Itt létrehozta a projektben az ahhoz tartozó backendet, REST API-t használva a frontenddel való kommunikációra. Ekkor még a frontendben sok minden nem működött megfelelően, így a következő promptokkal azoknak a javítására fókuszáltam.
 
 ### Frontend fejlesztések és az első prompt értékelések
 
@@ -113,7 +113,7 @@ MI:
 **How This Could Be Improved**:
 > *"Could you enhance the color scheme across all pages? Maybe add more blue accents to match the active card highlighting, and improve visual contrast between different sections?"*
 
-Látható, hogy nem elég pontos. Hiába a cél felismerhető, de sok minden más nem egyertélmű. Ilyen, hogy melyik oldalra kell a design, annak melyik részére, milyen design, mit jelent az hogy "some design", milyen színekkel dolgozzon (azon túl milyen stílusban nézzen ki az oldal stb.). Ennek ellenére megváltoztatta az MI minden oldalnak a designját főként színek változatatásával, de stílusbeli elemeket is adott például kártyákban kezdett el mindent megjeleníteni.
+Látható, hogy nem elég pontos. Hiába a cél felismerhető, de sok minden más nem egyértelmű. Ilyen, hogy melyik oldalra kell a design, annak melyik részére, milyen design, mit jelent az hogy "some design", milyen színekkel dolgozzon (azon túl milyen stílusban nézzen ki az oldal stb.). Ennek ellenére megváltoztatta az MI minden oldalnak a designját főként színek változtatásával, de stílusbeli elemeket is adott például kártyákban kezdett el mindent megjeleníteni.
 
 ![Frontend result2](image/result2.png "Frontend result2")
 Modernebb kinézete lett az oldalnak az új színekkel.
@@ -164,7 +164,7 @@ app.post('/api/leagues/:id/teams/:teamId/players', (req, res) => {
 });
 ```
 
-Ez az előző példának az ellentétje, abban az értelemben, hogy itt az általam kért új feature részletei is szerepelnek a promptban. Azaz, hogy a nodejs backenden adjon hozzá úgy játékosokat, hogy azok csapatokhoz is tartozzanak, azokhoz, amiket már korábban hozzáadtunk. Ehhez az MI létrehozott új API endpontokat is, aminek a segítségével tudjuk ezeket kezelni, létrehozott egy frontend nézetet is, ami így nézett ki:
+Ez az előző példának az ellentétje, abban az értelemben, hogy itt az általam kért új feature részletei is szerepelnek a promptban. Azaz, hogy a nodejs backenden adjon hozzá úgy játékosokat, hogy azok csapatokhoz is tartozzanak, azokhoz, amiket már korábban hozzáadtunk. Ehhez az MI létrehozott új API endpointokat is, aminek a segítségével tudjuk ezeket kezelni, létrehozott egy frontend nézetet is, ami így nézett ki:
 
 ![Frontend result3](image/result3.png "Frontend result3")
 

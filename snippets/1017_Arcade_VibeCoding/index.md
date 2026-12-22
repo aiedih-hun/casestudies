@@ -359,7 +359,7 @@ Ez azt jelenti, hogy egy valóban nagy projekt (pl. teljes produkciós webalkalm
 
 ### 2. Ha az AI rossz irányba indul
 
-Ritka, de előfordul: az AI egy bonyolultabb feladatnál hibás premisszából indul ki, és azt következetesen végigviszi. Ilyenkor nemcsak a generált kód rossz, hanem az AI által javasolt javítások is arra a hibás alapra épülnek — egyre mélyebbre ásva magát a tévúton. **Minnél több tokent tölt el egy modell egy rossz irányban, annál nehezebb visszaterelni.**
+Ritka, de előfordul: az AI egy bonyolultabb feladatnál hibás premisszából indul ki, és azt következetesen végigviszi. Ilyenkor nemcsak a generált kód rossz, hanem az AI által javasolt javítások is arra a hibás alapra épülnek — egyre mélyebbre ásva magát a tévúton. **Minél több tokent tölt el egy modell egy rossz irányban, annál nehezebb visszaterelni.**
 
 A Claude esetében ez ritkán fordult elő: jellemzően felismerte, ha zsákutcába jutott, és önállóan visszalépett. Copilot-nál ez problémásabb volt — ott inkább a fejlesztőnek kellett felismerni, hogy meg kell szakítani a sessiont és újrakezdeni.
 

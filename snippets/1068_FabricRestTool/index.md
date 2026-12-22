@@ -132,7 +132,7 @@ Sajnos csak kevés korábbi tapasztalatom volt azzal kapcsolatban, hogy hogyan �
 Az ágensek fejlesztői munkájának támogatása a kapott válasz alapján nagyban egyezik a humán fejlesztők támogatásával.
 
 
-A generált segéddokumentumok a csupán csak az ágensek számára értelmezhető, optimalizált és hatékony szöveg helyett részletes instrukciókat, színes példatárat és szerződések tömkelegét tartalmazták, amik csak csökkentik a fejlesztés soráni félreértés lehetőségét. Ez kifejezetten előnyös, mivel azokat áttekintve számomra is egyértelműbbé váltak a fejlesztés menete és a funkciók megvalósításának alapgondolatai.
+A generált segéddokumentumok a csupán csak az ágensek számára értelmezhető, optimalizált és hatékony szöveg helyett részletes instrukciókat, színes példatárat és szerződések tömkelegét tartalmazták, amik csak csökkentik a fejlesztés során félreértés lehetőségét. Ez kifejezetten előnyös, mivel azokat áttekintve számomra is egyértelműbbé váltak a fejlesztés menete és a funkciók megvalósításának alapgondolatai.
 
 ### Tanulságok
 

@@ -9,7 +9,7 @@ authors: Kövesdán Gábor
 
 # Saját dokumentumtárra épülő kérdezőprogram készítése Claude segítségével
 
-Számos tematikus dokumentumgyűjteményt szereztem be, amelyekkel kapcsolatban kérdezhető tudástárat kívántam kétrehozni. Olyan „személyre szabott” mesterséges intelligencia létrehozása volt a célom, amely a dokumentumtár témáiban magyarul válaszol, és állításait visszakereshető forrásokkal támasztja alá. Ehhez a Claude-ot kértem meg egy helyben futó Python-program elkészítésére.
+Számos tematikus dokumentumgyűjteményt szereztem be, amelyekkel kapcsolatban kérdezhető tudástárat kívántam létrehozni. Olyan „személyre szabott” mesterséges intelligencia létrehozása volt a célom, amely a dokumentumtár témáiban magyarul válaszol, és állításait visszakereshető forrásokkal támasztja alá. Ehhez a Claude-ot kértem meg egy helyben futó Python-program elkészítésére.
 
 A kérésemet kezdetben úgy fogalmaztam meg, hogy a program a dokumentumokból építsen nyelvi modellt. A Claude ezt egy dokumentumkereséssel támogatott válaszadó rendszerrel, azaz RAG-megoldással valósította meg. A bemutatott megoldásban egy meglévő nyelvi modell kapja meg a kérdéshez kikeresett dokumentumrészleteket; a PDF-ek feldolgozása keresési indexet épít, nem a válaszadó modell súlyait tanítja újra. Ez a különbség a későbbi hibakeresés és továbbfejlesztés szempontjából is lényeges.
 

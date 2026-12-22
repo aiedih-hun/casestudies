@@ -16,7 +16,7 @@ Ezek a snippetek egy konkrét MI esettanulmányról tartalmaznak egy leírást, 
 - Ha a snippet eredménye megosztható és futtatható/használható is (például egy hasznos kis Python script vagy Excel makró), akkor
   - az index.md mellett lehetnek forrásfájlok, xlsx fájlok, képek és ami még a futtatáshoz kell (ne legyen túl nagy!). Ezekre a fájlokra hivatkozzon az index.md is.
   - Ha a használati útmutató túl terjedelmes a snippethez, akkor külön markdown fájlba kerüljön és az index.md csak hivatkozzon rá.
-- Bármilyen egyéb melléklet, külön fáljként, hivatkozva. (Például ha a feladathoz egy spec.md fájlba írtad le a specifikációt az LLM számára, azt is mellékelheted.)
+- Bármilyen egyéb melléklet, külön fájlként, hivatkozva. (Például ha a feladathoz egy spec.md fájlba írtad le a specifikációt az LLM számára, azt is mellékelheted.)
 - Bármilyen az index.md által tartalmazott screenshot, esetleg minta eredmények, mind belinkelve az index.md-ben.
 
 ## Új snippet létrehozása
@@ -55,7 +55,7 @@ Például itt: [Markdown szintaxis összefoglaló](http://daringfireball.net/pro
 
 # Egy konkrét MI esettanulmány (ide jön a címe)
 
-Ide jön a témakör rövid leírása: mi volt a feladat, ehhez miben használtad fel az MI-t, valamint hogy konkértan milyen MI eszközt (pl. N8N, Github Copilot és Clude Sonnet 99 stb.) használtál.
+Ide jön a témakör rövid leírása: mi volt a feladat, ehhez miben használtad fel az MI-t, valamint hogy konkrétan milyen MI eszközt (pl. N8N, Github Copilot és Claude Sonnet 99 stb.) használtál.
 
 ## Tanulságok
 

@@ -11,10 +11,10 @@ authors: Hartmann Ábel
 
 ## Motiváció
 
-A GTA 6 konzol játék már a fejlesztése idején önmaga paródiájáva tette magát a megjelenésének folyamatos késleltetésével.
+A GTA 6 konzol játék már a fejlesztése idején önmaga paródiájává tette magát a megjelenésének folyamatos késleltetésével.
 Először a késéssel és az örökkévaló várakozással kapcsolatos memek jelentek meg, majd később, amikor már közel volt a megjelenés, és megjelentek a trailerek, az előző GTA játék megjelenéssel való összehasonlítások kezdtek dominálni, kihangsúlyozva, hogy mennyi idő eltelt és milyen sok változás vagy épp milyen kevés változás történt a két időpont közt.
 
-Erre a vonatra felülve szeretnénk saját memet készíteni, mégpedig a tanszéki robotikai eszközeinkban való bővülést felhasználva.
+Erre a vonatra felülve szeretnénk saját memet készíteni, mégpedig a tanszéki robotikai eszközeinkben való bővülést felhasználva.
 Tegyük fel, hogy nincs semmilyen előismeretünk képszerkesztő szoftverekkel, nem is szeretnénk telepíteni egyet sem, hanem megpróbáljuk megoldani a feladatot kizárólag AI eszköz segítségével.
 Annyit feltételezhetünk, hogy a képi utómunkában rendelkezünk ismeretekkel, az alapvető fogalmakkal tisztában vagyunk.
 
@@ -24,7 +24,7 @@ A gyakori GTA V vs. GTA VI összehasonlító memet szeretnénk megvalósítani, 
 
 ### *Előkészületek*
 
-Ahhoz, hogy az összehasonlítás jól sikerültjön, olyan helyszínt kerestem, ahol semleges a környezet, és mindkét robotot lefotózhatom ugyanott. Ehhez az egyik labor szobát választottam, és el is készítettem a két képest, hasonló szögből, hasonló háttérrel. Ezek fognak szolgálni bemenetként, az utasítás mellett.
+Ahhoz, hogy az összehasonlítás jól sikerüljön, olyan helyszínt kerestem, ahol semleges a környezet, és mindkét robotot lefotózhatom ugyanott. Ehhez az egyik labor szobát választottam, és el is készítettem a két képest, hasonló szögből, hasonló háttérrel. Ezek fognak szolgálni bemenetként, az utasítás mellett.
 
 ![Dashboard kezdőképernyő](image/gta_0.jpg){: width="640"}![Dashboard kezdőképernyő](image/gta_1.jpg){: width="640"}
 

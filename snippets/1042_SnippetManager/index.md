@@ -18,7 +18,7 @@ A kész projekt elérhető [itt](https://github.com/peterz0ne/snippet-manager).
 * [Core Funkcionalitás](#core-funkcionalitás)
 * [UI](#ui)
 * [Funkciók](#funkciók)
-* [Tanulságok össszefoglalva](#tanulságok-össszefoglalva)
+* [Tanulságok összefoglalva](#tanulságok-összefoglalva)
 
 ## Célkitűzések
 
@@ -330,17 +330,17 @@ Végül el kellett készíteni a VS Code extensiont, amely szintén meglehetőse
 Előfordult, hogy kisebb módosításokat kellett végezni a már korábbi TypeScript-kódbázisban, azonban érdekes módon, annak ellenére, hogy még mindig ugyanazon kontextusban dolgoztam, a modell emlékezete romlott a korábbi kódbázissal kapcsolatban, pl.: az SQLite-táblát más sémával akarta elérni, mint korábban használta.
 Itt, miután bepromptoltam a korábbi fájlokat, a modell képes volt helyesen kiegészíteni azokat.
 
-A kész extension a következő képpen működik:
+A kész extension a következőképpen működik:
 1. `Ctrl + P` > `Snippet Manager`
 
    ![open snippet manager](image-3.png)
-2. Rákerseni majd kiválasztani a megfelelő snippetet
+2. Rákeresni majd kiválasztani a megfelelő snippetet
 
    ![search for snippet](image-4.png)
 3. Kitölteni a template elemeket, amelyek között `tab`-al lehet lépkedni
    ![apply templates](image-5.png)
 
-## Tanulságok össszefoglalva
+## Tanulságok összefoglalva
 
 * **Nehezíti a kódbázis megértését.**
 
@@ -355,4 +355,4 @@ A kész extension a következő képpen működik:
   A teljes alkalmazást csupán egy chatablak igénybevételével fejlesztettem le, közel 60 prompt segítségével, amely tartalmazza a debugolást is. Ez azonban csupán azért volt lehetséges, mivel ugyanazon a doménen belül maradtam. A kész alkalmazást követően, az extension fejlesztésekor, a domén változása esetén már megkérdőjelezhető pontossággal emlékezett vissza a korábbi részekre.
 * **Képes elveszni a részletekben és nem kért funkcionalitást javasolni.**
   
-  A funkciók fejlesztése során olyan egyebekkel próbálta kiegészíteni a kódot, amelyek nem voltak a kezdeti scope-ban. Számomra a kész termék jelentette az értéket, számára viszont a funkciók felhalmozása és a kontextus duzzasztása. (Gyakran észrevehető, hogy a modell nem egzakt megoldásokkal vagy nem kért extrákkal válaszol, amelynek oka egyesek szerint a felhasznált token-ek és ezzek a számla duzzasztására irányul a tervezők részéről.) Ennek következtében gyakran vissza kell téríteni a modellt a kiinduló célokra.
+  A funkciók fejlesztése során olyan egyebekkel próbálta kiegészíteni a kódot, amelyek nem voltak a kezdeti scope-ban. Számomra a kész termék jelentette az értéket, számára viszont a funkciók felhalmozása és a kontextus duzzasztása. (Gyakran észrevehető, hogy a modell nem egzakt megoldásokkal vagy nem kért extrákkal válaszol, amelynek oka egyesek szerint a felhasznált token-ek és ezek a számla duzzasztására irányul a tervezők részéről.) Ennek következtében gyakran vissza kell téríteni a modellt a kiinduló célokra.

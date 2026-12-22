@@ -96,7 +96,7 @@ megtalálható a pontos parancssor, és a használt toolchain verziók.
 
 **1. prompt** — "I need to compare Rust and C interoperability in embedded
 systems. Please write 2 different codes: C main call Rust library and
-Rust main call C library. It has to be no_std Rust, minimalizing the
+Rust main call C library. It has to be no_std Rust, minimizing the
 binary size. Please outline the differences and walk me through the
 steps."
 Mindkét könyvtár elkészült. A C-call-Rust irány azonnal lefordult és
@@ -107,7 +107,7 @@ valójában azonban architektúra eltérés volt. A telepített `gcc`
 készült. 
 A Rust-hívja-C bare-metal irányt QEMU szoftver segítségével akarta tesztelni,
 ami nem volt megtalálható a számítógépemen, ezért a következő promptnál arra
-kértem próbálja meg mégegyszer, telepítés után.
+kértem próbálja meg még egyszer, telepítés után.
 
 **2. prompt** — "Now QEMU is installed, try again."
 A QEMU már telepítve volt, de az `arm-none-eabi-gcc` még nem. Ezt a Claude felajánlotta hogy telepíti magától.

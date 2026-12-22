@@ -41,7 +41,7 @@ Ahol:
 | tests/ | Az egyik agent által írt tesztek (összesen 37) |
 | spec.md | A teljes projekt rövid specifikációja. Ezt olvassa el a controller agent és ez alapján osztja ki a feladatokat a worker agenteknek |
 
-A specifikációs fálj itt olvasható: [specifikáció](spec.md)
+A specifikációs fájl itt olvasható: [specifikáció](spec.md)
 
 ## A munkafolyamat tanulságos részletei
 

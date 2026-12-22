@@ -9,14 +9,14 @@ authors: Hartmann Ábel
 # DaVinci Resolve x AI - Multicam bemutató videó készítése
 
 Projekt dokumentációk, demok során gyakran felmerülő igény olyan kellően illusztratív videó készítése, amely hűen visszaadja a példa jelenet történéseit, így a feladat megoldásának validációját is elősegítheti, nem beszélve arról, hogy a külső szemlélők számára is könnyebben átláthatóvá teszi a projektet.
-Amennyiben a teszkörnyezet nagyobb területre is kiterjed, vagy akár a berendezések apróbb részleteire is fontos odafigyelni, szükséges több kameraállásból is egyszerre rögzíteni ugyanazon történéseket.
+Amennyiben a tesztkörnyezet nagyobb területre is kiterjed, vagy akár a berendezések apróbb részleteire is fontos odafigyelni, szükséges több kameraállásból is egyszerre rögzíteni ugyanazon történéseket.
 
 A felvételek elkészítését követően, az utómunka nehézségét nemcsak a párhuzamos felvételek szinkronizációja okozza, hanem annak irányítása is, hogy melyek jelenjenek meg a kész videón, párhuzamos megjelenítéskor milyen legyen az osztott képernyő, hogy alakuljon ezek egymásra lapolása, stb.
 2-3 réteg esetén ez még könnyedén kezelhető, de minél több kameraállással, megjelenítendő réteggel dolgozunk, és minél hosszabb a teljes jelenet annál nehezebbé válik ezt manuálisan megtervezni.
 
 ## Az esettanulmány kontextusa
 
-A demo jelenet egy olyan szállítási folyamat bemutatása, ahol egy köszpontiszervező egység egy LLM UI segítségével utasítást kap egy adott doboz elszállítására egy kívánt cél állomásra. A parancs beérkezése után a rendszer elküldö a szállító mobil robotot, egy robotkaros munkaállomásra, ahol a kamerával támogatott állomáson a robotkar a választott dobozt a szállító robotra emeli, amely ezután elszállítja a kívánt célponthoz a doboz munkadarabot.
+A demo jelenet egy olyan szállítási folyamat bemutatása, ahol egy központi szervező egység egy LLM UI segítségével utasítást kap egy adott doboz elszállítására egy kívánt cél állomásra. A parancs beérkezése után a rendszer elküldi a szállító mobil robotot, egy robotkaros munkaállomásra, ahol a kamerával támogatott állomáson a robotkar a választott dobozt a szállító robotra emeli, amely ezután elszállítja a kívánt célponthoz a doboz munkadarabot.
 Ez a példa tartalmazza mindazon problémákat, amelyek nehézséget okoznak a videó elkészítése szempontjából:
 * A mobil robot nagy területen mozog, több kamera szükséges a terület lefedéséhez és azáltal a mozgása folyamatos követéséhez.
 * A teljes terület méretéhez képest jóval kisebb a robotkaros munkaállomás, az ottani folyamatokat muszáj közeliként felvenni.
@@ -55,7 +55,7 @@ Az egységbe zárás érdekében, a haszontalan részek kivágása után, a megm
 
 ### Videó szerkesztés tervezése AI eszköz segítségével
 
-A multicam sávok dinamikus váltakozása, illetve az osztott képernyő animálása komplex tervezést igényel ilyen sok réteg esetén, ezért alapvető igény, hogy a Davinci Resolve Fusion komponensét használjuk az animációra, amellyel lehetőségünk van az effektjeinknek komplex végrehajtási sorrendet kialakítanunk, gráf szerkezetbe rendezés segítségével. Az effekt vezérlési gráf kialakítása az a rész, amelyben a leginkább szeretnénk, ha a választott AI eszköz kisegítene minket.
+A multicam sávok dinamikus váltakozása, illetve az osztott képernyő animálása komplex tervezést igényel ilyen sok réteg esetén, ezért alapvető igény, hogy a DaVinci Resolve Fusion komponensét használjuk az animációra, amellyel lehetőségünk van az effektjeinknek komplex végrehajtási sorrendet kialakítanunk, gráf szerkezetbe rendezés segítségével. Az effekt vezérlési gráf kialakítása az a rész, amelyben a leginkább szeretnénk, ha a választott AI eszköz kisegítene minket.
 
 Megemlítendő, hogy egy ilyen Fusion gráf architektúra váz nem generálható a DaVinci Resolve által használt formátumban, erre egyik AI eszköz se képes, így leginkább csak tervezési javaslatot kérhetünk, fizikailag nekünk kell összerakni, és animálni is a rendszert.
 
@@ -176,7 +176,7 @@ Continuity Rule enforcement: at minimum one camera feed (never a telemetry feed 
 ```
 Ez az első kiemelt részlet azért fontos, mert nagy mértékben megerősíti az előzetes feltételezéseinket a multicam dramaturgiával kapcsolatban. 
 Először is, hogy szükség van egy domináns nézetre, amely jelen esetben a legszemléletesebb vagy képileg legszebb felvétel. Ezt egy technikai, monitoring megjelenítéssel érdemes támogatni, amely aktuális eseménytől függően, számunkra rviz, moveit, UI ablak. Mivel korlátos területen dolgozunk és ez a szállító robot saját térképén is látszik, érdemes kihasználnunk, hogy az ajánlás szerint legyen egy 'ambient'-nek számító, a dominánstól eltérő nézet, amely segít kontextusba helyezni az aktuális eseményt.
-A másik fontos információhalmaz, amelyben megerősít az ajánlás, az az, hogy a megjelenített képernyők száma 4-nél több semmiképp se legyen, és hogy a nem domináns felvételek egyenként max 15-25%-át foglalják el a képernyőnek, ezek váltogatásához használt dinamikus be-/kiúszások másodperc töredéke alatt menjenek végbe, és az egyszerre történő legkvesebb mozgás elve legyen érvényben (helycsinálás új nézetnek, stb.).
+A másik fontos információhalmaz, amelyben megerősít az ajánlás, az az, hogy a megjelenített képernyők száma 4-nél több semmiképp se legyen, és hogy a nem domináns felvételek egyenként max 15-25%-át foglalják el a képernyőnek, ezek váltogatásához használt dinamikus be-/kiúszások másodperc töredéke alatt menjenek végbe, és az egyszerre történő legkevesebb mozgás elve legyen érvényben (helycsinálás új nézetnek, stb.).
 
 A számunkra kiemelten fontos javaslatokat a következő részlet tartalmazza:
 
@@ -208,7 +208,7 @@ Publish this chain as a Macro (Fusion → right-click selected nodes → Group �
 
 A fenti ajánlások szerint minden egyes képernyő nézethez rendeljünk egy makrót, amely a vezérlés gerincét adja, és láncba szervezett effekt sorból áll a perem levágásoktól a transzformációkig. Nemcsak ez a releváns információ, hanem az is, hogy a makró milyen felhasználói paraméterek mentén lehessen hangolható, ugyanis, amint létrehoztuk, már nem konfigurálhatjuk újra, legfeljebb, ha új makrót alkotunk, és kicseréljük rá a régieket.
 
-Ezt a pipelinet szinte teljes mértékben ésszerűnek és elfogadhatónak tartom, így ezt fogjuk, bizonyos rugalmas módosításokkal impementálni.
+Ezt a pipelinet szinte teljes mértékben ésszerűnek és elfogadhatónak tartom, így ezt fogjuk, bizonyos rugalmas módosításokkal implementálni.
 
 Már előre eldöntöttük, hogy a 8 nézetet egyetlen Fusion Clipként olvasztjuk egybe, ami azt jelenti, hogy az összeolvasztott sávok különböző inputként lesznek jelen a Fusion gráfban. Páronként tudjuk csak szimpla Merge nodehoz kötni őket, mivel definiálnunk kell hátteret és előteret minden alkalommal, ezért a Merge nodeot a rugalmas alakíthatóság érdekben ne rakjuk bele a makróba, szervezzük azon kívül.
 
@@ -256,11 +256,11 @@ How to organize my Fusion graph nodes if I want to change overlap order of two s
 ```
 
 MI:
-A mesterséges intelligencia ajánlása, hogy Switch nodeot használva, alakítsunk ki küönféle merge láncolatokat, és igény szerint váltsunk a kettő között. Ez egy ésszerű, általános megoldás, olyan esetekben is, amikor egymástól jelentősen különböző merge sorrendre is szükségünk van.
+A mesterséges intelligencia ajánlása, hogy Switch nodeot használva, alakítsunk ki különféle merge láncolatokat, és igény szerint váltsunk a kettő között. Ez egy ésszerű, általános megoldás, olyan esetekben is, amikor egymástól jelentősen különböző merge sorrendre is szükségünk van.
 
 ![Javaslat, Switch node használatához](image/switchnode.png){: width="480"}
 
-Mivel azonban csak az rviz nézetet szeretnénk több képernyő fölé lapolva is használni, erőforrás pazarló lenne feleslegesen olyan merge sorrendek felépítése, ami alig tér el az alapból használttól. Fordítsuk meg a sorrendet, és a rétegek effekt utáni kimeneteit kössük a Switch nodeba, ahol váltani akarunk, és a Switch kimenetét kössüg a Merge nodehoz. 
+Mivel azonban csak az rviz nézetet szeretnénk több képernyő fölé lapolva is használni, erőforrás pazarló lenne feleslegesen olyan merge sorrendek felépítése, ami alig tér el az alapból használttól. Fordítsuk meg a sorrendet, és a rétegek effekt utáni kimeneteit kössük a Switch nodeba, ahol váltani akarunk, és a Switch kimenetét kössük a Merge nodehoz. 
 
 ![Fusion graph módosítása az átlapolás változtatásához](image/graph.png){: width="720"}
 ***Ábra:** Fusion graph kiegészítése annak érdekében, hogy az eredeti merge sorrend ne jelentsen gondot az egymásra lapolásnál. Az eredeti merge sorrend okos megválasztásával elkerülhető, hogy túl sok patchelésre legyen szükség, és a gráf átláthatatlanná váljon.*

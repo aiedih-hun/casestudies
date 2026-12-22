@@ -8,7 +8,7 @@ authors: Domonkos Ádám
 
 # RAG pipeline laborgyakorlat generálása Claude-dal
 
-Claude segítségével egy 90 perces egyetemi laborgyakorlat teljes anyagát állítottam elő RAG pipeline és LangChain témakörben, mesterszakos hallgatók számára. A végeredmény: előlaboratóriumi szillabus, négyrészes Jupyter notebook feladatsorral, CLI és Streamlit alkalmazáscsonkok, automatizált tesztfájlok és oktatói megoldások. Az MI eszköz: Claude Sonnet 4.5 (claude.ai, ~99 üzenetváltás).
+Claude segítségével egy 90 perces egyetemi laborgyakorlat teljes anyagát állítottam elő RAG pipeline és LangChain témakörben, mesterszakos hallgatók számára. A végeredmény: előlaboratóriumi szillabusz, négyrészes Jupyter notebook feladatsorral, CLI és Streamlit alkalmazáscsonkok, automatizált tesztfájlok és oktatói megoldások. Az MI eszköz: Claude Sonnet 4.5 (claude.ai, ~99 üzenetváltás).
 
 A modell által generált feladatsor használható volt és teljes mértékben megfelelt az elvártaknak. A dokumentumban felsorolt nehézségek és limitációk miatt azonban ez csak egy iránymutatás volt a feladatkidolgozás során mintsem egy kész, használható kimenet.
 
@@ -80,7 +80,7 @@ A Claude tisztázó kérdéseket tett fel a hallgatók szintjéről, GPU-elérhe
 
 A Claude ötrészes struktúrát javasolt, amelynek első blokkja (15 perc, RAG-összetevők bemutatása) a 90 percen belül szerepelt volna.
 
-A javasolt tematika nem fedett le elég nagy témakört, így manuális át kellett struktúrálnom a javasolt kimenetet. Az elméleti bevezető kikerült az előlaboratóriumi szilabuszba, a vektortárak önálló témává váltak. Emellett szükséges volt a témakörök további szűkítése is, hogy valóban csak a tananyagra vontakozó feladatok jelenjenek meg.
+A javasolt tematika nem fedett le elég nagy témakört, így manuális át kellett struktúrálnom a javasolt kimenetet. Az elméleti bevezető kikerült az előlaboratóriumi szillabuszba, a vektortárak önálló témává váltak. Emellett szükséges volt a témakörök további szűkítése is, hogy valóban csak a tananyagra vonatkozó feladatok jelenjenek meg.
 
 ### Notebook-kérések az első verzió után
 
@@ -134,7 +134,7 @@ Amikor egy használható, közel helyes notebook fájlt kaptam, mindig futtattam
 
 ### Teljes reset és újraindítás
 
-Miután a hibakeresés túltelitett kontextus felett zajlott, teljes resettel, akár új kontextus-ablak nyitásával indítottam újra a feladatot:
+Miután a hibakeresés túltelített kontextus felett zajlott, teljes resettel, akár új kontextus-ablak nyitásával indítottam újra a feladatot:
 
 ```
 Forget everything we discussed. Now I attached the final ipynb file which contains

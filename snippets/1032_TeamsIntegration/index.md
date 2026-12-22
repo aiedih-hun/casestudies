@@ -69,7 +69,7 @@ A csatorna ID-jának lekérdezésénél a Power Automate felesleges ciklust gene
 >
 > Miért tökéletes ez a megoldás?
 > 1. Nincs ciklus: A rendszer egyáltalán nem hoz létre `Apply to each` hurkot...
-> 2. Szigorú kiválasztás: A `first()` függvény kerekperec megmondja...
+> 2. Szigorú kiválasztás: A `first()` függvény kerek perec megmondja...
 
 ### Az alma és körte összehasonlítása (ID vs. userId)
 
@@ -93,4 +93,4 @@ Ezt azonnal vissza kellett vonni és újragenerálni, mivel a flow JSON-ja (és 
 
 ### Ha nincs Office365 előfizetés: sablon-pool valódi LLM-hívás helyett
 
-A HTTP funkció prémium szolgáltatás, és amennyiben nincs Office365 előfizetése a felhasználónak az AI Builder sem lesz elérhető. Ebben az esetben van lehetőség egy előre megírt, 8-10 elemű sablon-tömböt használni a változatos szöveggenerálásra. A listából választunk véletlenszerűen elemenként (`rand(0, length(variables('MessageTemplates')))`), és a névbehelyettítést egy `replace()` kifejezés végzi egy `Compose` lépésben, mielőtt a szöveg a `Post message in a chat or channel` akció „Message" mezőjébe kerül. Ez teljesen natív, nem igényel se admin consentet, se fizetős connectort, cserébe nem egyedi, minden alkalommal frissen generált szöveg.
+A HTTP funkció prémium szolgáltatás, és amennyiben nincs Office365 előfizetése a felhasználónak az AI Builder sem lesz elérhető. Ebben az esetben van lehetőség egy előre megírt, 8-10 elemű sablon-tömböt használni a változatos szöveggenerálásra. A listából választunk véletlenszerűen elemenként (`rand(0, length(variables('MessageTemplates')))`), és a névbehelyettesítést egy `replace()` kifejezés végzi egy `Compose` lépésben, mielőtt a szöveg a `Post message in a chat or channel` akció „Message" mezőjébe kerül. Ez teljesen natív, nem igényel se admin consentet, se fizetős connectort, cserébe nem egyedi, minden alkalommal frissen generált szöveg.

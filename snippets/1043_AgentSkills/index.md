@@ -88,7 +88,7 @@ Az [obra/superpowers](https://github.com/obra/superpowers) nem egy szolgáltatá
 /plugin install superpowers@superpowers-marketplace
 ```
 
-A skillek maguktól aktiválódnak, nevesíteni sem kell őket. Ha a modell elkezd funkciót írni, bejön a TDD skil,; ha hibát keres, a debugging skill.
+A skillek maguktól aktiválódnak, nevesíteni sem kell őket. Ha a modell elkezd funkciót írni, bejön a TDD skill, ha hibát keres, a debugging skill.
 
 Ebbe a kategóriába tartozik a TestMu AI közel ötven tesztelési skillje (pytest, Playwright, Cypress, JUnit, Selenium és társai) és a Trail of Bits biztonsági készlete is, statikus analízissel és Semgrep-szabályírással.
 
@@ -223,7 +223,7 @@ Ha a skill hosszabbra nőne, tedd a példákat külön fájlba. Egy `references/
 ## Tanulságok
 
 * A skill nem technológiai szempontból újít, csak egy mappa és egy markdown fájl. Az érték a fokozatos feltárásban van, vagyis abban, hogy sok tudást lehet elérhetővé tenni anélkül, hogy a kontextus tele lenne vele.
-* A `description` a triggerelés egyetlen eszköze. Bele kell írni a konkrét szavakat és helyzeteket, amikre akítiválódnia kell, és inkább legyen bőbeszédű.
+* A `description` a triggerelés egyetlen eszköze. Bele kell írni a konkrét szavakat és helyzeteket, amikre aktiválódnia kell, és inkább legyen bőbeszédű.
 * A kész készletek közül a szolgáltatás-specifikusak adják a legtöbb előnyt. A deprecated API-hívások és az elavult importok a leggyakoribb hibaforrások, és pont ezeket orvosolja egy karbantartott, first-party skill.
 * Skillt csak megbízható forrásból szabad telepíteni, és át kell nézni a szkripteket. Ugyanaz a kockázat, mint bármilyen szoftvertelepítésnél.
 * Ha egy utasítás többedjére kerül bemásolásra be egy beszélgetésbe, át kell írni skillnek.

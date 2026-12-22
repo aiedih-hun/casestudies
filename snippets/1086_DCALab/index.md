@@ -24,7 +24,7 @@ Ha csak ezt az egy értékpapírt vásároljuk, a DCA stratégia történelmileg
 Na de mi van akkor, ha egy hosszabb időszakon keresztül esik a részvénypiac? Nem lehet valahogy kicselezni ezt a veszteséget? Lehet-e vajon úgy alakítani az alap DCA stratégiát, hogy jobb hozamot sajtoljunk ki vele, mindenféle cégelemzési ismeret nélkül? Mi van, ha adaptíve tartalékolunk vagy túlköltekezünk bizonyos esetekben és így alakítunk a DCA szabályokon? Bizonyos időközönként mindig van piaci esés, mi lenne, ha a hosszú emelkedések időtartamától tennénk függővé, mennyit fektetünk be?
 
 Ezekre a kérdésekre nehéz válaszolni, főleg, hogy sosem tudhatjuk mit hoz a jövő. Bármely stratégia tesztelésére az egyetlen lehetőség, ha a történelmi adatokon vizsgáljuk a módszerünket.
-Egy alapos vizsgálathoz azonban rengeteg esetet és beállítást érdemes kipróbálnunk, amey a nagy adahalmazok miatt, manuálisan lassú volna.
+Egy alapos vizsgálathoz azonban rengeteg esetet és beállítást érdemes kipróbálnunk, amely a nagy adathalmazok miatt, manuálisan lassú volna.
 Persze igénybe vehetünk AI segítséget arra, hogy egy adott problémával kapcsolatban kérdést tegyünk fel, de ha számtalan esetet kell megvizsgálnunk, az AI keresőmotorként való használata nem elegendő.
 
 Az ötlet az, hogy készítsünk egy olyan alkalmazást, amely Úgy képes általános kimutatásokat és eredményeket közölni bizonyos DCA alapú stratégiák között, hogy ráadásul a stratégia algoritmusa egyszerűen, futásidőben scriptelhető!
@@ -34,10 +34,10 @@ Az ötlet az, hogy készítsünk egy olyan alkalmazást, amely Úgy képes álta
 Szerettem volna úgy nekiállni a vibe codingnak, hogy az alkalmazás képességei már az első körben a lehető legrészletesebben specifikáltak legyenek. Ezek a fontos szempontok nagyvonalakban a következőképpen listázhatók:
 
 - A program a DCA stratégia köré épüljön elsősorban, a háttérben futó számítások bemeneti igényei is ehhez mértek, az alkalmazásnak képesnek kell lennie hiteles historikus pénzügyi adatokat megszerezni a vizsgált pénzügyi eszközhöz, a felhasználónak legyen lehetősége ezeket manuálisan is feltölteni.
-- A számítások kontextusát a felhasználó határozza meg, ide értve a vizsgálat időtartomány kezdő- és végpontját, a DCA stratégia befektetési frekvenciáját, a rendszeresen befektetendő pénz menniységét, a vizsgálatban részt vevő eszközöket és a stratégia scriptelhető leírását.
+- A számítások kontextusát a felhasználó határozza meg, ide értve a vizsgálat időtartomány kezdő- és végpontját, a DCA stratégia befektetési frekvenciáját, a rendszeresen befektetendő pénz mennyiségét, a vizsgálatban részt vevő eszközöket és a stratégia scriptelhető leírását.
 - A rendszeresen befektetendő pénz mennyiségére legyen opció az inflációs tényező mértékével való rendszeres növelésre
 - A scriptelés úgy működjön, hogy a felhasználó akár több soros kifejezést is implementálhat, ami a befektetési disztribúciós algoritmus törzse lesz. Az aktuális befektetésre lehessenek befolyással a felhasználó által megfogalmazható trigger események. A scripteléshez tartozzon részletes útmutató is.
-- A vizsgálatok konfigurációja, eredménye, legyen menthető és előhívhaó.
+- A vizsgálatok konfigurációja, eredménye, legyen menthető és előhívható.
 - A vizsgálat eredményeképp legyen lehetőség különféle stratégiák összehasonlítására, az eredmény tartalmazza az összes gyakori pénzügyi/befektetési és kockázati mutatót, az időbeli lefolyás szempontjából érdekes metrikák pedig legyenek grafikonon is ábrázolva.
 - Legyen néhány beépített konfigurációs preset a leggyakoribb viszonyítási alapként szolgáló eszközökhöz, mint S&P 500, Nasdaq 100, Russel 2000, 1 éves US diszkont kincstárjegy, 5/10/20/30 éves US államkötvények, arany, ezüst.
 - A validáció és az utólagos vizsgálhatóság érdekében, álljon rendelkezésre egy részletes report az alkalmazáson belül, az alkalmazás alkalmazott módszereinek, az eredmény metrikák pontos számításának matematikai hátteréről.
@@ -97,7 +97,7 @@ Create a production-ready, Python-based interactive web application (using a fra
    ```
 
 MI:
-Az eredmény log alapján egy könnyen futtatható, python alapú, webes UI-jal ellátott alkalmazást kaptunk, amely tartalmazza a kért dokmuentációt is, a scripteléshez tartozó útmutatókkal, a konfigurációk menthetőségét, trigger esemény létrehozhatóságát, eredménykimutatások, azok grafikus ábrázolását, mondhatni mindazt alapvetően, amit a specifikáció mentén megfogalmaztunk, plusz VS Codehoz alkalmas Dev Container konfigurációt is.
+Az eredmény log alapján egy könnyen futtatható, python alapú, webes UI-jal ellátott alkalmazást kaptunk, amely tartalmazza a kért dokumentációt is, a scripteléshez tartozó útmutatókkal, a konfigurációk menthetőségét, trigger esemény létrehozhatóságát, eredménykimutatások, azok grafikus ábrázolását, mondhatni mindazt alapvetően, amit a specifikáció mentén megfogalmaztunk, plusz VS Codehoz alkalmas Dev Container konfigurációt is.
 
 Itt az ideje kipróbálni működés közben!
 
@@ -113,7 +113,7 @@ Az alkalmazás sikeresen feléleszthető volt, az alap funkciók megfelelően m�
 
 Elsőként két olyan működésbeli hiányosságot találtam, amelyek nem egészen elégítik ki az eredeti elképzeléseinket.
 Az egyik az, hogy az alkalmazás hibát jelez, amennyiben az adott időben allokálandó pénzek összege nem egyezik a befektetésre szánt névleges értékkel. Azonban a stratégiák bővíthetősége szempontjából mégis szeretnénk, ha valamennyire eltérhetnénk a névleges összegtől, ezért specifikáljunk egy olyan megoldást, hogy egy kapcsolóval állítható legyen, hogy szigorúan be szeretnénk-e tartani a pontos névleges összeg elköltését.
-A másik gyanúra okot adó dolog pedig, hogy a tikcer alapján, a részvényindex presetek esetén a teljesítmény osztlékfizető és nem azt visszaforgató alapokat vesz figyelembe.
+A másik gyanúra okot adó dolog pedig, hogy a ticker alapján, a részvényindex presetek esetén a teljesítmény osztalékfizető és nem azt visszaforgató alapokat vesz figyelembe.
 Második iteráció gyanánt ezek javítására utasítottam az AI-t.
 
 USER:
@@ -138,7 +138,7 @@ Egyszerű stratégiákat könnyedén ki tudtam próbálni, főleg, hogy az alkal
 
 Már az alkalmazás első verziójával kaptunk lehetőséget paraméterek létrehozására, hasonlóan a trigger események definiálásához, ezek a paraméterek azonban lokális változóként működnek minden ciklusban, így átívelően nem használhatók több script hívás közt. Hasznos lenne, ha valamilyen globális változók képében erre is volna megoldás.
 
-Ami feltűnt, hogy ugyan léteznek előre definiát, kitűntetett globális változók az vizsgálati folyamat teljes íve során kezelt értékekre, mint az eddigi befektetett összeg, de például nem létezik globális változó a használt instrumentumokba fektetett eddigi összegekről, ami gyakori hivatkozási alap lehetne.
+Ami feltűnt, hogy ugyan léteznek előre definiált, kitüntetett globális változók az vizsgálati folyamat teljes íve során kezelt értékekre, mint az eddigi befektetett összeg, de például nem létezik globális változó a használt instrumentumokba fektetett eddigi összegekről, ami gyakori hivatkozási alap lehetne.
 Továbbá nem minden stratégiai hivatkozás fedhető le előre kitalált globális változókkal, amit az alkalmazás automatikusan generál, szükség volna olyan lehetőségre is, hogy ne csak trigger eseményt definiálhasson a felhasználó, hanem globális változót is.
 
 Mindezeket figyelembe véve, újabb utasítással igyekeztem bővíteni a specifikációk listáját.
@@ -168,7 +168,7 @@ Your provided solution works well technically, but I would like to request a few
 ```
 
 MI:
-A kért változtatásokat az AI elvégezte. Amit talán nem említettem és a program elég körültekintően segíti a scriptek debugolását különféle figyelmeztetésekkel. A teszt során ilyen hibajelenségre akadtam, ugyanis a legutolsó specifikáció mentén nemcsak a negatív allokáció lehetősége épült be a rendszerbe, de ehhez limitációk is születtek, mégpedig az, hogy sem a piaci érték (tehát a valós állományérték), se pedig a nettó tőke bázis értékw nem mehet nulla alá. Előbbi érthető, utóbbi viszont pont akadálya annak, hogy teljesen eladjuk egy eszköz állományát. Elég volna csak arra limitálni az eladásokat, hogy az állományérték ne legyen negatív (hitel, opciós shortolás nem érdekel bennünket ebben az alkalmazásban).
+A kért változtatásokat az AI elvégezte. Amit talán nem említettem és a program elég körültekintően segíti a scriptek debugolását különféle figyelmeztetésekkel. A teszt során ilyen hibajelenségre akadtam, ugyanis a legutolsó specifikáció mentén nemcsak a negatív allokáció lehetősége épült be a rendszerbe, de ehhez limitációk is születtek, mégpedig az, hogy sem a piaci érték (tehát a valós állományérték), se pedig a nettó tőke bázis értéke nem mehet nulla alá. Előbbi érthető, utóbbi viszont pont akadálya annak, hogy teljesen eladjuk egy eszköz állományát. Elég volna csak arra limitálni az eladásokat, hogy az állományérték ne legyen negatív (hitel, opciós shortolás nem érdekel bennünket ebben az alkalmazásban).
 
 USER:
 ```
@@ -237,16 +237,16 @@ w * amount - reallocation
 ![Volatilitás](image/dca_8.png){: width="1080"}
 ![Eredmény metrikák](image/dca_9.png){: width="1080"}
 
-Az sárga színnel ábrázolt, tiszta S&P 500 befektetéshez képest azt figyelhetjük meg elsősorban, hogy bár nem teszteltük időablakok sorozatára, hogy minden esetben igaz-e, de nagy valószínűséggel az S&P 500 teljesítményét, szimplán előre eltervezett mechanikus módszerrel szinte lehetetlen felülmúlni. A fő CAGR mérőszám azt mutatja, hogy évesített szinten 0.3 százalékpontos hátrányban van a saját stratégiánk, hozam tekintetében, ami egyben 5-10%-os hozamkülönbséget jelent 30 éves távlatban. Ezért a hátrányért cserébe viszont jelentős volatilitás csökkenést mutattunk ki a saját stratégiánk javára, ami azt jelenti, hogy a válaság időszakok során láthatóan közel 10%-kal (nem százalékponttal) kisebb kockázati szintünk. Az alkalmazás ezáltal akár segíthet passzív befektetési stratégiák egyéni kockázati szintjének beállításában.
+Az sárga színnel ábrázolt, tiszta S&P 500 befektetéshez képest azt figyelhetjük meg elsősorban, hogy bár nem teszteltük időablakok sorozatára, hogy minden esetben igaz-e, de nagy valószínűséggel az S&P 500 teljesítményét, szimplán előre eltervezett mechanikus módszerrel szinte lehetetlen felülmúlni. A fő CAGR mérőszám azt mutatja, hogy évesített szinten 0.3 százalékpontos hátrányban van a saját stratégiánk, hozam tekintetében, ami egyben 5-10%-os hozamkülönbséget jelent 30 éves távlatban. Ezért a hátrányért cserébe viszont jelentős volatilitás csökkenést mutattunk ki a saját stratégiánk javára, ami azt jelenti, hogy a válság időszakok során láthatóan közel 10%-kal (nem százalékponttal) kisebb kockázati szintünk. Az alkalmazás ezáltal akár segíthet passzív befektetési stratégiák egyéni kockázati szintjének beállításában.
 
 
 ## Tanulságok
 
 - Az elkészült alkalmazás egyszerűen futtatható, azonban a scriptelhetőségi igény miatt van némi íves tanulási görbéje a használatának.
 - A specifikációk kidolgozása és az ebből való utasítás készítés közepes mennyiségű időt vett igénybe (két másik hasonló jellegű, vibe codeolt alkalmazásomhoz viszonyítva), viszont cserébe a mérőszámok, kimutatások bőségesek és helyesnek tűnnek, egyszerű kutatásokhoz használható a program.
-- A globális változók létrehozhatósága segít kitágítani a DCA kereteit, alkalmassá válik tőle a szoftver arra is, hogy adott időintervallumokban tőke áthelyezést végezzünk, ne csak a rendszeres, befektetésre szánt összeget osszuk el minden ciklusban. Valójában olyannyira eltérhetűnk a DCA stratégiától, hogy az már közel sem nevezhető annak, az egyetlen nyoma a kötelező rendszerességű, előre megszabott befektetés képében marad meg, de igazság szerint ezt is átalakíthatjuk, hiszen globális változóban akár készpénzként is félretehetjük az időszakos összegeket.
+- A globális változók létrehozhatósága segít kitágítani a DCA kereteit, alkalmassá válik tőle a szoftver arra is, hogy adott időintervallumokban tőke áthelyezést végezzünk, ne csak a rendszeres, befektetésre szánt összeget osszuk el minden ciklusban. Valójában olyannyira eltérhetünk a DCA stratégiától, hogy az már közel sem nevezhető annak, az egyetlen nyoma a kötelező rendszerességű, előre megszabott befektetés képében marad meg, de igazság szerint ezt is átalakíthatjuk, hiszen globális változóban akár készpénzként is félretehetjük az időszakos összegeket.
 - Az alkalmazás korlátai ott érhetők tetten, hogy ciklikus műveletvégzésre lett felépítve, emiatt igazi stop-loss jellegű, hirtelen reakciót igénylő stratégiai komponensek implementálására nem alkalmas jelen formájában, bár valószínűleg alkalmassá lehetne tenni 1-2 fejlesztési iterációval. Mivel napi gyakoriságú befektetési lehetőségünk is van, ezért nehézkesen, de akár napi mintavétel mentén viszonylag reagens stratégiákat is implementálhatunk, de az sem éri el a daytrading szintű reakciós időt. Persze az eredeti cél inkább eszközosztályok vizsgálatát tűzte ki célul, ahol ezen hirtelen reakciós lehetőségek ritkán érdekesek, az alkalmazás mindenesetre egyelőre nem univerzális.
-- Első továbbfejlesztési lehetőségként a leghasznosabb fejlőséd az lenne, ha nemcsak egy időablakra tudnánk vizsgálódni egyszerre, hanem időablak sorozatra is, hogy akár mozgóátlagokra is tudjunk eloszlásokat és időbeli változásokat kimutatni.
+- Első továbbfejlesztési lehetőségként a leghasznosabb fejlesztés az lenne, ha nemcsak egy időablakra tudnánk vizsgálódni egyszerre, hanem időablak sorozatra is, hogy akár mozgóátlagokra is tudjunk eloszlásokat és időbeli változásokat kimutatni.
 
 ***Van-e értelme/előnye az alkalmazásnak?***
 
@@ -254,4 +254,4 @@ Felmerülhet a kérdés, hogy van-e valódi haszna egy ilyen alkalmazás elkész
 
 Erre az volna a válaszom, hogy az alkalmazás erőssége a fix keretrendszerbe épített scriptelési lehetőség, amellyel egyrészt biztosíthatjuk azt, hogy azonos körülmények mentén végezzük az összehasonlításokat, ne függjünk a promptolt AI modell aktuális találataitól, másrészt a vizsgálatok utasításainak nagy része állandó lenne, az alkalmazás során pedig szinte csak a scriptek megírásával kell törődnünk. A skill készítése az alkalmazás helyett ugyan középút lehetne, de a biztos eredmény érdekében előfordulhat, hogy amellett is pontosabb kontextust kell megadnunk, nemcsak egyszerűen a scriptet.
 
-Az alkamazáls letölthető [innen](resource/dca_lab.zip).
+Az alkalmazás letölthető [innen](resource/dca_lab.zip).

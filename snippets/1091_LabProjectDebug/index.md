@@ -21,14 +21,14 @@ A kezdeti állapotban fennálló bug-ok és hiányosságok az alábbiak voltak:
 - A hangerő mindig 0-ról indult, és hiába állítottam feljebb, a következő lejátszáskor újra visszaugrott 0-ra, holott a csúszkán ez nem látszott.
 - Az első lejátszás parancsot mindig a PC-n kellett kiadni, az eszköz nem tudta kezdeményezni a lejátszást, csak ha már a PC egyszer elküldte az adatokat.
 - A PC-s alkalmazásban a lejátszás/szünet billentyűparancsot mindig kétszer kellett megnyomni, hogy érvényre jusson.
-- Ha az érintőkijelzőn nyomtam stop gombot, az megállította a zenét, de a PC-s app olyan állapotba került, hogy nem lehetett mégegyszer elindítani a lejátszást.
+- Ha az érintőkijelzőn nyomtam stop gombot, az megállította a zenét, de a PC-s app olyan állapotba került, hogy nem lehetett még egyszer elindítani a lejátszást.
 - A lejátszás parancsra nem mindig indult el a zene, annak ellenére, hogy a lejátszás állapotjelző és megfelelő zeneszámhoz tartozó szöveges metaadatok helyesen megjelentek a kijelzőn.
 - Bár a kijelzőn volt gomb a több zeneszám közötti léptetésre, a funkció nem volt implementálva sem a firmware-ben, sem a PC-s host applikációban.
 - Ha az applikációban nyomogattam a billentyűparancsokat, azokat logolta a terminál ablakban, viszont a hardver kijelzőjén történt gombnyomások nem jelentek meg a logban, csak az állapot váltották.
 
 Az USB kommunikáció, főleg beágyazott környezetben, kód szempontjából eléggé összetett. A hang továbbításához az USB adatfogadásnak, a pufferek kezelésének és a hangkimenetet kiszolgáló DMA-nak is együtt kell működnie. Ehhez még hozzájön a PC-s program és a kijelző felől érkező parancsok összehangolása. Mivel nem én hoztam létre ezeket a projekteket, egyedül feltérképezni és kijavítani minden hibát nagyon hosszadalmas lett volna, és nem is biztos, hogy sikerül. Ezért kértem az MI segítségét.
 
-A munkát az OpenAI **Codex** asztali alkalmazásával, **GPT-6 Astra** modellt használva végeztem, amely hozzáfért a helyi projektfájlokhoz. A kód átnézésében és módosításában az MI segített, az aktuális állapotot én kipróbáltam mindig az eszközökön, és a tapasztalatok visszejelzésével haladtunk lépésről lépésre. Szándékosan nem egy prompt-ban akartam leírni az összes hibát, hogy minden javítási lépés után ki tudjam próbálni, és ha esetleg rossz irányba menne a módosítás, időben tudjak korrigálni. Emellett az is lényeges szempont volt, hogy ne gondolja újra az egész projektstruktúrát, csak a meglévő fájlokat, függvényeket, paramétereket módosítsa, hiszen a laborgyakrolaton a mérési feladatok az eredeti projekthez lettek kitalálva. Ezeken nem szerettem volna módosítani.
+A munkát az OpenAI **Codex** asztali alkalmazásával, **GPT-6 Astra** modellt használva végeztem, amely hozzáfért a helyi projektfájlokhoz. A kód átnézésében és módosításában az MI segített, az aktuális állapotot én kipróbáltam mindig az eszközökön, és a tapasztalatok visszajelzésével haladtunk lépésről lépésre. Szándékosan nem egy prompt-ban akartam leírni az összes hibát, hogy minden javítási lépés után ki tudjam próbálni, és ha esetleg rossz irányba menne a módosítás, időben tudjak korrigálni. Emellett az is lényeges szempont volt, hogy ne gondolja újra az egész projektstruktúrát, csak a meglévő fájlokat, függvényeket, paramétereket módosítsa, hiszen a laborgyakrolaton a mérési feladatok az eredeti projekthez lettek kitalálva. Ezeken nem szerettem volna módosítani.
 
 ## Tanulságok
 
@@ -148,7 +148,7 @@ A lejátszást vezérlő parancsok ezután már jól működtek.
 
 ### A zene néha nem indul el
 
-A vezérlés javítása után még maradt egy nehezebben reprodukálható hiba. A Play parancsra időnként nem indult el a zenelejátszás (sem az időszámláló), habár a dal szöveges metaadataimegjelentek, és a kijelző lejátszást jelzett.
+A vezérlés javítása után még maradt egy nehezebben reprodukálható hiba. A Play parancsra időnként nem indult el a zenelejátszás (sem az időszámláló), habár a dal szöveges metaadatai megjelentek, és a kijelző lejátszást jelzett.
 
 Prompt:
 

@@ -23,18 +23,18 @@ Kézzel írni parser és kivonatoló alkalmazást valószínűleg így sem érn�
 
 ### *Kontextus*
 
-A brókerszámlát az Interactive Brokers (IBKR) biztosítja, azon belül adómentes *Tartós Befetetési Számla* alszámlákat használok, állományi díj nincs, a rendszeres havidíj állandó és elhanyagolható, így ezen szempontokat nem is szeretném figyelembe venni a portfólió teljesítmény tekintetében, kivéve a tranzakciós díjakat, mert azok szorosan a befektetési tevékenység részét képezik.
+A brókerszámlát az Interactive Brokers (IBKR) biztosítja, azon belül adómentes *Tartós Befektetési Számla* alszámlákat használok, állományi díj nincs, a rendszeres havidíj állandó és elhanyagolható, így ezen szempontokat nem is szeretném figyelembe venni a portfólió teljesítmény tekintetében, kivéve a tranzakciós díjakat, mert azok szorosan a befektetési tevékenység részét képezik.
 A magyar adóilletőséggel elérhető Tartós Befektetési Számla miatt a brókerszámlák alapdevizája HUF, a befizetések is HUF devizában történnek, míg az értékpapírok többsége USD-ben vásárolt, így a portfólió teljesítmény a deviza árfolyamok változásától is függ rövid távon.
 A számlákon való aktivitás befektetési módszertanokat követ, így egy kereskedésre szánt számlához képes kevesebb tranzakcióval kell dolgozni, a tranzakciók teljes listájának archiválása indokolható.
 
 ### *Hiányzó metrikák - Mi az, ami nincs, de kéne?*
 
 **USD alapú teljesítmény kimutatás**
-A HUF alapdeviza miatt (amit nem szeretnék átállítani) a brókerszámla szolgáltató HUF alapon jelzi a protfólió teljesítményt, miközben az összemérhetőség tekintetében sokkal célszerűbb lenne az USD alapú elszámolás. Szeretném, hogy a tranzakciók pillanatában is és a pillanatnyi teljesítmény értékeléséhez is legyenek USD alapú számítások.
+A HUF alapdeviza miatt (amit nem szeretnék átállítani) a brókerszámla szolgáltató HUF alapon jelzi a portfólió teljesítményt, miközben az összemérhetőség tekintetében sokkal célszerűbb lenne az USD alapú elszámolás. Szeretném, hogy a tranzakciók pillanatában is és a pillanatnyi teljesítmény értékeléséhez is legyenek USD alapú számítások.
 
 **MWR teljesítménymetrika TWR helyett**
 A brókerszámlák a portfólió teljesítmény mérésére TWR (Time Weighted Return) számítást használnak. Ez azt jelenti, hogy a számlára befele és számláról kifele történő készpénzáramok közt időszeleteket definiálnak és ezeken belül mérik a portfólió teljesítményét, majd a részteljesítményeket súlyozottan átlagolják az időszelet hossza szerint. Ez azonban nem megfelelő számunkra, mert inkább méri a döntéseink teljesítményének átlagát, mint a vagyonunk gyarapodásának teljesítményét.
-Sokkal megfelelőbb volna az MWR (Money Weighted Return) módszerhez hasonló számítás, amely során minden egyes tőkebeáramlás (esetünkben inkább pozíció vásárlás) alkalmával annak a tőke szeletnek az egyedi teljesítményét méri, majd ezeket átlagolja az alaptőkék szerint súlyozva. Mivel alapvetően nem akarunk készpénzt tartani a számlán huzamos ideig, és a pozítiók teljesítményét külön-külön nem szeretnénk vizsgálni, elegendő, ha a tranzakciók bruttó értékét vesszük tőke be- vagy kiáramlásnak a portfóliót tekintve. Tehát az összesített tőkealapot a tranzakció értékek, eltelt idővel súlyozott előjeles összege kéne jelentse, amit a teljes portfólió aktuális értékéhez viszonyítanánk.
+Sokkal megfelelőbb volna az MWR (Money Weighted Return) módszerhez hasonló számítás, amely során minden egyes tőkebeáramlás (esetünkben inkább pozíció vásárlás) alkalmával annak a tőke szeletnek az egyedi teljesítményét méri, majd ezeket átlagolja az alaptőkék szerint súlyozva. Mivel alapvetően nem akarunk készpénzt tartani a számlán huzamos ideig, és a pozíciók teljesítményét külön-külön nem szeretnénk vizsgálni, elegendő, ha a tranzakciók bruttó értékét vesszük tőke be- vagy kiáramlásnak a portfóliót tekintve. Tehát az összesített tőkealapot a tranzakció értékek, eltelt idővel súlyozott előjeles összege kéne jelentse, amit a teljes portfólió aktuális értékéhez viszonyítanánk.
 
 **CAGR**
 A hosszú távú teljesítménymérés legfontosabb mértéke az évesített növekedési ráta, szeretnénk ezért egy megbízható számítást a CAGR (Compound Annualized Growth Rate) értékére, forintban és dollárban is.
@@ -49,7 +49,7 @@ Az indexet befektetési alapok értékpapírjának formájában (ETF) vásárolh
 
 A megoldás 2026.11.03.-án készült el a Claude Sonnet 5.5 modelljével, webes chat mentén futtatva, max efforton.
 
-A saját igényem elsősorban az volt, hogy ne kézzel kelljen többé a saját táblázataimat szerkesztenem, hanem Activity Statement dokumentumokat inputként megadva, bármikor generálhassam magamnak a táblázatot. Éppen ezért, a már meglévő táblázatom formátumát és az ott használt számításokat vettem alapul, hogy az elkalmazás alapvetően ezeket reprodukálja.
+A saját igényem elsősorban az volt, hogy ne kézzel kelljen többé a saját táblázataimat szerkesztenem, hanem Activity Statement dokumentumokat inputként megadva, bármikor generálhassam magamnak a táblázatot. Éppen ezért, a már meglévő táblázatom formátumát és az ott használt számításokat vettem alapul, hogy az alkalmazás alapvetően ezeket reprodukálja.
 
 ### *Prompt*
 
@@ -182,17 +182,17 @@ Az alkalmazás viszonylagos robusztus működése ellenére megjelentek eddig ne
 A szoftver robusztusságához hozzátartozik, hogy mindezen bugokat az alkalmazás warning jelzésekkel adta tudtomra, így könnyen felderíthettem a problémák mibenlétét.
 
 **Split események kezelése**
-Előfordul, hogy időnként egy részvényeket kibocsátó vállalat úgy dönt, hogy több részre osztja a részvény jegyzéseiteit, arányosan hozzáigazítva az árfolyamát is, így nem változik, a pozíció összértéke, csak az egységár, és a darabszám. Az ilyen esemény automatikusan történik, nem egy befektető által kezdeményezett tranzakció, így ha csak azokat összesítjük, ugrásszerű eltérés fog mutatkozni a birtokolt részvények darabszámában, a valódi pozícióhoz képest. Ezt láthatjuk a következő képen is:
+Előfordul, hogy időnként egy részvényeket kibocsátó vállalat úgy dönt, hogy több részre osztja a részvény jegyzéseit, arányosan hozzáigazítva az árfolyamát is, így nem változik, a pozíció összértéke, csak az egységár, és a darabszám. Az ilyen esemény automatikusan történik, nem egy befektető által kezdeményezett tranzakció, így ha csak azokat összesítjük, ugrásszerű eltérés fog mutatkozni a birtokolt részvények darabszámában, a valódi pozícióhoz képest. Ezt láthatjuk a következő képen is:
 ![Nem kezelt split esemény hatása](image/portfolitracker_3.png){: width="1080"}
 ***Ábra:** Az activity statement összefoglalójában szereplő valós pozíció nagyobb darabszámot mutat, mint az adatbázis tranzakciók összeadásából képzett összege.*
 
-A split eseményt kezelhetnénk az arról készült report bejegyzés valamilyen felismerésével, viszont releváns információt ez nem kimondottan szolgáltat számunkra, az alaptőke összege nem változik a pozíción belül. Éppen ezért sokkal robusztusabb megoldás, ha az aktuális pozíciókra részletezett portfólió összegzést nem a tranzakciókból származtatjuk, hanem a feltöltött, időben legújab activity statement 'Open positions' összegző táblázat részéből, hiszen az az állapot biztosan helyes. Ezt meg kell változtatnuk a számítási módszereken belül.
+A split eseményt kezelhetnénk az arról készült report bejegyzés valamilyen felismerésével, viszont releváns információt ez nem kimondottan szolgáltat számunkra, az alaptőke összege nem változik a pozíción belül. Éppen ezért sokkal robusztusabb megoldás, ha az aktuális pozíciókra részletezett portfólió összegzést nem a tranzakciókból származtatjuk, hanem a feltöltött, időben legújabb activity statement 'Open positions' összegző táblázat részéből, hiszen az az állapot biztosan helyes. Ezt meg kell változtatnunk a számítási módszereken belül.
 
 **Hiányzó árfolyam találat**
 A generált megoldás yahoo finance API-t használ a historikus árfolyamok lekérdezésére. Előfordulhat azonban, főleg nem amerikai tőzsdén jegyzett eszközök esetén, hogy az activity statementben szereplő ticker szimbólum nem egyezik meg az API referenciájával.
 Mivel alapvetően a teljes portfólió teljesítményét nézzük, és az ilyen eszközben fektetett tőke értéke pontosan dokumentálva van, ebben az esetben, amikor hiányzik az aktuális árfolyam lékrése, lehetőség nyílik kézzel is kitölteni az aktuális árfolyam mezejét. Ez a legrobusztusabb megoldás, hisz akkor is működik, ha az adott papír egyáltalán nem szerepel a yahoo finance-en, ellenben viszont kényelmetlen.
 
-Amennyiben a későbbiekben szükségünk lenne nemcsak az alkalmazás frissítésekor lekért adakot eltárolni és megjeleníteni grafikus formában, hanem szeretnénk a portfóliónk kezdetétől ábrázolni a teljesítményt, akkor szükség lenne vagy arra, hogy kézzel feltölthessük a meghatározott formátumú árfolyam táblázatokat, vagy pedig lehetővé kell tennünk, hogy az adott értékpapírhoz kézzel rendelhessünk hozzá olyan ticker referenciát, amely a yahoo finance API számára értelmezhető.
+Amennyiben a későbbiekben szükségünk lenne nemcsak az alkalmazás frissítésekor lekért adatokat eltárolni és megjeleníteni grafikus formában, hanem szeretnénk a portfóliónk kezdetétől ábrázolni a teljesítményt, akkor szükség lenne vagy arra, hogy kézzel feltölthessük a meghatározott formátumú árfolyam táblázatokat, vagy pedig lehetővé kell tennünk, hogy az adott értékpapírhoz kézzel rendelhessünk hozzá olyan ticker referenciát, amely a yahoo finance API számára értelmezhető.
 
 **Összevont, portfólió szintű nézet hiánya**
 Jelenleg csak alszámlákra lebontva képes az alkalmazás kimutatásokat végezni, eredményeket ábrázolni. Ez egy hasznos feature, tartsuk meg, viszont legyen egy olyan nézet is, ahol az összes számla összevont eredménye, pozíciói egyként láthatók.
@@ -204,7 +204,7 @@ Ugyan az abszolút hozamkülönbség a portfóliónk és a fiktív S&P500 strat�
 ***Ábra:** A dashboard, a számlakivonatok feltöltése után. A jobb alsó nagy metrika nem az, amit szerettünk volna látni, CAGR érték kellene, hogy szerepeljen helyette.*
 
 **Lezárt pozíciók megjelenése a portfólió kimutatásban**
-Az összesített pozíció kimutatás úgy készül, hogy a tranzakciók összegződnek. Emiatt azon értékpapírokra is megmarad a bejegyzé, 0 darabbal, amelyeket megvásároltunk, majd később mind eladtunk. Nincs szükség arra, hogy ezeket a tételeket is lássuk, hiszen aktuálisan már nem birtoklunk belőlük egyet sem, így a split esemény kezeléséhez hasonlóan, a nyitott pozíciókból származtatott kimutatás megoldaná ezt a bugot.
+Az összesített pozíció kimutatás úgy készül, hogy a tranzakciók összegződnek. Emiatt azon értékpapírokra is megmarad a bejegyzés, 0 darabbal, amelyeket megvásároltunk, majd később mind eladtunk. Nincs szükség arra, hogy ezeket a tételeket is lássuk, hiszen aktuálisan már nem birtoklunk belőlük egyet sem, így a split esemény kezeléséhez hasonlóan, a nyitott pozíciókból származtatott kimutatás megoldaná ezt a bugot.
 
 **Töredék devizák visszamaradása a portfólió kimutatásban**
 Numerikus számítási hibák miatt előfordul, hogy a kimutatás elhanyagolható tételt mutat egy, általunk a valóságban már nem birtokolt devizából (bizonyos szint alatt a bróker automatikusan átváltja az alap devizára, így lehetetlen, hogy kis mértékű töredék devizánk legyen).
@@ -212,7 +212,7 @@ Amennyiben ilyen előfordul, állítsunk be egy határértéket (pl. 0.5) amely 
 
 ### *Kiegészítő promptok, bugok megoldására, finomításra*
 
-A fentebb részletett problémák megoldására két lépésben kértem korrekciót az AI eszköztől. Az eremény mindkétszer a frissített, technikailag és végül funkcionálisan is jól működő kód lett. A promptok szövege a következő volt:
+A fentebb részletezett problémák megoldására két lépésben kértem korrekciót az AI eszköztől. Az eredmény mindkétszer a frissített, technikailag és végül funkcionálisan is jól működő kód lett. A promptok szövege a következő volt:
 
 ```
 ### Supplementary Requirements & Refinements
@@ -252,7 +252,7 @@ This exclusion must apply to the dashboard views, currency summaries, and export
 A program legutolsó iterációjára azt mondhatom, hogy mindenre képes, amire specifikáltam, a fellelt bugok elhárultak, miközben az eredeti célok sértetlenül maradtak.
 
 ![Javított dashboard](image/portfolitracker_5.png){: width="1080"}
-***Ábra:** Javított dashboard nézet. A jobb alsó metrika már a kívánt CAGR. Ráadásul már választhatünk összesített kimutatást is.*
+***Ábra:** Javított dashboard nézet. A jobb alsó metrika már a kívánt CAGR. Ráadásul már választhatunk összesített kimutatást is.*
 
 ![Javított dashboard](image/portfolitracker_7.png){: width="1080"}
 ***Ábra:** Javított mentés és export. Ezúttal már az összesített portfólió formájában is exportálhatunk táblázatot.*
@@ -268,6 +268,6 @@ Anélkül, hogy valódi bizonyítható érvénnyel beszélhetnék a siker kulcs 
 
 * Részletes, matematikailag kifejezésekkel támogatott kezdő prompt. Az eredeti cél egy exportálható táblázat lett volna, annak minden lényeges cella szekciója részletesen specifikálva lett, ezen kívül a technikai elvárások már elsőre meghatározásra kerültek.
 * Csatolt példák user inputra. Az első iteráció sikerét segítette az átadott két példa dokumentum, amelyeket később az alkalmazás felhasználői bemenetként várhat. Ugyan ezek formátuma nyilvános egyébként is, de valószínűleg biztosabb az eredmény, ha konkrét példákkal tudunk szolgálni a saját problémánk mentén.
-* Promptok AI általi előzetes formázása. A nyers prompt kifejezéseinek pontosításán, főleg az elnagyolt, nyers matematika specifikációk pontosításán és egységesítésén sokat segített a prompt előfeldolgozasa.
-* Futtatási teljesítmény. Az AI modellt Max effort módon futtattam próba gyanánt, de valószínűleg ennél egy-két szinttel csökkentetteb módban is megfelelő eredményt kaptam volna, egyéb tapasztalataim alapján. A hosszú igénybevétel ellenére, alapos belső validáció és tesztek mentén valósult meg a kódgenerálás, panaszom nem lehet ebből a szempontból.
+* Promptok AI általi előzetes formázása. A nyers prompt kifejezéseinek pontosításán, főleg az elnagyolt, nyers matematika specifikációk pontosításán és egységesítésén sokat segített a prompt előfeldolgozása.
+* Futtatási teljesítmény. Az AI modellt Max effort módon futtattam próba gyanánt, de valószínűleg ennél egy-két szinttel csökkentettebb módban is megfelelő eredményt kaptam volna, egyéb tapasztalataim alapján. A hosszú igénybevétel ellenére, alapos belső validáció és tesztek mentén valósult meg a kódgenerálás, panaszom nem lehet ebből a szempontból.
 * Iteratív finomítás. A szükséges kiegészítések, finomítások nem egyszerre lettek átadva. Ez elsősorban azért történt, mert a folyamatos felhasználói tesztelés során nem egyszerre buktak ki a hiányosságok, viszont így, hogy iteratív módon történtek a kiegészítések, könnyebb volt tesztelni, és valószínűleg a konzisztens kód kiegészítés is könnyebb az AI modell számára.

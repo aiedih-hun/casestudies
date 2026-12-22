@@ -77,5 +77,5 @@ A JSON konfiguráció `"command"` kulcsánál a `py` rövidítés helyett megadt
 
 ### Engedélyek
 
-A Claude Desktop minden alkalommal, amikor egy újabb tool-t használunk, engedélyt kér a kérés végrehajátására. Érdemes az "Always allow" lehetőséget választani, így a későbbiekben nem fog megjelenni az üzenet.
+A Claude Desktop minden alkalommal, amikor egy újabb tool-t használunk, engedélyt kér a kérés végrehajtására. Érdemes az "Always allow" lehetőséget választani, így a későbbiekben nem fog megjelenni az üzenet.
 ![Az "Always allow" lehetőséget választva, a későbbiekben nem fog megjelenni az üzenet.](images/engedely.png)

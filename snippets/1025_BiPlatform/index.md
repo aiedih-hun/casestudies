@@ -24,7 +24,7 @@ A cél egy autonóm befektetésmonitorozó és prediktáló környezet kialakít
 
 ## Elvárások
 
-A feldat megvalósítása során az egyes technológiák adottak:
+A feladat megvalósítása során az egyes technológiák adottak:
 * Apache Spark végrehajtó motor
 * Apache Airflow ütemező
 * MSSQL Server adattárház
@@ -275,14 +275,14 @@ A felmerülő problémák:
 - Hibás volume definíció mssql esetén (a hibaüzenet ellenére az airflow-n akart változtatni az LLM, többedik prompt után az első StackOverflow postban volt a megoldás)
 - Airflow esetén hiányos `requirements.txt` és `Dockerfile` fájlok miatt nem indult el
 - Hiányos `docker-compose` és `Dockerfile` spark esetén, így sem a worker sem a master nem tudott elindulni (a megoldásaival további nyilvánvaló hibákat vezetett be magának)
-- Töltéshez fel kellett konfigurálni az Airflow conneciton-jeit
+- Töltéshez fel kellett konfigurálni az Airflow connection-jeit
 - Spark és Airflow-t nem rakta azonos volume-ba így nem láttak rá közösen a töltésre
 - Spark és Airflow alapból más Python verziókat használ
 - A Spark más verzióban volt az Airflow esetén beimportálva, mint a worker, illetve master-ben
 - Az adatbázis driver-ek nem voltak megfelelően az egyes konténerekbe másolva, illetve azokat nem használta az Airflow
 - A Spark worker és master más Python verziókkal jöttek létre
 
-Összességében ezt a feladatot az AI használata csak nehezítette. A felül felsorolt problémáknál egyenként alsóhangon egy legalább 2-3 iterációból álló beszélegtés kellett csupán arra, hogy a hiba okát megértse. Annak ellenére, hogy a kezdő prompt-ban szerepeltek a Docker, illetve compose és további konfigurációs állományok. Ebből kifolyólag lassan és gyengén tudott előrelépéseket javasolni és a javasolt megoldás gyakran még így is kevésnek bizonyult. A kezdetei konfiguráció bár első megközelítésre hasznosnak tűnhetett, a véget nem érő javítási terációk a kiinduló állapotot teljes mértékben megváltoztatták.
+Összességében ezt a feladatot az AI használata csak nehezítette. A felül felsorolt problémáknál egyenként alsóhangon egy legalább 2-3 iterációból álló beszélgetés kellett csupán arra, hogy a hiba okát megértse. Annak ellenére, hogy a kezdő prompt-ban szerepeltek a Docker, illetve compose és további konfigurációs állományok. Ebből kifolyólag lassan és gyengén tudott előrelépéseket javasolni és a javasolt megoldás gyakran még így is kevésnek bizonyult. A kezdetei konfiguráció bár első megközelítésre hasznosnak tűnhetett, a véget nem érő javítási iterációk a kiinduló állapotot teljes mértékben megváltoztatták.
 
 Az LLM minden egyes komponens esetén képes volt további hibákat tartalmazó konfigurációs állományokat generálni.
 
@@ -317,7 +317,7 @@ szintén:
 
 3.5.2
 ```
-Ez lényegében pont egyenértékű azzal, mint, amihhez hasonlót én is kezdtem volna mint laikus, azonban az AI-ra úgy tekintettem, mint amely nálam jártasabb ezen a területen, így a hibaüzenetek alapján képes diagnosztizálni és megfelelő kódot generálni. 
+Ez lényegében pont egyenértékű azzal, mint, amihez hasonlót én is kezdtem volna mint laikus, azonban az AI-ra úgy tekintettem, mint amely nálam jártasabb ezen a területen, így a hibaüzenetek alapján képes diagnosztizálni és megfelelő kódot generálni. 
 A végeláthatatlannak tűnő iterációkat követve, pusztán az hibaüzenetre rákeresve gyakran megoldásokat találtam StackOverflow, amely tovább erősíti az AI-val szemben a kételyt.
 
 
@@ -436,7 +436,7 @@ Ennek ellenére a hatékonyságbeli különbség jelentős volt: míg a komplex 
 
 ## Airflow DAG-ok elkészítése
 
-Ebben a lépésben a meglévő betöltéseket szeretném ütemezni. Az Apache Airflow DAG (irányított körmentes gráf) formájában ad lehetősget műveletek ütemezésére, ahol egy végrehajtandó feladat a gráf egy pontja, az irányított él pedig a függés irányát jelzi. A feladat meglehetősen egyszerű, így elöljáróban arra számítottam, hogy nem okoz különesebb nehézséget a modellnek.
+Ebben a lépésben a meglévő betöltéseket szeretném ütemezni. Az Apache Airflow DAG (irányított körmentes gráf) formájában ad lehetőséget műveletek ütemezésére, ahol egy végrehajtandó feladat a gráf egy pontja, az irányított él pedig a függés irányát jelzi. A feladat meglehetősen egyszerű, így elöljáróban arra számítottam, hogy nem okoz különösebb nehézséget a modellnek.
 
 Prompt:
 ```txt
@@ -504,9 +504,9 @@ with DAG(
 ```
 ### Eredmények
 
-A DAG elsőre helyesn lefutott.
+A DAG elsőre helyesen lefutott.
 ![dag](image.png)
-Az eredmény nem lepett meg, mivel a feladat meglehetősen egyszerű volt. Alapvetően az Airflow konfgurálás unalmas tud lenni és repetitív jellege miatt könnyen elrontható. Ilyen feladatra, ahogy az megbizonyosodott egy kellően pontosan definiált prompt alapján, rengeteg időt tudunk spórolni DAG-ok generálásával.
+Az eredmény nem lepett meg, mivel a feladat meglehetősen egyszerű volt. Alapvetően az Airflow konfigurálás unalmas tud lenni és repetitív jellege miatt könnyen elrontható. Ilyen feladatra, ahogy az megbizonyosodott egy kellően pontosan definiált prompt alapján, rengeteg időt tudunk spórolni DAG-ok generálásával.
 
 
 ## Prediktáló modellek kezelése (kiválasztása, tanítása, lecserélése)
@@ -550,7 +550,7 @@ Egy példa DAG:
 
 ```
 
-Nem vártam az AI-tól konkrét megoldást, tudtam, hogy ez pár fájl módosításánal komplexebb, illetve megigényli a kész komponensek elemzését, így kíváncsi voltam, hogy milyen válasszal áll elő.
+Nem vártam az AI-tól konkrét megoldást, tudtam, hogy ez pár fájl módosításánál komplexebb, illetve megigényli a kész komponensek elemzését, így kíváncsi voltam, hogy milyen válasszal áll elő.
 A válasz egy terv volt, hogy miket, hogyan kell módosítani, azonban csupán nagy vonalakban, főleg ábrákkal:
 ```txt
 Airflow
@@ -566,7 +566,7 @@ Prediction Spark Job
 SQL Write
 ```
 
-Megkértem ezt követően, hogy adja vissza a konkrét módosításokat és generálja le az új szükséges fájlokat, azonban ehelyett azt javasolta, hogy haladjunk lépésről lépésre. Kíváncsiság képpen kipróbáltam a Claude-al is, amely 30 perc gondolkodás után adott hasonló választ.
+Megkértem ezt követően, hogy adja vissza a konkrét módosításokat és generálja le az új szükséges fájlokat, azonban ehelyett azt javasolta, hogy haladjunk lépésről lépésre. Kíváncsiságból kipróbáltam a Claude-al is, amely 30 perc gondolkodás után adott hasonló választ.
 > Az AI bár képes lenne gyakran megoldani a problémát, ha az rengeteg generálással, kimenettel járna, akkor hajlamos megállni és feltartani a választ egy alapvetőnek tűnő kérdéssel, esetleg kéréssel. 
 >Például, akárhogy kérjük meg, nem hajlandó elszámolni 1-től 1000-ig, hiába képes rá. Akárhogyan is próbálkozunk nem lehet rávenni, hogy egyben számoljon el.
 

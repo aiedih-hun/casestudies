@@ -13,8 +13,8 @@ authors: Várhegyi Melinda
 A feladat egy Wordle szójáték klón elkészítése volt .NET MAUI keretrendszerben, C# nyelven,
 Windows platformra célozva (`net8.0-windows10.0.19041.0`), Visual Studio 2022-ben. 
 A Wordle játék lényege röviden: Egy 5 betűs szavakat tartalmazó szólistából sorsolunk egy feladványt, 
-melyet a felhasználó megpróbál megfeljebb 6 próbálkozásból kitalálni. Minden beküldött tippjének 
-betűit kiértéklejük aszerint, hogy a feladvány tartalmazza-e az adott betűt. 
+melyet a felhasználó megpróbál legfeljebb 6 próbálkozásból kitalálni. Minden beküldött tippjének 
+betűit kiértékeljük aszerint, hogy a feladvány tartalmazza-e az adott betűt. 
 (Ugyanazon a helyen tartalmazza - zöld, tartalmazza, de másik helyen - sárga, nem tartalmazza -  szürke.)
 
 A fejlesztés során használt MI eszközök:
@@ -262,7 +262,7 @@ a tesztek nem fedik le megfelelően azt a logikát — ez egy túlélő mutáns.
   viszont később ez a funkció mégsem került implementálásra a fejlesztő döntése miatt. 
   Így ennek a tesztnek az eltávolítása rögtön növelte a mutáció score-t.
 - **`GameStateManager` tesztek után: 89.13%**
-  A hibák abból eredtek, hogy nem volt lekezelve az, ha az egyes függvéynek 
+  A hibák abból eredtek, hogy nem volt lekezelve az, ha az egyes függvénynek 
   bemeneti paraméterül null-t kapnak.
 - **`WordSelector` tesztek után: 93.48%**
   A `wordList` konstruktorában null argumentum kezelése.

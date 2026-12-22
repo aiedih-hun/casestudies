@@ -12,13 +12,13 @@ authors: Hartmann Ábel
 
 Néhány éve már a DaVinci Resolve szoftvert használom videó utómunkára, és ezalatt az idő alatt számos kézzel írt jegyzetet készítettem már magamnak a program működéséről. Erre azért volt szükség, mert a DaVinci Resolve több nézet és megközelítés mentén alkalmazható videó utómunkára, így a program szekciói (Cut, Edit, Fusion Color, stb.) önmagukban is komplex folyamatok szerint működnek, de ha ezeket egyszerre használjuk egy munkafolyamaton belül, sokat számít, hogy az egyes műveletek milyen sorrendben mennek végbe. 
 Nem mindegy ugyanis, hogy pl. ha egyszerre gyorsítok és stabilizálok egy felvételt, akkor a gyorsított felvételt mintázza a stabilizátor vagy a stabilizált kép kerül gyorsításra. De az se mindegy például, hogy ha saját effect láncot csinálok a Fusion nézetben, akkor azok a módosítások az Edit oldalon való transzformációk előtt vagy után történnek meg.
-Épp ezért hasznos, ha szem előtt van egy olyan saját egyszerűsített vázlat, amely segítségével gyorsan átláthatjuk a program működését a műveleti sorrendek szemszögéből, és ebből okulva hatékony workflow mentén tudjuk szervezni az utómuka folyamatokat.
+Épp ezért hasznos, ha szem előtt van egy olyan saját egyszerűsített vázlat, amely segítségével gyorsan átláthatjuk a program működését a műveleti sorrendek szemszögéből, és ebből okulva hatékony workflow mentén tudjuk szervezni az utómunka folyamatokat.
 
 Korábban már készítettem egy kézzel rajzolt ábrát, egyrészt arról, hogy milyen szoftver komponenseken megy keresztül egy egyszerű clip, másrészt arról hogy milyen folyamatokon mehet keresztül egy Fusion Composition clip.
 Egyszerű clip alatt a nyers videó forrás DaVinci timelineon belüli példányosodását értem, Fusion clip alatt pedig a több clipből létrehozott Fusion compositiont, amely videó sávonként értelmezi a saját bemeneteit, arra optimalizált, hogy komplex effekt láncokat tervezzünk rá, de outputját tekintve egyszerű clipként látható.
 
 ![Kézzel rajzol ábra](image/dvrpipeline_1.webp){: width="1080"}
-***Ábra:** a kézzel rajzolt jegyzet felső részén az egyszerű clip, alsó részén pedig a Fusion Composition clip szoftveren belüli folyamatábárja látható, a saját előzetes elképzeléseim alapján*
+***Ábra:** a kézzel rajzolt jegyzet felső részén az egyszerű clip, alsó részén pedig a Fusion Composition clip szoftveren belüli folyamatábrája látható, a saját előzetes elképzeléseim alapján*
 
 A DaVinci Resolve hivatalos dokumentációja nagyon hosszú, így nehéz utánajárni, hogy a lerajzolt ábrák valóban helyesek-e. Az is hasznos lenne továbbá, hogy a rajz digitális formában, jobban olvasható módon is rendelkezésre állna. Ebben szeretnénk kérni AI segítséget. Választásom ezúttal a Claude AI-ra esett, mert a skill-creatorával már készítettem a DaVinci Resolve dokumentációit feldolgozó skilleket, amelyeket helyes referenciaként használhatok ellenőrzésre, ugyanis általános tudásból merítva gyakran hallucinációkat tartalmaznak az AI által generált válaszok, mivel a szoftver verzióról-verzióra jelentős változásokon mehet keresztül, akár struktúrálisan vagy az eszközök elnevezésében is.
 Az általunk példaként vett verzió a DaVinci Resolve 20. A terv az, hogy a hivatalos Reference Manualból betanított skill mentén, értelmezzük a rajzolt ábrákat, ellenőrizzük azok helyességét, majd generáljuk újra képként!
@@ -28,13 +28,13 @@ Az általunk példaként vett verzió a DaVinci Resolve 20. A terv az, hogy a hi
 
 ### *Felhasznált forrás*
 
-A DaVinci Resolve 20 szoftverhez többféle dokumentáció létezik a különböző komponensei számára, viszont nekünk az általános szoftverhsználatot lefedő 4000+ oldalas Reference Manual-ra van szükségünk. Az egyéb, starting guide, illetve scripting manual jellegű dokumentumok speciális területeket fednek le, azokat nem vonjuk bele a skillbe ezúttal.
-A odkumentumot megkaphatjuk a szoftver telepítése révén, ez talán a leghitelesebb forrás, ahonnan beszerezhetjük, annak érdekében, hogy tényleg a megfelelő szoftver verzió dokumentációjából tudjunk dolgozni.
+A DaVinci Resolve 20 szoftverhez többféle dokumentáció létezik a különböző komponensei számára, viszont nekünk az általános szoftverhasználatot lefedő 4000+ oldalas Reference Manual-ra van szükségünk. Az egyéb, starting guide, illetve scripting manual jellegű dokumentumok speciális területeket fednek le, azokat nem vonjuk bele a skillbe ezúttal.
+A dokumentumot megkaphatjuk a szoftver telepítése révén, ez talán a leghitelesebb forrás, ahonnan beszerezhetjük, annak érdekében, hogy tényleg a megfelelő szoftver verzió dokumentációjából tudjunk dolgozni.
 
 ### *Előkészítés*
 
 A Reference Manual pdf formátumban elérhető és tele van illusztrációkkal, képekkel. Ez azért lehet probléma, mert a képek feldolgozása és mapelése sok ráfordítást igényelhet az AI modell által, holott számunkra igazán a szöveges leírások is elegendőek lennének.
-Éppen ezért érdemes szöveges fileként exportálni a pdf tartalmát. Ha az Adobe hivatalos pdf olvasójával teszzük ezt meg, a szöveges fileban a láblécek, képaláírások is megmaradnak, amelyek zajként lehetnek jelen, ezért átadhatnánk egy AI modellnek tisztításra a szöveges fájlt még egy lépésben, ebben a példában azonban nem foglalkoztam ezzel a problémával, az egy lépésben exportált szöveges fájlt használtam referenciaként a skill készítéséhez.
+Éppen ezért érdemes szöveges fileként exportálni a pdf tartalmát. Ha az Adobe hivatalos pdf olvasójával tesszük ezt meg, a szöveges fileban a láblécek, képaláírások is megmaradnak, amelyek zajként lehetnek jelen, ezért átadhatnánk egy AI modellnek tisztításra a szöveges fájlt még egy lépésben, ebben a példában azonban nem foglalkoztam ezzel a problémával, az egy lépésben exportált szöveges fájlt használtam referenciaként a skill készítéséhez.
 
 ### *davinci-resolve-20 skill fejlesztése*
 
@@ -58,11 +58,11 @@ Eredményül adta az elkészített skillt, amit el is mentettem. Nem foglalkozta
 Az eredeti, legelső ábrám egy összefirkált, gyűrött papíron volt, így a jobban kondícionált feldolgozás érdekében átmásoltam egy új lapra, de megtartottam ugyanazt az elrendezést, mondhatni a zajt szűrtem csak ki. Ez az újrarajzolt ábra látható telefonnal befotózva, feljebb.
 Ezentúl semmilyen képi utómunkát nem végeztem, a fotót használom fel csatolmányként az utasítások mellé.
 A rajz elkészítése elsősorban saját tapasztalatokon, kísérletezéseken alapult, de néhány kérdéses ponton igyekeztem utánajárni a pontos működésnek, amennyire tudtam.
-A jelöléseimet is igyekeztem logikusan alkalmazni, a dupla vonalas nyilag jelentik a kép haladását a feldolgozó modulokon át, az egyvonalas nyilak pedig információcserére, vezérlésre utalnak két műveleti szekció között.
+A jelöléseimet is igyekeztem logikusan alkalmazni, a dupla vonalas nyilak jelentik a kép haladását a feldolgozó modulokon át, az egyvonalas nyilak pedig információcserére, vezérlésre utalnak két műveleti szekció között.
 
 ### *Első feldolgozási iteráció*
 
-Az első utasítást úgy terveztem, hogy problémát kontextusba helyezze, a készített /davinci-resolve-20 skillt alkalmazza, és azt vegye fő referenciának, illetve bármilyen kérdéses pont felmerül az ábrával kapcsolatban, kérdezzen vissza az értelmezésre. Magát a promt szöveget jaívottam és struktúráltam Google Gemini segítségével.
+Az első utasítást úgy terveztem, hogy problémát kontextusba helyezze, a készített /davinci-resolve-20 skillt alkalmazza, és azt vegye fő referenciának, illetve bármilyen kérdéses pont felmerül az ábrával kapcsolatban, kérdezzen vissza az értelmezésre. Magát a prompt szöveget javítottam és struktúráltam Google Gemini segítségével.
 
 A fotó csatolása mellett a következő utasítással éltem az első körben.
 
@@ -195,8 +195,8 @@ A visszajelzésében ismerteti a változtatásokat. Ami kiemelt hiba volt, a ké
 A másik fontos változtatás, hogy A folyamatábrán kiegészítő szövegként kerültek feltüntetésre az olyan információk, amelyek nem konkrét feldolgozó egységet jelölnek, hanem körülményt, formátumot vagy magyarázatot, ezzel egyszerűsödött is az ábra, és a jelölésrendszer is konzisztensebbé vált.
 
 Az AI válasza arra is figyelmeztetettt, hogy melyek azok az információk, amelyekre nem talált biztos választ.
-- Az, hogy a Fusion és az Edit oldali Speed hatása hol kerül kiszámításra, az inkább a preview render szempontjából érdekes, de használat szempontjából csak az számít, hogy melyik blokk honnan kap inputot. Az Fusion és a Speed között párhuzamos műveleteket jelöltünk, amiket az ⊗ jel kombinál. az biztos, hogy nem a Speed kimenete táplálja a Fusiont, fordítva pedig nincs jelentőssége.
-- Az Edit oldali OpenFX fül effektjei és a Color szekcióba való belépés pontos sorrendisége szintén nem számít a workflow szempontjából, a hatások sorrendtől függetlenül kombinálódnak akkor is, ha valami color gradinggel kacsolatos effektet használunk az Edit oldalon. Az egyéb effektek logikusan szinte biztos, hogy a Color oldali folyamatok előtt jutnak érvényre. az ábrán ez így is szerepel.
+- Az, hogy a Fusion és az Edit oldali Speed hatása hol kerül kiszámításra, az inkább a preview render szempontjából érdekes, de használat szempontjából csak az számít, hogy melyik blokk honnan kap inputot. Az Fusion és a Speed között párhuzamos műveleteket jelöltünk, amiket az ⊗ jel kombinál. az biztos, hogy nem a Speed kimenete táplálja a Fusiont, fordítva pedig nincs jelentősége.
+- Az Edit oldali OpenFX fül effektjei és a Color szekcióba való belépés pontos sorrendisége szintén nem számít a workflow szempontjából, a hatások sorrendtől függetlenül kombinálódnak akkor is, ha valami color gradinggel kapcsolatos effektet használunk az Edit oldalon. Az egyéb effektek logikusan szinte biztos, hogy a Color oldali folyamatok előtt jutnak érvényre. az ábrán ez így is szerepel.
 - A Timeline frame rate és felbontás konverziói, hogy pontosan hol mennek végbe, az ábra alapján logikusnak tűnik, ami azt üzeni, hogy amíg lehet, a legjobb felbontás mellett történjen a Color Grading számítása, kivéve magának a Timelinenak a color gradingje. Ez a legésszerűbb lehetőség, de bárhogy is legyen, felhasználóként nem befolyásolja a workflowt magát.
 
 A válaszokból általánosságban látszik, hogy igen szigorúan a hivatkozott skill, ezáltal az aktuális Reference Manual szolgál fő hivatkozási alapként a válaszokhoz.

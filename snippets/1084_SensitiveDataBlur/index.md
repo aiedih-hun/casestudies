@@ -21,7 +21,7 @@ Manuálisan, képszerkesztő szoftverek segítségével is elvégezhetjük ezt a
 - Több képernyőkép esetén több rétegben szükséges elvégeznünk hasonló munkát.
 - Könnyen hibázhatunk, ha nem veszünk észre egy érzékeny részletet a sok közül, amit blurözni kéne, utólag kell javítanunk, ha egyáltalán nem publikáltuk már akkor az érzékeny adatot.
 
-Éppen ezért olyan AI megoldást keresünk, amely a fenti problémákat eliminálja. Tehát fontos, hogy a megoldás legyen gyors, ingyenesen elérhető, ne kelljen rajta gondolkodni, az utasítások könnyen írhatók legyenek, az összes kép blurözését egyízben meg lehessen oldani, és ne forduljanak elő se kihagyott érzékeny adatok, se feleslegesen elhomályosított nem érzékeny adatok.
+Éppen ezért olyan AI megoldást keresünk, amely a fenti problémákat eliminálja. Tehát fontos, hogy a megoldás legyen gyors, ingyenesen elérhető, ne kelljen rajta gondolkodni, az utasítások könnyen írhatók legyenek, az összes kép blurözését egyszerre meg lehessen oldani, és ne forduljanak elő se kihagyott érzékeny adatok, se feleslegesen elhomályosított nem érzékeny adatok.
 
 ## A módszer tesztelése különféle AI eszközökkel
 
@@ -50,7 +50,7 @@ Otherwise keep modifying the other images too.
 ```
 
 MI:
-A kiegészítő utasítás hatására összefüzte az összes képet egy nagy képpé, de a blur megoldások továbbra is hibásnak bizonyultak.
+A kiegészítő utasítás hatására összefűzte az összes képet egy nagy képpé, de a blur megoldások továbbra is hibásnak bizonyultak.
 
 USER:
 ```
@@ -157,5 +157,5 @@ Az eredményekből vette legszemléletesebb példák az alábbi képek mentén l
 ## Tanulságok
 
 - Jó hír, hogy az általunk előzetesen specifikált szempontok mentén létezik megoldás, amennyiben a megfelelő modellt a megfelelő paranccsal hívjuk, mindez könnyen elérhető, ingyenes eszközzel, gyorsan.
-- A parancs megfogalmazásán dolgozni kellett egy keveset, de ha sok képet kellene feldolgoznunk, akkor nagyságrandileg ez nem hosszú munka, ráadásul skillként is elmenthetjük ennek a feladatnak az elvégzését a későbbiekre.
+- A parancs megfogalmazásán dolgozni kellett egy keveset, de ha sok képet kellene feldolgoznunk, akkor nagyságrendileg ez nem hosszú munka, ráadásul skillként is elmenthetjük ennek a feladatnak az elvégzését a későbbiekre.
 - Az emberi ellenőrzést sajnos ez esetben sem úszhatjuk meg, mert látható, hogy nem mindegyik megoldás végzi el maradéktalanul a kitűzött feladatot, de ha már az AI és mi is végigpásztázzuk a képeket, nagyobb az esélyünk, hogy nem marad hiba a megoldásban.

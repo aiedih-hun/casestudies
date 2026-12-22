@@ -15,7 +15,7 @@ Az elkészült recept kártyákon látható receptek valódiak, általam kiprób
 
 ## Motiváció
 
-Az általam kipróbált, feljegyzett és már bizonyított étel receptjeim két hleyen fellelhetők, egyrészt papírfecnire felírva egy füzetben, másrészt a telefonomon, jegyzetként.
+Az általam kipróbált, feljegyzett és már bizonyított étel receptjeim két helyen fellelhetők, egyrészt papírfecnire felírva egy füzetben, másrészt a telefonomon, jegyzetként.
 Ezen megoldások sem keresés tekintetében, sem egyszerű hozzáférhetőség tekintetében nem kielégítőek, ráadásul akár könnyedén el is veszthetem őket.
 Emiatt szeretném őket egy egységes kinézetű, jól strukturált receptkártyák formájában tárolni, amelyeket tetszés szerint ki is nyomtathatok, ha kell.
 
@@ -36,7 +36,7 @@ Ezen kívül érdemes megfogalmaznunk néhány szempontot, amely mentén a terve
 ### *Előkészületek*
 
 A specifikációk önmagában nem elegendőek, össze kell szedni a recept jegyzeteket is, amelyekből a kártyákat szeretnénk elkészíteni. A fejlesztés céljából a mexikói étel recept jegyzeteimet választottam. Az összegyűjtött jegyzeteket egységes formában egy .txt fájlba gyűjtöttem, egymás után, ezt a szöveges fájlt fogjuk csatolni a prompt mellé, mint bemeneti információ.
-Nézzübk egy recept példát a .txt tartalmából:
+Nézzük egy recept példát a .txt tartalmából:
 ```
 ### 5. Salsa verde
 * **Hozzávalók:**
@@ -75,7 +75,7 @@ Szabályok és Irányelvek:
 
 ### *ChatGPT megoldás*
 
-Kétféle megoldást kaptam, először egy előnézeti verziót, amely képként menthető receptkártya készelet. Ezzel az a probléma, hogy túl nagyok a képek, emiatt kevés hely marad a leírásnak és a leírás önkényesen még tömörebb lett, mint a sajátom, ami így információvesztéssel jár, ráadásul a képek, a design igencsak AI slop érzetűek, személy szerint nem tetszik.
+Kétféle megoldást kaptam, először egy előnézeti verziót, amely képként menthető receptkártya készlet. Ezzel az a probléma, hogy túl nagyok a képek, emiatt kevés hely marad a leírásnak és a leírás önkényesen még tömörebb lett, mint a sajátom, ami így információvesztéssel jár, ráadásul a képek, a design igencsak AI slop érzetűek, személy szerint nem tetszik.
 
 ![Dashboard kezdőképernyő](image/gpt_1.png){: width="720"}
 
@@ -89,7 +89,7 @@ Első megoldás gyanánt, recept archiválásra nem rossz, de rendes recept kár
 
 Ebben az esetben a recepteket összegyűjtő .txt a feltöltött dokumentum, amin az AI alkalmazásnak dolgoznia kell, de az utasítás szövege ugyanaz.
 
-Ezúttal nyomtatható weboldal modulokként kaptam meg a receptkártyákat, fekvő formátumban. Nagyon tetszik a design, nagyon tetszenek az apró kiegészítő featureök, amelyek jelzik az étel csípősségét. Az egyetlen gond a megoldással az, hogy az elkészítési útmutató részek teljes eléréséhez a weboldal modulon görgetni kell, és a nyomtatási nézetben is csak az aktuálisan görgetet állapot jelenik meg, így hiába kiváló a receptek archiválására, valódi recept kártyának nem megfelelő.
+Ezúttal nyomtatható weboldal modulokként kaptam meg a receptkártyákat, fekvő formátumban. Nagyon tetszik a design, nagyon tetszenek az apró kiegészítő featureök, amelyek jelzik az étel csípősségét. Az egyetlen gond a megoldással az, hogy az elkészítési útmutató részek teljes eléréséhez a weboldal modulon görgetni kell, és a nyomtatási nézetben is csak az aktuálisan görgetett állapot jelenik meg, így hiába kiváló a receptek archiválására, valódi recept kártyának nem megfelelő.
 
 ![Dashboard kezdőképernyő](image/notebook_1.png){: width="480"}
 
@@ -106,7 +106,7 @@ Ennek hatására kaptam egy második, álló formátumú megoldást.
 ![Dashboard kezdőképernyő](image/notebook_2.png){: width="480"}
 
 Ezzel a javított megoldással már egészen elégedettek lehetünk, ugyan hátlap tervet nem kaptunk, de nyomtatható, a kinézet letisztult és ergonomikus.
-Egyedüli kritikám, hogy a design itt sem maximálja a betűméret lehetőségeit, A6-os mérteben, attól tartok, túl aprók lennének a leírások.
+Egyedüli kritikám, hogy a design itt sem maximálja a betűméret lehetőségeit, A6-os méretben, attól tartok, túl aprók lennének a leírások.
 Egyelőre próbálkozzunk még más eszközzel is.
 
 ### *Claude megoldás*
@@ -162,7 +162,7 @@ Az új escabeche recept stílusa tökéletesen illeszkedik a korábbi mexikói r
 
 ## Tanulságok
 
-- A cél az volt ugyan, hogy automatizáljuk a recept kártyák készítését, főleg a kézzel való szerkesztést, de azt meg kell jegyezni, hogy a recepteket nekünk kell összegyűjtenünk, nekünk kell kipróbálnunk, nekünk kell a leírások szövegét úgy megfogalmaznunk tömören, hogy abból később felidézhessük az elkészíteési folyamatot. Az útóbbi azért is nem automatizálható AI segítséggel, mert az AI nem ismeri a saját intuícióinkat, így hiába nyújtana tényleg egy optimális tömör megoldást a szövegre, vannak olyan apró részletek, szókapcsolatok a receptben, ami nem tűnik elsőre fontosnak, mégsem szabadna kihagyni.
+- A cél az volt ugyan, hogy automatizáljuk a recept kártyák készítését, főleg a kézzel való szerkesztést, de azt meg kell jegyezni, hogy a recepteket nekünk kell összegyűjtenünk, nekünk kell kipróbálnunk, nekünk kell a leírások szövegét úgy megfogalmaznunk tömören, hogy abból később felidézhessük az elkészítési folyamatot. Az utóbbi azért is nem automatizálható AI segítséggel, mert az AI nem ismeri a saját intuícióinkat, így hiába nyújtana tényleg egy optimális tömör megoldást a szövegre, vannak olyan apró részletek, szókapcsolatok a receptben, ami nem tűnik elsőre fontosnak, mégsem szabadna kihagyni.
 - Maga a grafikus tervezés mindhárom esetben sokkal jobb és gyorsabb volt, mint amelyet magam kézzel valaha el tudnék készíteni. Az, hogy melyik tetszett jobban, ízlés kérdése. Ezen túl persze a fontos technikai kritériumokat, mint üres helyek kihasználtsága vagy a betűméret, ellenőriznünk kell.
 - Miután született egy jó megoldás, és skill is készült belőle, megállapíthatjuk, hogy ezentúl bármilyen recept jegyzetünk van, majdhogynem vakon megbízhatunk a skill teljesítményében, a tesztek alapján, amire igazán szükségünk van, azon szempontok mentén nem fog hibázni.
 - Eddig nem volt róla szó, de ne menjünk el végül amellett sem, hogy a kész ételről nem közöltünk a nevén kívül semmilyen információt, és hogy milyen összetevőjében hangsúlyos, az AI mégis kiválóan visszaadta a képi illusztráció által az étel főbb jellemzőit a saját grafikáin.

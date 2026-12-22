@@ -10,7 +10,7 @@ authors: Kiss Ágoston
 
 ## A feladat leírása
 
-A Miktokontroller laboratórium tárgy hallgatóinak egy egész féléves, hardverépítős házifeladatot kell teljesítenie. Ezek egyedi hardverek, egyedi tervekkel és egyedi alkatrészlistákkal. A gyártást és beszerzést a tanszék finanszírozza, de ehhez az kell, hogy az összes hallgató igényét összefésülve, beszerzési helyenként egyetlen rendelésben meg tudjuk oldani az egészet. A hallgatók egyedi BOM (Bill of materials) listáinak vannak kiadott formai követelményei, meg kell adni a beszerzési helyet, a cikkszámot, a nevet és a mennyiséget mindeképp, és ezek oszlopait is egységesen kell elnevezni. Az elnevezéseket be szokták tartani, viszont az oszlopok számát és sorrendjét illetően előfordulnak eltérések.
+A Mikrokontroller laboratórium tárgy hallgatóinak egy egész féléves, hardverépítős házifeladatot kell teljesítenie. Ezek egyedi hardverek, egyedi tervekkel és egyedi alkatrészlistákkal. A gyártást és beszerzést a tanszék finanszírozza, de ehhez az kell, hogy az összes hallgató igényét összefésülve, beszerzési helyenként egyetlen rendelésben meg tudjuk oldani az egészet. A hallgatók egyedi BOM (Bill of materials) listáinak vannak kiadott formai követelményei, meg kell adni a beszerzési helyet, a cikkszámot, a nevet és a mennyiséget mindeképp, és ezek oszlopait is egységesen kell elnevezni. Az elnevezéseket be szokták tartani, viszont az oszlopok számát és sorrendjét illetően előfordulnak eltérések.
 
 Ilyen nevű oszlopokat mindenképp várunk:
 
@@ -22,11 +22,11 @@ Ilyen nevű oszlopokat mindenképp várunk:
 
 Korábban egy összesítő táblázatba kézzel másoltam be egyesével a hallgatók által beadott külön fájlok tartalmát, majd csoportosítottam szűrőkkel beszerzési helyek szerint, ami eléggé időigényes.
 Emiatt jött az ötlet, hogy meg lehetne-e az egészet csinálni egy gombnyomásra, Excel makrók segítségével.
-Fontos leszögezni, hogy én korábban sosem írtam ilyen makrót, és nem is tudtam, hogyan kell ezeket haszálni, ezért csak szóban azt írtam le a promptokban, amit látni szerettem volna az összesített táblázatban. A feladathoz az OpenAI **GPT-5.3** modellt használtam.
+Fontos leszögezni, hogy én korábban sosem írtam ilyen makrót, és nem is tudtam, hogyan kell ezeket használni, ezért csak szóban azt írtam le a promptokban, amit látni szerettem volna az összesített táblázatban. A feladathoz az OpenAI **GPT-5.3** modellt használtam.
 
 ## Tanulságok
 
-- Nehéz úgy leírni a megoldandó problémát egy prompt-ban, hogy az MI elsőre jó eredményt generáljon. Sokminden, ami az ember számára magától értetődő azzal kapcsolatban, hogy mit szeretne, hogy nézzen ki egy táblázat, az MI-nek nem az.
+- Nehéz úgy leírni a megoldandó problémát egy prompt-ban, hogy az MI elsőre jó eredményt generáljon. Sok minden, ami az ember számára magától értetődő azzal kapcsolatban, hogy mit szeretne, hogy nézzen ki egy táblázat, az MI-nek nem az.
 - Ha valakinek nincs tapasztalata a VBA szkriptekkel kapcsolatban, talán több iterációban, de ugyanúgy működőképes megoldásra lehet jutni. Az MI azt is elmagyarázza, hogyan kell használni a szkriptet.
 - Sokkal könnyebb dolgunk van, ha át tudunk adni az MI-nek példa fájlokat, hogy milyen bemenetekből milyen kimenetet szeretnénk. (Könnyebb megmutatni, mint elmagyarázni.)
 - Ha van hozzáférésünk desktop alkalmazást használni, amin keresztül az MI hozzáfér a lokálisan tárolt fájljainkhoz, azt a lépést is megspórolhatjuk, hogy nekünk kellejen mindig kézzel bemásolni a generált kódot az Excel-be.
@@ -111,7 +111,7 @@ Itt is és a legtöbb válaszban leírta, hogy min változtatott, mit fogunk tap
 
 ### Cikkszámok szövegként
 
-Tipikus hiba tud lenni Excelben, hogy az automatikus formátumfelismerés elrontja a cellaértékeket. Ilyen eset az is, ami itt gyakran elő is fordul, hogy a Lomex áruház cikkszámait, amelyek formátuma "NN-NN-NN" (pl. 95-04-21) sokszor dátummá alakítja át. Ezen lehet a formátumbeállításokban is változtatni, de a legegyszerűbb, ha minden érték elé egy ' karaktert szúrúnk be, ami a megjelenítésben nem látszik, de garantált, hogy nem változik meg a beírt szöveg formátuma.
+Tipikus hiba tud lenni Excelben, hogy az automatikus formátumfelismerés elrontja a cellaértékeket. Ilyen eset az is, ami itt gyakran elő is fordul, hogy a Lomex áruház cikkszámait, amelyek formátuma "NN-NN-NN" (pl. 95-04-21) sokszor dátummá alakítja át. Ezen lehet a formátumbeállításokban is változtatni, de a legegyszerűbb, ha minden érték elé egy ' karaktert szúrunk be, ami a megjelenítésben nem látszik, de garantált, hogy nem változik meg a beírt szöveg formátuma.
 
 Prompt:
 
@@ -180,7 +180,7 @@ Prompt:
 Meg van nyitva a webáruház (https://lomex.hu/hu/webshop/#/page,0) a Chrome-ban, és meg van nyitva az Osszesitett_BOM.xlsx fájl. A táblázat "Lomex" nevű lapján szereplő cikkszámokkal megadott alkatrészeket rakd a webáruházban a kosárba a megadott mennyiségben
 ```
 
-Ehhez engedélyezni kell a desktop appnak a számítógéphez való hozzáférést, valamint a böngészőbe is telepíteni kell a chatGPT bővítményt. Így már hozzáfér a lokálisan tárolt BOM táblázathoz, és a böngésző megnyitott weboldalaihoz is. Első próbálkozásra azt is igényelte, hogy meg legyen nyitva a böngésző, tehát látszon a képernyőn, különben valamiért nem tudta elérni. Amint minden szükséges ablak osztott képernyőelrendezésben látható volt, probléma nélkül megoldotta a feladatot. Az alkatrészek számát szándékosan lecsökkentettem 10-re, hogy ne használjak el feleslegesen sok kreditet, valamint ugyanezen okból kifolyólag nem is az elérhető legerősebb modellt használtam, így nem tudom, az gyorsabban oldotta volna meg a feladatot.
+Ehhez engedélyezni kell a desktop appnak a számítógéphez való hozzáférést, valamint a böngészőbe is telepíteni kell a chatGPT bővítményt. Így már hozzáfér a lokálisan tárolt BOM táblázathoz, és a böngésző megnyitott weboldalaihoz is. Első próbálkozásra azt is igényelte, hogy meg legyen nyitva a böngésző, tehát látsszon a képernyőn, különben valamiért nem tudta elérni. Amint minden szükséges ablak osztott képernyőelrendezésben látható volt, probléma nélkül megoldotta a feladatot. Az alkatrészek számát szándékosan lecsökkentettem 10-re, hogy ne használjak el feleslegesen sok kreditet, valamint ugyanezen okból kifolyólag nem is az elérhető legerősebb modellt használtam, így nem tudom, az gyorsabban oldotta volna meg a feladatot.
 
 Ezzel az elrendezéssel a 10 alkatrész kosárba helyezése 3 perc 53 másodpercbe telt, de ebből az első alkatrész sikeres kosárbahelyezéséig majdnem 2 perc eltelt. Amint ráállt arra, hogy csak kimásolja a megfelelő cellaértéket, és a weboldalon a megfelelő helyre beírja, felgyorsult, a maradék 9 alkatrészt szűk 2 perc alatt kosárba helyezte.
 
@@ -194,6 +194,6 @@ A „Lomex” lapon szereplő mind a 8 alkatrészt a megadott mennyiségben hozz
 [...]
 ```
 
-A folyamat lényegi része megtekinthatő az alábbi videóban (2x gyorsításban):
+A folyamat lényegi része megtekinthető az alábbi videóban (2x gyorsításban):
 
 [![Video index](Video/indexkep.png)](Video/Lomex_kosar_AI.mp4)

@@ -8,7 +8,7 @@ authors: Hartmann Ábel
 
 # DaVinci Resolve x AI - Felirat stílus visszafejtése short video sorozathoz
 
-Elmész egy podcast-stúdióba. Vásárolsz egy szolgáltatás csomagot, amely a teljes szerkesztett beszélgetés mellett tartalmaz néhány rövid részletet, álló short video formájában. Csak utólag jössz rá, hogy szükséged lenne több kivágott részletre is, de a hivatalos szolgáltatás keretében az már amúgy is feláras lett volna. A kifizetett, szerkesztett videókat nem akarod kidobni és újracsinálni, de jó lenne ugyanabban a stílusban legyártani a saját kivágásokat is. A méretezést, kép levágásokat, logo eltűntetést, némi gyakorlattal akár szemre is meg lehet csinálni, de a felirat pontos animációs stílusát, betűtípust megtalálni nehéz feladat. Hogy lehetne mégis megszerezni a szolgáltató eme üzleti titkát?
+Elmész egy podcast-stúdióba. Vásárolsz egy szolgáltatás csomagot, amely a teljes szerkesztett beszélgetés mellett tartalmaz néhány rövid részletet, álló short video formájában. Csak utólag jössz rá, hogy szükséged lenne több kivágott részletre is, de a hivatalos szolgáltatás keretében az már amúgy is feláras lett volna. A kifizetett, szerkesztett videókat nem akarod kidobni és újracsinálni, de jó lenne ugyanabban a stílusban legyártani a saját kivágásokat is. A méretezést, kép levágásokat, logo eltüntetést, némi gyakorlattal akár szemre is meg lehet csinálni, de a felirat pontos animációs stílusát, betűtípust megtalálni nehéz feladat. Hogy lehetne mégis megszerezni a szolgáltató eme üzleti titkát?
 
 ## A kezdeti állapot és annak eléréséhez végzett módszerek
 
@@ -33,7 +33,7 @@ A fekvő videóból való kivágás, nagyítás, álló formátumra méretezés,
 
 ### Logo javítás
 
-A kép sarkában marad eredeti logo részletet el kell valahogy távolítani, és a hivatalos short video példa alapján újat kell illeszteni. Ez már nehezebb feladat, de elfogadható eredménnyel megvalósítható, a DavinciResolve Color oldalán, *Object Removal* és *Lens Blur* effektek segítségével. (Azok számára, akik nem rendelkeznek ismerettséggel a DaVinci Resolve lehetőségeinek a terén, természetesen ezen effektek megtalálásához is használható bármely LLM UI, mint keresőmotor.)
+A kép sarkában marad eredeti logo részletet el kell valahogy távolítani, és a hivatalos short video példa alapján újat kell illeszteni. Ez már nehezebb feladat, de elfogadható eredménnyel megvalósítható, a DavinciResolve Color oldalán, *Object Removal* és *Lens Blur* effektek segítségével. (Azok számára, akik nem rendelkeznek ismerettel a DaVinci Resolve lehetőségeinek a terén, természetesen ezen effektek megtalálásához is használható bármely LLM UI, mint keresőmotor.)
 
 ![Javított logo](image/kijavitott_logo.png "Javított logo"){: style="max-height: 720px"}
 ***Ábra:** A logo javításának eredménye*
@@ -61,7 +61,7 @@ Eléggé leszűkítettük a problémát ahhoz, hogy ne legyen szükség bonyolul
 
 ***Az átadott utasítás a következő:***
 
-![Mintavett felirat](image/prompt.png "Mintavett felirat")
+![Mintavételezett felirat](image/prompt.png "Mintavételezett felirat")
 ```
 What is the font type on the image I attached? The outline does not matter, only the shape of the characters.
 ```
