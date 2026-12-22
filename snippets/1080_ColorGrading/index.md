@@ -2,7 +2,7 @@
 layout: default
 codename: ColorGrading
 title: Color Grading
-tags: davinci color video
+tags: davinci color video mieset
 authors: Hartmann Ábel
 ---
 
@@ -77,7 +77,7 @@ Raw video recording conditions:
 
 MI:
 Eredményül adott egy tartalmas kivonatot, amely részletes javaslatokat tesz a node graph felépítésre és első látásra ésszerűnek tűnik.
-![Véletlenyszerűen a Timelinera illesztett clipek](image/colorgrading_1.png){width=1080}
+![Véletlenyszerűen a Timelinera illesztett clipek](image/colorgrading_1.png){: width="1080"}
 
 A teljes kivonat lementhető volt html formában, letölthető [innen](resources/Agile-X%20Grade%20Plan.html).
 
@@ -102,9 +102,9 @@ A node graph felépítése lépésről lépésre, a pontos ajánlások mentén t
 
 A nodeok alkalmazása után a következő eredményeket értem el a videó mintákban. A következő képeken az eredeti és az ajánlott Color Gradinggel ellátott minták láthatók:
 
-![Original 1.](image/colorgrading_8.png){width=320}![Color Gradeded 1.](image/colorgrading_2.png){width=320}
-![Original 2.](image/colorgrading_9.png){width=320}![Color Graded 2.](image/colorgrading_3.png){width=320}
-![Original 3.](image/colorgrading_10.png){width=320}![Color Graded 3.](image/colorgrading_4.png){width=320}
+![Original 1.](image/colorgrading_8.png){: width="320"}![Color Gradeded 1.](image/colorgrading_2.png){: width="320"}
+![Original 2.](image/colorgrading_9.png){: width="320"}![Color Graded 2.](image/colorgrading_3.png){: width="320"}
+![Original 3.](image/colorgrading_10.png){: width="320"}![Color Graded 3.](image/colorgrading_4.png){: width="320"}
 
 
 ### *Color node graph módosítása képi referencia mentén*
@@ -123,7 +123,7 @@ Keep the node structure but provide refined actual parameter values in order to 
 
 MI:
 A javasolt megoldást megkaptam, de az AI által készített minta képek túl kontrasztosnak és szaturáltnak tűntek, a megjelenés alapvetően hibásra sikerült, ki se próbáltam a DaVinci Resolveban.
-![Preview](image/colorgrading_preview.webp){width=480}
+![Preview](image/colorgrading_preview.webp){: width="480"}
 
 Rájöttem, hogy specifikációs hibát követtem el, ugyanis a filmjelenetben éjszakai körülmények vannak, a saját videónkban pedig fényes nappal, az expozíció viszonyok teljesen különböznek, így az AI figyelmét fel kellene hívni arra, hogy vegye ezt figyelembe, és a hangsúlyt a kreatív színezésre helyezze, amin változtatni kell leginkább.
 
@@ -143,9 +143,9 @@ A node graph új felépítését megvizsgálva, lényeges mértékben csak a 6. 
 
 Az új beállítások alkalmazása után a következő eredményeket értem el a videó mintákban. A következő képeken az eredeti, az előző ajánlott és a Batman mintához igazított Color Gradinggel ellátott minták láthatók:
 
-![Original 1.](image/colorgrading_8.png){width=320}![Color Gradeded 1.](image/colorgrading_2.png){width=320}![Batmanized 1.](image/colorgrading_5.png){width=320}
-![Original 2.](image/colorgrading_9.png){width=320}![Color Graded 2.](image/colorgrading_3.png){width=320}![Batmanized 2.](image/colorgrading_6.png){width=320}
-![Original 3.](image/colorgrading_10.png){width=320}![Color Graded 3.](image/colorgrading_4.png){width=320}![Batmanized 3.](image/colorgrading_7.png){width=320}
+![Original 1.](image/colorgrading_8.png){: width="320"}![Color Gradeded 1.](image/colorgrading_2.png){: width="320"}![Batmanized 1.](image/colorgrading_5.png){: width="320"}
+![Original 2.](image/colorgrading_9.png){: width="320"}![Color Graded 2.](image/colorgrading_3.png){: width="320"}![Batmanized 2.](image/colorgrading_6.png){: width="320"}
+![Original 3.](image/colorgrading_10.png){: width="320"}![Color Graded 3.](image/colorgrading_4.png){: width="320"}![Batmanized 3.](image/colorgrading_7.png){: width="320"}
 
 Az előző megoldáshoz képest a vöröses képek a valóságtól nagyon elrugaszkodottnak tűnnek, de a film jelenetében valóban hasonló színképet láthattunk. Persze a nappali fényviszonyok miatt, ha tényleg ezt szeretnénk alkalmazni, esztétikusabb volna csökkentett mértékben hozzákeverni a színezést.
 Ezt könnyedén megtehetjük a node graphon belül is, layer mixer node és egy effect nélküli párhuzamos node réteg hozzáadásával.

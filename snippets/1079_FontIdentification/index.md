@@ -1,8 +1,8 @@
 ---
 layout: default
-codename: FontIdentificaion
+codename: FontIdentification
 title: Font Identification
-tags: davinci video font
+tags: davinci video font mieset
 authors: Hartmann Ábel
 ---
 
@@ -12,12 +12,12 @@ Elmész egy podcast-stúdióba. Vásárolsz egy szolgáltatás csomagot, amely a
 
 ## A kezdeti állapot és annak eléréséhez végzett módszerek
 
-![Fekvő nyersanyag](image/nyers.png "Fekvő formátumú nyersanyag, amiből kiindulhatunk"){width=720px}
+![Fekvő nyersanyag](image/nyers.png "Fekvő formátumú nyersanyag, amiből kiindulhatunk"){: width="720"}
 ***Ábra:** Nyersanyagként használt, eredeti, fekvő videó*
 
 Az egyetlen forrásunk, amiből kiindulhatunk, az a kapott teljes terjedelmű, fekvő podcast beszélgetés. Ahhoz, hogy úgy tűnjön, mintha a saját short videóinkat is a podcast szolgáltató készítette, álljon itt egy példa a kapott short videók közül, hogy milyenné kell alakítanunk a fekvő videót.
 
-![Eredeti short video példa](image/eredeti_pelda.png "Eredeti short videó példa"){height=720px}
+![Eredeti short video példa](image/eredeti_pelda.png "Eredeti short videó példa"){: style="max-height: 720px"}
 ***Ábra:** Példa az egyik eredeti short videoból, hasonlóan kell kinéznie a sajátunknak is*
 
 Az előzőek alapján három feladatot különíthetünk el:
@@ -28,14 +28,14 @@ Az előzőek alapján három feladatot különíthetünk el:
 ### Méretezés álló formátumra
 
 A fekvő videóból való kivágás, nagyítás, álló formátumra méretezés, az eredeti short példát referenciának használva könnyedén, szemmértékkel is véghezvihető, egyszerű transzformációs műveletekkel. Ezek eredménye:
-![Állóra méretezett fekvő videó](image/meretezett_nyers.png "Állóra méretezett fekvő videó"){height=720px}
+![Állóra méretezett fekvő videó](image/meretezett_nyers.png "Állóra méretezett fekvő videó"){: style="max-height: 720px"}
 ***Ábra:** Eredmény a fekvő nyersből való, short videó célú kivágás után*
 
 ### Logo javítás
 
 A kép sarkában marad eredeti logo részletet el kell valahogy távolítani, és a hivatalos short video példa alapján újat kell illeszteni. Ez már nehezebb feladat, de elfogadható eredménnyel megvalósítható, a DavinciResolve Color oldalán, *Object Removal* és *Lens Blur* effektek segítségével. (Azok számára, akik nem rendelkeznek ismerettséggel a DaVinci Resolve lehetőségeinek a terén, természetesen ezen effektek megtalálásához is használható bármely LLM UI, mint keresőmotor.)
 
-![Javított logo](image/kijavitott_logo.png "Javított logo"){height=720px}
+![Javított logo](image/kijavitott_logo.png "Javított logo"){: style="max-height: 720px"}
 ***Ábra:** A logo javításának eredménye*
 
 ## A felirat animáció azonosítása
@@ -52,7 +52,7 @@ Amikor a feliratozás reprodukálásának igényével szembesülünk, a követke
 
 Adjunk át egy jól megválasztott példát a keresett betűtípusra, az valamelyik eredeti, feliratozott videóból! A cél, hogy olyan karaktereket tartalmazzon a példa, amelyeken keresztül a leginkább megkülönböztethető kétféle betűtípus. A tapasztalatok alapján ilyen karakter az **R** vagy a **G**. A választott részlet tartalmazza ezen karaktereket, továbbá számos további karaktert is, amely segítheti a jobb találatok elérését.
 
-![Egy eredeti videóból mintavételezett példa, betűtípus meghatározásához](image/mintavetel.png "Egy eredeti videóból mintavételezett példa, betűtípus meghatározásához"){height=720px}
+![Egy eredeti videóból mintavételezett példa, betűtípus meghatározásához](image/mintavetel.png "Egy eredeti videóból mintavételezett példa, betűtípus meghatározásához"){: style="max-height: 720px"}
 ***Ábra:** Egy eredeti videóból mintavételezett példa, betűtípus meghatározásához*
 
 ### AI model és prompt
@@ -109,7 +109,7 @@ Amely típusokat nem tudtunk kizárni szemrevételezéssel, érdemes úgy kipró
 
 A vizsgálatok eredménye alapján a Gemini által javasolt **Bebas Neue** pontosan az a font, amelyet a szolgáltató is használt a feliratokhoz. Érdemes összevetni az egyik eredeti rövid videót a sajátunkkal:
 
-![Eredeti short video példa](image/eredeti_pelda.png "Eredeti short videó példa"){height=720px} ![Saját short video példa](image/sajat_megoldas.png "Saját short videó példa"){height=720px}
+![Eredeti short video példa](image/eredeti_pelda.png "Eredeti short videó példa"){: style="max-height: 720px"} ![Saját short video példa](image/sajat_megoldas.png "Saját short videó példa"){: style="max-height: 720px"}
 ***Ábra:** Eredeti short videó példa vs. saját short videó példa - Feltűnő a különbség?*
 
 

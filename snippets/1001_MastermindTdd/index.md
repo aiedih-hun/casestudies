@@ -1,8 +1,9 @@
 ---
-layout: post
+layout: default
+codename: MastermindTdd
 title: Mastermind fejlesztés Test First módszerrel és AI segítségével
 tags: python testfirst mieset
-author: Szakszon Ádám Dániel
+authors: Szakszon Ádám Dániel
 ---
 
 # Mastermind Esettanulmány

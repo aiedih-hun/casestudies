@@ -2,7 +2,7 @@
 layout: default
 codename: RentOrBuy
 title: Bérlés vagy vásásrlás?
-tags: finance realestate rent buy
+tags: finance realestate rent buy mieset
 authors: Hartmann Ábel
 ---
 
@@ -172,7 +172,7 @@ Python · Streamlit · Plotly · Docker · VS Code Dev Containers
 
 [Finance Dashboard UI/UX Design by UIX Ifti hasan on Dribbble](https://images.openai.com/static-rsc-4/rLueDHjluO1hAcYoyGTdzZSxHacpKa6Jo7VaZGC751-yK5UCGdQdoGH3reyTowKMbdWQEnupe3PD_O7uVcbmOORJnjFelmeljVKqUMZQp9iJ5420aId2lRWwjCbZDzyRz8kGQCQufZqeiAIJcEqiLdKQI3HcatNRviC-LLKzcfY?purpose=inline)
 
-[dribbble.com](https://dribbble.com/shots/27770267-Finance-Dashboard-UI-UX-Design?utm_source=chatgpt.com)
+[dribbble.com](https://dribbble.com/shots/27770267-Finance-Dashboard-UI-UX-Design)
 
 Project download
 
@@ -256,13 +256,13 @@ Important modeling limitation: Acquisition duty is modeled using the requested f
 
 Az eredményül kapott letölthető alkalmazás futtatva, a következő felhasználói felület jelenik meg:
 
-![Alkalmazás képernyő péla 1.](rentorbuy_1.png)
+![Alkalmazás képernyő péla 1.](rentorbuy_1.PNG)
 
-![Alkalmazás képernyő péla 2.](rentorbuy_2.png)
+![Alkalmazás képernyő péla 2.](rentorbuy_2.PNG)
 
 A grafikonos eredmény nézet mellett lehetőség van táblázatos formában megtekinteni a részeredményeket, akár éves, akár havi felbontással is, amelyet akár le is tölthetünk:
 
-![Alkalmazás képernyő péla táblázat nézet](rentorbuy_3.png)
+![Alkalmazás képernyő péla táblázat nézet](rentorbuy_3.PNG)
 
 A képernyőképeken látható példában mai viszonyokra hasonlító értékeltségek, és közepesen konzervatív hozam beállítások szerepelnek.
 

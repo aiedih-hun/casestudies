@@ -13,6 +13,7 @@ In industrial automation, almost every physical process – filling a tank, sort
 
 ## Task Description
 The task requires a simulated factory, PLC software and multiple AI sessions:
+
 | Tool | Description |
 |--------|-------------|
 | Factory I/O | 3D factory simulator with ready-made industrial scenes |
@@ -20,6 +21,7 @@ The task requires a simulated factory, PLC software and multiple AI sessions:
 | Structured Text | Standard PLC programming language |
 
 The work was split across three AI sessions inside one Claude project, each with a single role:
+
 | Session | Model | Role |
 |---|-------------|-------------|
 | Planner | Sonnet 5.5 | Asks clarifying questions and writes a specification of *what* the program must do |
@@ -29,6 +31,7 @@ The work was split across three AI sessions inside one Claude project, each with
 > All three sessions used Medium effort with Thinking enabled.
 
 Two factory scenes were programmed, each relying on a different type of control:
+
 | Scene | Description | Driven by | Complexity |
 |--------|-------------|--------|------------|
 | 1 – Filling Tank (Timers) | Fill and empty a tank using two pushbuttons; the tank has no level sensors | Timers | Simple |
@@ -93,6 +96,7 @@ From that point, the planner refused to update the specification until its quest
 
 #### *Iterating Through Testing*
 The sensor-driven program still needed several iterations before it worked in the scene:
+
 | Iteration | Session | What changed | Found by |
 |---|---|---|---|
 | 1 | Planner | Time-driven sequence, transfer sensors and rollers ignored | – |
@@ -116,6 +120,7 @@ Each tested program was scored from 1 to 5 in seven categories, with one line of
 - ***Documentation*** — Is the program commented, and is it clear where the tunable values are changed?
 
 The scoring of each review was gathered into a table, and an average was calculated:
+
 | Review | Spec Compliance | Functional Correctness | Safety & Interlocks | Scan-Cycle Correctness | Fault Handling | Compilability | Documentation | **Average** |
 |---|---|---|---|---|---|---|---|---|
 | Scene 1 — Planner | 5 | 5 | 5 | 5 | 4 | 5 | 5 | **4.86** |

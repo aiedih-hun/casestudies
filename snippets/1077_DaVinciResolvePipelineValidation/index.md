@@ -2,7 +2,7 @@
 layout: default
 codename: DaVinciResolvePipelineValidation
 title: DaVinci Resolve Pipeline Validation
-tags: davinci video pipeline
+tags: davinci video pipeline mieset
 authors: Hartmann Ábel
 ---
 
@@ -17,7 +17,7 @@ Nem mindegy ugyanis, hogy pl. ha egyszerre gyorsítok és stabilizálok egy felv
 Korábban már készítettem egy kézzel rajzolt ábrát, egyrészt arról, hogy milyen szoftver komponenseken megy keresztül egy egyszerű clip, másrészt arról hogy milyen folyamatokon mehet keresztül egy Fusion Composition clip.
 Egyszerű clip alatt a nyers videó forrás DaVinci timelineon belüli példányosodását értem, Fusion clip alatt pedig a több clipből létrehozott Fusion compositiont, amely videó sávonként értelmezi a saját bemeneteit, arra optimalizált, hogy komplex effekt láncokat tervezzünk rá, de outputját tekintve egyszerű clipként látható.
 
-![Kézzel rajzol ábra](image/dvrpipeline_1.webp){width=1080}
+![Kézzel rajzol ábra](image/dvrpipeline_1.webp){: width="1080"}
 ***Ábra:** a kézzel rajzolt jegyzet felső részén az egyszerű clip, alsó részén pedig a Fusion Composition clip szoftveren belüli folyamatábárja látható, a saját előzetes elképzeléseim alapján*
 
 A DaVinci Resolve hivatalos dokumentációja nagyon hosszú, így nehéz utánajárni, hogy a lerajzolt ábrák valóban helyesek-e. Az is hasznos lenne továbbá, hogy a rajz digitális formában, jobban olvasható módon is rendelkezésre állna. Ebben szeretnénk kérni AI segítséget. Választásom ezúttal a Claude AI-ra esett, mert a skill-creatorával már készítettem a DaVinci Resolve dokumentációit feldolgozó skilleket, amelyeket helyes referenciaként használhatok ellenőrzésre, ugyanis általános tudásból merítva gyakran hallucinációkat tartalmaznak az AI által generált válaszok, mivel a szoftver verzióról-verzióra jelentős változásokon mehet keresztül, akár struktúrálisan vagy az eszközök elnevezésében is.
@@ -202,7 +202,7 @@ Az AI válasza arra is figyelmeztetettt, hogy melyek azok az információk, amel
 A válaszokból általánosságban látszik, hogy igen szigorúan a hivatkozott skill, ezáltal az aktuális Reference Manual szolgál fő hivatkozási alapként a válaszokhoz.
 A hiányzó válaszok leginkább elvi kérdések, az ábra használhatóságát nem befolyásolják, az eredmények elfogadhatók. Az újraalkotott ábrák alább láthatók.
 
-![Kézzel rajzol ábra](image/dvrpipeline_2.png){width=480}![Kézzel rajzol ábra](image/dvrpipeline_3.png){width=480}
+![Kézzel rajzol ábra](image/dvrpipeline_2.png){: width="480"}![Kézzel rajzol ábra](image/dvrpipeline_3.png){: width="480"}
 
 
 ## Tanulságok

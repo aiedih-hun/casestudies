@@ -2,7 +2,7 @@
 layout: default
 codename: DCALab
 title: DCA Lab - Költségátlagoláson alapuló befektetési stratégiákat vizsgáló alkalmazás
-tags: finance investing dca
+tags: finance investing dca mieset
 authors: Hartmann Ábel
 ---
 
@@ -103,9 +103,9 @@ Itt az ideje kipróbálni működés közben!
 
 ### *Első teszt és visszajelzés*
 
-![Kezdőképernyő teteje](image/dca_1.png){width=1080}
-![Kezdőképernyő alja](image/dca_2.png){width=1080}
-![Scripting útmutató](image/dca_3.png){width=1080}
+![Kezdőképernyő teteje](image/dca_1.png){: width="1080"}
+![Kezdőképernyő alja](image/dca_2.png){: width="1080"}
+![Scripting útmutató](image/dca_3.png){: width="1080"}
 
 ***Ábra:** Az alkalmazás első iterációjának kezdőképernyője, két részletben, a felső két képen, alatta a beépített scriptelési útmutató látható. Látható, hogy az alkalmazás részletesen konfigurálható, a kívánalmaknak nagyrészt megfelel.*
 
@@ -188,8 +188,8 @@ A befektetendő rendszeres összeget inflációval korrigáljuk, és a vizsgála
 
 **Trigger események, globális változók, paraméterek**
 
-![Idő beállítások](image/dca_4.png){width=1080}
-![Változók, triggerek](image/dca_5.png){width=1080}
+![Idő beállítások](image/dca_4.png){: width="1080"}
+![Változók, triggerek](image/dca_5.png){: width="1080"}
 
 **Script az S&P 500 eszközhöz (asset #1)**
 
@@ -232,10 +232,10 @@ w * amount - reallocation
 
 **Eredmények, kimutatások**
 
-![Éves megtérülés](image/dca_6.png){width=1080}
-![Visszaesések](image/dca_7.png){width=1080}
-![Volatilitás](image/dca_8.png){width=1080}
-![Eredmény metrikák](image/dca_9.png){width=1080}
+![Éves megtérülés](image/dca_6.png){: width="1080"}
+![Visszaesések](image/dca_7.png){: width="1080"}
+![Volatilitás](image/dca_8.png){: width="1080"}
+![Eredmény metrikák](image/dca_9.png){: width="1080"}
 
 Az sárga színnel ábrázolt, tiszta S&P 500 befektetéshez képest azt figyelhetjük meg elsősorban, hogy bár nem teszteltük időablakok sorozatára, hogy minden esetben igaz-e, de nagy valószínűséggel az S&P 500 teljesítményét, szimplán előre eltervezett mechanikus módszerrel szinte lehetetlen felülmúlni. A fő CAGR mérőszám azt mutatja, hogy évesített szinten 0.3 százalékpontos hátrányban van a saját stratégiánk, hozam tekintetében, ami egyben 5-10%-os hozamkülönbséget jelent 30 éves távlatban. Ezért a hátrányért cserébe viszont jelentős volatilitás csökkenést mutattunk ki a saját stratégiánk javára, ami azt jelenti, hogy a válaság időszakok során láthatóan közel 10%-kal (nem százalékponttal) kisebb kockázati szintünk. Az alkalmazás ezáltal akár segíthet passzív befektetési stratégiák egyéni kockázati szintjének beállításában.
 

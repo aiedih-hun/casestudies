@@ -2,7 +2,7 @@
 layout: default
 codename: PortfolioTracker
 title: "Értékpapír portfólió követés, saját metrikákkal"
-tags: finance stock-market
+tags: finance stock-market mieset
 authors: Hartmann Ábel
 ---
 
@@ -160,13 +160,13 @@ A README leírásai mentén elindított, python alapú alkalmazás működőkép
 Első próba gyanánt a saját idén nyitott alszámlám historikus adatait töltöttem le a szolgáltató platformjáról, majd töltöttem fel az alkalmazásba.
 Az adatok, a kezdeti értékekhez képest, automatikusan frissültek:
 
-![Dashboard kezdőképernyő](image/portfolitracker_4.png){width=1080}
+![Dashboard kezdőképernyő](image/portfolitracker_4.png){: width="1080"}
 *Ábra: A kezdőképernyő az adatok feltöltése előtt. A menüsoron többféle nézetet is találhatunk, valamint frissíthetjük az adatbázisunkat, belenyúlhatunk kézzel az aktuális árfolyamokba, a 'Refresh Price' gombbal pedig frissíthetjük az adatokat az aktuális árfolyamokkal, yahoo finance vagy az activity statementben szereplő legutóbbi információk alapján.*
 
 **Másik alszámla összerakása több dokumentumból**
 A tavaly nyitott alszámlám adatait, mivel egyszerre csak egy évnyi időablakra lehet dokumentumot letölteni, két részletben kellett feltöltenem az alkalmazásnak. Ez egyben ellenőrzési lehetőségként is szolgált a program azon képességére, hogy több dokumentumot megfelelően tudjon összefésülni, ez szemlátomást működőképesnek bizonyult, összehasonlítva a valós adatokkal.
 
-![Mentés, exportálás](image/portfolitracker_2.png){width=1080}
+![Mentés, exportálás](image/portfolitracker_2.png){: width="1080"}
 ***Ábra:** Amint több alszámla dokumentumait is feltöltjük, alszámlánként saját kimutatást kapunk, amelyek közt legördülő menüben válthatunk. A frissített árfolyamok alapján bármikor menthetjük a legújabb információkat az alkalmazás adatbázisába vagy táblázatként exportálhatjuk az eredményeket.*
 
 
@@ -183,7 +183,7 @@ A szoftver robusztusságához hozzátartozik, hogy mindezen bugokat az alkalmaz�
 
 **Split események kezelése**
 Előfordul, hogy időnként egy részvényeket kibocsátó vállalat úgy dönt, hogy több részre osztja a részvény jegyzéseiteit, arányosan hozzáigazítva az árfolyamát is, így nem változik, a pozíció összértéke, csak az egységár, és a darabszám. Az ilyen esemény automatikusan történik, nem egy befektető által kezdeményezett tranzakció, így ha csak azokat összesítjük, ugrásszerű eltérés fog mutatkozni a birtokolt részvények darabszámában, a valódi pozícióhoz képest. Ezt láthatjuk a következő képen is:
-![Nem kezelt split esemény hatása](image/portfolitracker_3.png){width=1080}
+![Nem kezelt split esemény hatása](image/portfolitracker_3.png){: width="1080"}
 ***Ábra:** Az activity statement összefoglalójában szereplő valós pozíció nagyobb darabszámot mutat, mint az adatbázis tranzakciók összeadásából képzett összege.*
 
 A split eseményt kezelhetnénk az arról készült report bejegyzés valamilyen felismerésével, viszont releváns információt ez nem kimondottan szolgáltat számunkra, az alaptőke összege nem változik a pozíción belül. Éppen ezért sokkal robusztusabb megoldás, ha az aktuális pozíciókra részletezett portfólió összegzést nem a tranzakciókból származtatjuk, hanem a feltöltött, időben legújab activity statement 'Open positions' összegző táblázat részéből, hiszen az az állapot biztosan helyes. Ezt meg kell változtatnuk a számítási módszereken belül.
@@ -200,7 +200,7 @@ Jelenleg csak alszámlákra lebontva képes az alkalmazás kimutatásokat végez
 **VUAA (S&P500) CAGR helyett csak hozamkülönbség jelenik meg**
 Ugyan az abszolút hozamkülönbség a portfóliónk és a fiktív S&P500 stratégia közt nem feltétlen haszontalan kimutatás, de eredetileg egy VUAA CAGR metrikát szerettünk volna a ábrázolni a dashboard fő eredménylistáján. Ezt javítani kell.
 
-![Dashboard, számlakivonat feltöltés után](image/portfolitracker_1.png){width=1080}
+![Dashboard, számlakivonat feltöltés után](image/portfolitracker_1.png){: width="1080"}
 ***Ábra:** A dashboard, a számlakivonatok feltöltése után. A jobb alsó nagy metrika nem az, amit szerettünk volna látni, CAGR érték kellene, hogy szerepeljen helyette.*
 
 **Lezárt pozíciók megjelenése a portfólió kimutatásban**
@@ -251,14 +251,14 @@ This exclusion must apply to the dashboard views, currency summaries, and export
 
 A program legutolsó iterációjára azt mondhatom, hogy mindenre képes, amire specifikáltam, a fellelt bugok elhárultak, miközben az eredeti célok sértetlenül maradtak.
 
-![Javított dashboard](image/portfolitracker_5.png){width=1080}
+![Javított dashboard](image/portfolitracker_5.png){: width="1080"}
 ***Ábra:** Javított dashboard nézet. A jobb alsó metrika már a kívánt CAGR. Ráadásul már választhatünk összesített kimutatást is.*
 
-![Javított dashboard](image/portfolitracker_7.png){width=1080}
+![Javított dashboard](image/portfolitracker_7.png){: width="1080"}
 ***Ábra:** Javított mentés és export. Ezúttal már az összesített portfólió formájában is exportálhatunk táblázatot.*
 
-![Javított dashboard](image/portfolitracker_6_1.png){width=1080}
-![Javított dashboard](image/portfolitracker_6_2.png){width=1080}
+![Javított dashboard](image/portfolitracker_6_1.png){: width="1080"}
+![Javított dashboard](image/portfolitracker_6_2.png){: width="1080"}
 ***Ábra:** A split eseményt már robusztusan kezeli a rendszer. Az látszik, hogy nem törődünk a felismeréssel, tranzakció szinten, de pozíció szintjén már a megfelelő mennyiség kerül a végső kimutatásba.*
 
 

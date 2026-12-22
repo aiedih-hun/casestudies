@@ -13,12 +13,14 @@ Almost every device that needs to know its own orientation – drones, balancing
 
 ## Task Description
 The task requires simulated IMU data, a Python environment and multiple AI sessions:
+
 | Tool | Description |
 |--------|-------------|
 | Python (NumPy, Matplotlib) | Simulation, filtering and plotting |
 | Jupyter Notebook | Development environment, one section per tier |
 
 The work was split across four AI sessions inside one Claude project, each with a single role. The stronger model was given the roles that **define and judge** the work, and the lighter model the roles that **build and test** it:
+
 | Session | Model | Sees | Role |
 |---|-------------|-------------|-------------|
 | Planner | Opus 5.5 | My requirements | Asks clarifying questions and writes a specification per tier: required behavior, exact function interfaces and success criteria, but no code |
@@ -38,6 +40,7 @@ Every tier followed the same loop:
 After the final tier, the evaluator received the complete work and scored it against a fixed rubric; its results are presented in Part 2.
 
 The filters were developed in three increasingly complex tiers. This part covers Tiers 1 and 2; Tier 3 continues in Part 2 (folder `AIAssistedIMUSensorFusion2`):
+
 | Tier | Description | Data | Complexity | Part |
 |--------|-------------|--------|------------|------|
 | 1 – Baseline | Pitch from gyroscope integration only, accelerometer only, and a complementary filter | Simulated | Simple | 1 |

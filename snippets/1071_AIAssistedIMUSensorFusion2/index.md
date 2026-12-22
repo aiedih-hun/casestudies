@@ -24,6 +24,7 @@ The same four AI sessions from Part 1 continued in the same Claude project, with
 | iPhone 15 Plus | Source of the two real recordings (accelerometer and gyroscope at 100 Hz) |
 
 Tier 3 was evaluated on four datasets of increasing difficulty:
+
 | Dataset | Description | Data | Complexity |
 |--------|-------------|--------|------------|
 | Clean run | Roll and pitch together, no disturbances | Simulated | Moderate |

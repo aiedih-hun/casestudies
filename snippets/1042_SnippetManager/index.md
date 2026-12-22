@@ -89,6 +89,7 @@ A magasszintű leírásra a következő válaszokat kaptam.
 
 Megtervezte a `Snippet` osztályt és hozott példát annak sémájára:
 
+{% raw %}
 ```txt
 ...
 Snippet {
@@ -117,6 +118,7 @@ function {{functionName}}({{parameters}}) {
 }
 ...
 ```
+{% endraw %}
 
 Az adattárolásnak SQLite-ot ajánlott, a futtatáshoz Taurit, a megjelenítéshez pedig Reactot.
 Továbbá a keresés mikéntjére is hozott ötleteket.

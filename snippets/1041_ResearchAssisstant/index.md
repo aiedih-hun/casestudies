@@ -1,6 +1,6 @@
-﻿---
+---
 layout: default
-codename: 1041_MCPServerforResearch
+codename: MCPServerforResearch
 title: MCP szerver fejlesztése GitHub integrációhoz, kutatási eredmények rendszerezett rögzítésére
 tags: snippets mieset
 authors: Dongó Tamás

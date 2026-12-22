@@ -2,7 +2,7 @@
 layout: default
 codename: AIAssistedMedicalAnnotation
 title: AI-támogatott, feladatspecifikus orvosi címkéző alkalmazás fejlesztése
-tags: snippets
+tags: snippets mieset
 authors: Kovács Nóra Anna
 ---
 

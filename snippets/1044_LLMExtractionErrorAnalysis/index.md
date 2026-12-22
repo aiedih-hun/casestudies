@@ -2,7 +2,7 @@
 layout: default
 codename: LLMExtractionErrorAnalysis
 title: LLM-alapú hibaelemzés szöveges információkinyerési feladatokban
-tags: snippets
+tags: snippets mieset
 authors: Kovács Nóra Anna
 ---
 

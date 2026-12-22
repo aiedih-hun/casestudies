@@ -1,8 +1,9 @@
 ---
-layout: post
+layout: default
+codename: cashregisterTdd
 title: Okos Pénztárgép (Shop) fejlesztése TDD módszerrel
-tags: tdd programming vibe-coding
-author: Szakszon Ádám Dániel
+tags: tdd programming vibe-coding mieset
+authors: Szakszon Ádám Dániel
 ---
 
 # Pénztárgép Esettanulmány: Vibe kódolás kontrolláltan

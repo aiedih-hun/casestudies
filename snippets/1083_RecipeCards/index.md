@@ -2,7 +2,7 @@
 layout: default
 codename: RecipeCards
 title: "Recept kártyák készítése"
-tags: recipe cards image
+tags: recipe cards image mieset
 authors: Hartmann Ábel
 ---
 
@@ -77,11 +77,11 @@ Szabályok és Irányelvek:
 
 Kétféle megoldást kaptam, először egy előnézeti verziót, amely képként menthető receptkártya készelet. Ezzel az a probléma, hogy túl nagyok a képek, emiatt kevés hely marad a leírásnak és a leírás önkényesen még tömörebb lett, mint a sajátom, ami így információvesztéssel jár, ráadásul a képek, a design igencsak AI slop érzetűek, személy szerint nem tetszik.
 
-![Dashboard kezdőképernyő](image/gpt_1.png){width=720}
+![Dashboard kezdőképernyő](image/gpt_1.png){: width="720"}
 
 A másik verzió a nyomtatható méret, itt a feliratok az eredetiek maradtak, az elrendezés viszont nem használja ki jól az üres helyeket, emiatt élőben feleslegesen kicsik maradtak a betűk, ráadásul ugyanazok a kevésbé szép képek lettek használva.
 
-![Dashboard kezdőképernyő](image/gpt_2.png){width=320}
+![Dashboard kezdőképernyő](image/gpt_2.png){: width="320"}
 
 Első megoldás gyanánt, recept archiválásra nem rossz, de rendes recept kártyaként nem használnám a konyhában.
 
@@ -91,7 +91,7 @@ Ebben az esetben a recepteket összegyűjtő .txt a feltöltött dokumentum, ami
 
 Ezúttal nyomtatható weboldal modulokként kaptam meg a receptkártyákat, fekvő formátumban. Nagyon tetszik a design, nagyon tetszenek az apró kiegészítő featureök, amelyek jelzik az étel csípősségét. Az egyetlen gond a megoldással az, hogy az elkészítési útmutató részek teljes eléréséhez a weboldal modulon görgetni kell, és a nyomtatási nézetben is csak az aktuálisan görgetet állapot jelenik meg, így hiába kiváló a receptek archiválására, valódi recept kártyának nem megfelelő.
 
-![Dashboard kezdőképernyő](image/notebook_1.png){width=480}
+![Dashboard kezdőképernyő](image/notebook_1.png){: width="480"}
 
 Éppen ezért megpróbáltam további utasításokkal finomítani a megoldást.
 
@@ -103,7 +103,7 @@ A kártyákat úgy prezentáld a számomra, hogy könnyedén ki tudjam őket nyo
 
 Ennek hatására kaptam egy második, álló formátumú megoldást.
 
-![Dashboard kezdőképernyő](image/notebook_2.png){width=480}
+![Dashboard kezdőképernyő](image/notebook_2.png){: width="480"}
 
 Ezzel a javított megoldással már egészen elégedettek lehetünk, ugyan hátlap tervet nem kaptunk, de nyomtatható, a kinézet letisztult és ergonomikus.
 Egyedüli kritikám, hogy a design itt sem maximálja a betűméret lehetőségeit, A6-os mérteben, attól tartok, túl aprók lennének a leírások.
@@ -118,9 +118,9 @@ Az előzőekhez hasonlóan feltöltöttem a receptkártyákat tartalmazó .txt-t
 
 Ennek hatására egy szép letisztult designt kaptam, fekvő és álló formátumban is, a szöveg nem változott, és eléggé ki van használva a hely, hogy a betűméret a legnagyobb legyen. Ráadásul hátlap tervet is kaptunk a kártyákhoz. Ráadásul a Claude Artifact eszköz mentén kézzel is szerkeszthetjük utólag az elkészült terveket. Az eredménnyel elégedettek lehetünk.
 
-![Dashboard kezdőképernyő](image/claude_2.png){height=320}![Dashboard kezdőképernyő](image/claude_4.png){height=320}
+![Dashboard kezdőképernyő](image/claude_2.png){: style="max-height: 320px"}![Dashboard kezdőképernyő](image/claude_4.png){: style="max-height: 320px"}
 
-![Dashboard kezdőképernyő](image/claude_1.png){height=480}![Dashboard kezdőképernyő](image/claude_3.png){height=480}
+![Dashboard kezdőképernyő](image/claude_1.png){: style="max-height: 480px"}![Dashboard kezdőképernyő](image/claude_3.png){: style="max-height: 480px"}
 
 #### Skill készítés
 
@@ -135,8 +135,8 @@ A skill tartsa meg ezt a formátumot amit a hálaphoz, előlaphoz alkalmaztál, 
 
 A skill elkészült, a Claude mutatott validáció gyanánt néhány teszt recept kártyát, magyaros ételekről, így úgy döntöttem, ezek alapján megbízhatunk a skill tudásában.
 
-![Dashboard kezdőképernyő](image/claude_7.png){width=640}
-![Dashboard kezdőképernyő](image/claude_8.png){width=480}
+![Dashboard kezdőképernyő](image/claude_7.png){: width="640"}
+![Dashboard kezdőképernyő](image/claude_8.png){: width="480"}
 
 Eredményül két külön skillt kaptunk, egyet az álló, egyet a fekvő tájolású kártyákhoz.
 
@@ -153,8 +153,8 @@ bővítsd a mexikói receptkártyáimat, készíts álló és fekvő verziót a 
 
 Ez az alig két soros prompt elegendő volt ahhoz, hogy a következő eredményeket kapjam egy olyan receptre, ami rengeteg összetevőt és utasítást tartalmaz ahhoz, hogy egyetlen oldalra könnyedén ráférjen.
 
-![Dashboard kezdőképernyő](image/claude_5.png){width=720}
-![Dashboard kezdőképernyő](image/claude_6.png){width=640}
+![Dashboard kezdőképernyő](image/claude_5.png){: width="720"}
+![Dashboard kezdőképernyő](image/claude_6.png){: width="640"}
 
 Az eredeti megoldások, amelyekből a skill is készült, mind egyoldalas receptek voltak, ennek ellenére kifogástalan designt kaptunk egy olyan recept kártyaként való megvalósítására is, amely leírása nem férne rá egy oldalra.
 Megmaradt az ergonómia és a kellő nagyságú betűméret, és se az illusztráció, se a háttér, se a színek nem viszik el a fókuszt a leírásokról.

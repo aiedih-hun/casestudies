@@ -25,16 +25,16 @@ Miután megterveztem a rendszer felépítését és kinézetét, a megvalósít�
 ## Tervezett rendszer
 Az Étrend Master Hub négy összekötött adatbázisból áll:
 - **Alapanyagok & Spájz**: Alapanyagok nyilvántartása besorolással több kategória szerint (pl. makrotápanyag), és készletállapottal (raktáron / fogyóban / kifogyott). Itt az is látható, hogy melyik receptekhez szükséges egy alapanyag.
-  ![Alapanyagok & Spájz adatbázis](image/alapanyagok_spajz.png "Alapanyagok & Spájz adatbázis"){width=90%}
+  ![Alapanyagok & Spájz adatbázis](image/alapanyagok_spajz.png "Alapanyagok & Spájz adatbázis"){: width="90%"}
 
 - **Receptek**: Az ételek adatbázisa, ahol automatikus formula alapján azonnal látható, hogy az adott étel a jelenlegi készletből megfőzhető-e. Itt külön megadható, hogy az adott ételnek milyen személyes hatása van, illetve az elkészítési időt és az étel típusát is be lehet állítani.
-  ![Receptek adatbázis](image/receptek.png "Receptek adatbázis"){width=90%}
+  ![Receptek adatbázis](image/receptek.png "Receptek adatbázis"){: width="90%"}
 
 - **Bevásárlólista**: Az alapanyagokhoz kapcsolódó lista, árakkal és üzletinformációkkal. A vásárlandó tételhez megadható a bolt szerinti elnevezés, az ár, az üzlet, és az Alapanyagok adatbázisból hozzárendelhető a megfelelő alapanyag-bejegyzés.
-  ![Bevásárlólista adatbázis](image/bevasarlolista.png "Bevásárlólista adatbázis"){width=90%}
+  ![Bevásárlólista adatbázis](image/bevasarlolista.png "Bevásárlólista adatbázis"){: width="90%"}
 
 - **Napló**: Étkezési és tünetnapló, amely visszacsatol a receptek és az alapanyagok adatbázisaira. A főoldalon egy gyorsgomb segítségével egyetlen kattintással hozható létre új bejegyzés.
-  ![Napló adatbázis](image/naplo.png "Napló adatbázis"){width=90%}
+  ![Napló adatbázis](image/naplo.png "Napló adatbázis"){: width="90%"}
 
 
 A **főoldalon** (dashboard) szűrt Linked View-ok összesítik a legfontosabb adatokat egyetlen felületen: a mai naplóbejegyzést, az aktuálisan megfőzhető recepteket, bevásárlólistát és a spájz tartalmát. Az adatbázisok egy külön blokkban, a főoldal tetején is közvetlenül elérhetők, illetve egy gyorsgomb a gyors naplózáshoz.

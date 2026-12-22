@@ -2,7 +2,7 @@
 layout: default
 codename: GTA6Meme
 title: "GTA VI Meme készítése"
-tags: gta6 meme image
+tags: gta6 meme image mieset
 authors: Hartmann Ábel
 ---
 
@@ -26,7 +26,7 @@ A gyakori GTA V vs. GTA VI összehasonlító memet szeretnénk megvalósítani, 
 
 Ahhoz, hogy az összehasonlítás jól sikerültjön, olyan helyszínt kerestem, ahol semleges a környezet, és mindkét robotot lefotózhatom ugyanott. Ehhez az egyik labor szobát választottam, és el is készítettem a két képest, hasonló szögből, hasonló háttérrel. Ezek fognak szolgálni bemenetként, az utasítás mellett.
 
-![Dashboard kezdőképernyő](image/gta_0.jpg){width=640}![Dashboard kezdőképernyő](image/gta_1.jpg){width=640}
+![Dashboard kezdőképernyő](image/gta_0.jpg){: width="640"}![Dashboard kezdőképernyő](image/gta_1.jpg){: width="640"}
 
 A képeket önmagukban előszerkesztettem egy kis mértékben, de ez csak arra jó, hogy a kinézetük kiegyenlített legyen a későbbi szerkesztésekhez.
 
@@ -45,7 +45,7 @@ For a single meme, at least one of the uploaded images must be used.
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_2.webp){width=640}
+![Dashboard kezdőképernyő](image/gta_2.webp){: width="640"}
 
 A kapott eredmény egyáltalán nem szörnyű, de nem az, amit elképzeltem. Maga a szöveg túl didaktikus és túl sokat takar a fotókból.
 
@@ -57,7 +57,7 @@ Refine meme creation avoiding any texts on the images
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_3.webp){width=640}
+![Dashboard kezdőképernyő](image/gta_3.webp){: width="640"}
 
 Ezúttal a kép láthatósága javult, de úgy tűnik alulspecifikáltam a feladatot, a Gemini magától nem jött rá, hogy nem a szöveges memet szeretném látni.
 Ennek ellenére egyébként javította a képek láthatóságát, ha ez a formátum lett volna a cél, az eredmény nem is rossz, a szöveges kiegészítés miatt nem is lenne muszáj tovább szerkeszteni a fotókat.
@@ -74,7 +74,7 @@ Think of 4 sections of the image:
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_4.webp){width=640}
+![Dashboard kezdőképernyő](image/gta_4.webp){: width="640"}
 
 Ezúttal koncepció, az elrendezés megfelel, viszont a generált, GTA5 és GTA6 játékokat szimbolizáló referenciák egyáltalán nem megfelelőek. Egyrészt nem szép a különböző margó, másrészt a GTA6 rész kimondottan hallucináció.
 Biztos ami biztos, próbáljuk elhagyni a borítókat és csak a logo szerepeljen!
@@ -85,7 +85,7 @@ instead of covers only use logos
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_5.jpg){width=640}
+![Dashboard kezdőképernyő](image/gta_5.jpg){: width="640"}
 
 Ezzel a lépéssel a z elrendezés és a tartalom megfelelő. Egyetlen javítandó dolog maradt hátra, mégpedig az, hogy az élénk színű, kontrasztos logokhoz passzoljon a fotók expozíciója is, ne tűnjenek azok túl sötétnek.
 Ezt a következő utasítással igyekeztem elérni.
@@ -96,7 +96,7 @@ Keep the last edit but adjust the exposure of the real photos only to fit better
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_6.jpg){width=640}
+![Dashboard kezdőképernyő](image/gta_6.jpg){: width="640"}
 
 Ez az utasítás láthatóan nem vezetett eredményre, valószínűleg a Gemini átlagot vont a logok teljes ábrájának fényességéből, ami a fekete mezőket is tartalmazta, ez alapján nem a fényes részekhez igazodtak a fotók, és még sötétebbekké váltak, mint voltak.
 Tovább kellett próbálkoznom, nagyjából ugyanazt az utasítást adtam, mint legutóbb, egy apró kiegészítéssel.
@@ -107,7 +107,7 @@ Keep the last edit but adjust the exposure of the real photos only to fit better
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_7.jpg){width=640}
+![Dashboard kezdőképernyő](image/gta_7.jpg){: width="640"}
 
 Ezúttal a fényesség már sokkal jobban passzol a logokhoz, talán túl erős is a kontraszt, de meg kell vizsgálni, hogyan mutatna jól telefonon. Ez a verzió már egy jó választás, ha publikálni szeretnénk, de a biztonság kedvéért készíttettem egy olyan verziót, amin ehhez képest egy kicsit visszább lett véve az expo.
 
@@ -117,7 +117,7 @@ keep the last design but decrease the exposure by quarter stop only for the real
 ```
 
 MI:
-![Dashboard kezdőképernyő](image/gta_8.jpg){width=640}
+![Dashboard kezdőképernyő](image/gta_8.jpg){: width="640"}
 
 Ezzel most már sikerült elérni esztétikailag is azt a minőséget, amelyet eredetileg szerettem volna megvalósítani. Publikálásra a legutolsó kettő eredmény egyike érdemes.
 

@@ -20,6 +20,7 @@ The components of this diagram represent the following:
 - The **"Controller"** is the device that takes the error signal 'e' and computes a corrective signal 'y' that is fed to the Actuator.  
   
 The most used industrial controller is called a PID controller. They can be found in thermostats, ovens, factory processes, robotic arm positioning, cruise control, etc... PID is an acronym, and it is made up of three terms, each having their own role/contribution in producing the corrective signal. Each PID term carries its own adjustable weight, called a gain – $K_p$, $K_i$, and $K_d$ – which sets how strongly that term influences the final corrective signal. **Tuning** a PID controller means choosing the right values for these three gains. The following table generally explains this:  
+
 | Term | Reacts To | Role | Gain | Effect if Too High | Effect if Too Low |
 |------|-----------|------|------|---------------------|--------------------|
 | **P** (Proportional) | Current error | Drives an immediate correction proportional to the present error | $K_p$ | Shaky, overcorrects, swings past the target | Sluggish, slow response |
@@ -44,6 +45,7 @@ The end goal of this project is to have an interactive UI that allows users to c
 > Initial Role of DeepSeek-v4-Pro (before generating markdown files): Choosing Plant/Simulation parameters, selecting performance metrics, choosing the suitable implementation language and libraries modeling the controlled system, selecting interactive UI framework and **choosing the automatic tuning method**.
 
 After the initial prompts, the project was executed using the two models as follows:  
+
 | Model | Role |
 |--------|-------------|
 | **DeepSeek-v4-Pro** | For each phase, generate a markdown file which is fed into Claude's Sonnet 4.6 and check the feedback from Sonnet 4.6 after it is done |

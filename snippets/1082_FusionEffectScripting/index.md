@@ -2,7 +2,7 @@
 layout: default
 codename: FusionEffectScripting
 title: Fusion Effect Scripting
-tags: davinci fusion video
+tags: davinci fusion video mieset
 authors: Hartmann Ábel
 ---
 
@@ -25,9 +25,9 @@ Az AI eszközök segíthetnek ezen a problémám, így itt az ideje újra prób�
 Példaként egy egyszerű, mégis direkt nem beépített effect megvalósítását tűztem ki célul.
 Low shutter speed effect során azt próbáljuk imitálni, mintha túl nagy záridőn rögzítettük volna a felvételt, emiatt a kép olyan, mintha egyszerre nyúlna és elmosódna egy kissé. 
 Ezt két beépített effect segítségével tudnánk megvalósítani. Először is a Stop Motion effect többszörözni képes egy adott frame ismételt lejátszását (gyakorlatilag frame rate-et redukál). Második lépésként pedig Motion Blurt kell hozzáadnunk, amit vegy külön effectből tehetünk meg, vagy pedig, ha a Fusion rendszeren belül dolgozunk, az alapértelmezett effect beállításnál a Stop Motion effecthez is állíthatunk be egy bizonyos mértékben.
-![Node Graph a beépített effectekkel](image/dvrfuse_1.PNG){width=480}
-![Stop Motion effect beállítása](image/dvrfuse_3.PNG){width=320} ![Motion Blur effect beállítása](image/dvrfuse_4.PNG){width=320}
-![Példa az effektek hatására](image/dvrfuse_2.PNG){width=640}
+![Node Graph a beépített effectekkel](image/dvrfuse_1.png){: width="480"}
+![Stop Motion effect beállítása](image/dvrfuse_3.png){: width="320"} ![Motion Blur effect beállítása](image/dvrfuse_4.png){: width="320"}
+![Példa az effektek hatására](image/dvrfuse_2.png){: width="640"}
 Nem bonyolult, de sokkal egyszerűbb és logikusabban vezérelhető volna azonban, ha lenne egy erre dedikált effectünk, így szeretnénk ezt megvalósítani.
 
 
@@ -103,9 +103,9 @@ Ahogyan az AI is ismertette, a frame rate redukciós részhez háromféle megkö
 Ezen kívül kaptunk egy featuret, hogy a tartási periódus alatti framek közül is választhassunk, fázistolás szerűen.
 Motion blur paraméterek gyanánt pedig megkaptuk a jól ismert lehetőségeket, az átlagolási ablakot és a rekeszmozgás beállításokat.
 
-![Node Graph a beépített effectekkel](image/dvrfuse_5.PNG){width=480}
-![Stop Motion effect beállítása](image/dvrfuse_6.PNG){width=480}
-![Példa az effektek hatására](image/dvrfuse_7.PNG){width=640}
+![Node Graph a beépített effectekkel](image/dvrfuse_5.png){: width="480"}
+![Stop Motion effect beállítása](image/dvrfuse_6.png){: width="480"}
+![Példa az effektek hatására](image/dvrfuse_7.png){: width="640"}
 
 Az ábrákból megfigyelhető, hogy hasonló beállításokkal éltem, mint a beépített effectekből való építkezés esetén. Maga az eredmény hozza az elvárt szellemképes megjelenést.
 

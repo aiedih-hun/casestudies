@@ -13,6 +13,7 @@ Considering the rise of reinforcement learning, imitation learning and perceptio
 
 ## Task Description
 The task requires the use of a simulation tool, a compatible file format, and an AI model(s). 
+
 | Tool | Description |
 |--------|-------------|
 | Gazebo | Simulation Program |
@@ -22,6 +23,7 @@ The task requires the use of a simulation tool, a compatible file format, and an
 
 Sonnet 5 (with Medium Effort and Thinking enabled), as mentioned, is the planner model that will generate markdown files that describe the details of the current subtask. The executor model, Opus 4.6 (with High Effort and Thinking Enabled) receives the generated markdown file, executes the instructions, and waits for the confirmation to move on to the next task. The world files that are generated are in SDF format and are tested after the subtask is complete in the simulation tool called *Gazebo*.
 For comparison, four worlds were created in total, three of which were AI generated:
+
 | World | Description | Source | Complexity |
 |--------|-------------|--------|------------|
 | 1 | Open Office | AI | Basic |
@@ -83,6 +85,7 @@ This environment is a classic test world when dealing with exploration applicati
 
 #### World 3: Multi-room Complex vs. World 4: Generic Building Floor
 This world is the most complex of the generated worlds and will be compared to the world generated in blender. In terms of AI-assisted world generation, the Opus model was able to precisely generate what Sonnet 5 had planned in the markdown file.  
+
 | Comparison Factor | Best approach |
 |-------------------|----------------------|
 | Complexity | World generated in Blender. This goes back to the fact that I am able to freely and quickly modify the world according to my own specifications. I added obstacles that I knew would stress test exploration-programmed robots and tailored the world to simulate a quasi-realistic floor of a building. |
@@ -109,6 +112,7 @@ The main criteria for each world were the following: Spec Compliance, Dimensiona
 - ***Process Compliance*** — Did the build stop after each world without pre-scaffolding the next, and were unresolved issues from prior worlds flagged rather than silently carried forward?
   
 The scoring of each world was performed and gathered into a table, then a total average was calculated:
+
 | World | Spec Compliance | Dimensional Traceability | Independent Verification | Geometric Validity | Clearance Margin | Documentation Quality | Process Compliance | **Average** |
 |---|---|---|---|---|---|---|---|---|
 | World 1 — Open Office | 4 | 3 | 2 | 4 | 5 | 4 | 5 | **3.86** |

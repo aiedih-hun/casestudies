@@ -2,7 +2,7 @@
 layout: default
 codename: DaVinciResolveScripting
 title: DaVinci Resolve Scripting
-tags: davinci video script
+tags: davinci video script mieset
 authors: Hartmann Ábel
 ---
 
@@ -86,9 +86,9 @@ Copy your SortTimelineClips.py file into this Edit folder
 A telepítési ajánlásokat követve, a saját script megjelent a DaVinci Resolveon belül, és könnyedén hozzáköthettem egy szabad billentyűkombinációhoz.
 
 Négy, tesztként használt clipet véletlenszerűen beillesztettem egy új Timelinera:
-![Véletlenyszerűen a Timelinera illesztett clipek](image/dvrscript_1.PNG){width=1080}
+![Véletlenyszerűen a Timelinera illesztett clipek](image/dvrscript_1.PNG){: width="1080"}
 Ezután a saját scripthez kötött billentyűkombináció segítségével meghívtam a rendezést.
-![Clipek az első rendezési teszt után](image/dvrscript_2.PNG){width=1080}
+![Clipek az első rendezési teszt után](image/dvrscript_2.PNG){: width="1080"}
 
 Az figyelhető meg, hogy maga a sorba rendezés helyes, azonban a script úgy használja ehhez a törlést és visszaillesztést, hogy az eredetileg elhelyezett clipek audio részeit meghagyja, és ezek után fűzi a már rendezett clip szekvenciát.
 Ez számunkra bug, nem szeretnénk, az ott hagyott audio clipeket törölgetni, olyan alkalmazásra van szükség, ami ezeket nem hagyja ott.
@@ -122,10 +122,10 @@ MI:
 A mesterséges intelligencia egy adatszerkezeti problémát talált, ezt jaívtva ismét visszaadott egy frissített kódot.
 
 A script ezúttal már sikeresen lefutott, ezt a beépített Console is visszaigazolta:
-![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_3.PNG){width=560}
+![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_3.PNG){: width="560"}
 
 A hatása pedig az alábbi képen látható:
-![Az elkészült sorba rendező script eredménye.](image/dvrscript_4.PNG){width=1080}
+![Az elkészült sorba rendező script eredménye.](image/dvrscript_4.PNG){: width="1080"}
 ***Ábra:** látható, hogy a rendező script valóban a file neve szerint sorba rendezte a nyers clipeket, és nem hagyott maga után eltakarítani való clip komponenseket. Ami változott, hogy eltérő módszerrel történik a clipek timecode számítása, ezért apró réseket figyelhetünk meg a clipek közt.*
 
 
@@ -140,7 +140,7 @@ Craete a 'ClearGap.py' script that can clear empty gaps only between selected cl
 
 MI:
 Eredményül adott egy ClearGap.py scriptet, de első kipróbáláskor error log jelent meg a belső konzolon:
-![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_5.PNG){width=560}
+![Console log, először a hibáról, majd a sikeres futásról.](image/dvrscript_5.PNG){: width="560"}
 
 A logot visszaadva az AI eszköznek, két iteráció kellett, hogy technikailag működőképes kódot adjon vissza, azonban ami a sorba rendező script esetén csak egy feature volt, ugyanez a timecode számolási szisztéma került alkalmazásra. Itt az apró gapek generálása a timelineon már bugként értelmezhető, hiszen pont a gapek teljes eltűntetése lenne az új script eredeti célja. 
 
@@ -154,7 +154,7 @@ simply do not use duration and current_record_frame parts only append clips one 
 MI:
 Kijavította a bugot, amit eredetileg szerettem volna tőle. Visszaadta a javított script kódját.
 Lefuttatva, ezúttal hibátlnul működött, ahogyan az alábbi képen is megfigyelhető:
-![Az elkészült gap eltávolító script eredménye.](image/dvrscript_6.PNG){width=1080}
+![Az elkészült gap eltávolító script eredménye.](image/dvrscript_6.PNG){: width="1080"}
 
 
 

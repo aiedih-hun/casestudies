@@ -32,6 +32,7 @@ projekt/
 ```
 
 Ahol:
+
 | Fájl/könyvtár | Feladata |
 | ------------- | -------- |
 | .github/agents/ | Az agentek definiálása. Egy-egy fájlban meg kell adni az agent jogosultságait és feladatát |

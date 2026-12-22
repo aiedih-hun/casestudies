@@ -1,8 +1,9 @@
 ---
-layout: post
+layout: default
+codename: Arcade_VibeCoding
 title: Arcade Játékterem fejlesztése Vibe Coding módszerrel és AI segítségével
 tags: typescript react vibecoding mieset
-author: Szakszon Ádám Dániel
+authors: Szakszon Ádám Dániel
 ---
 
 # Arcade Játékterem — Vibe Coding Önlaborban

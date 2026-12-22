@@ -2,7 +2,7 @@
 layout: default
 codename: AIMultiStepWorkflow
 title: Többlépéses AI-workflow adatelemzéstől a prezentációig
-tags: snippets
+tags: snippets mieset
 authors: Kovács Nóra Anna
 ---
 

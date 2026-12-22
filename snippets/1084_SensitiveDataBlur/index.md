@@ -2,7 +2,7 @@
 layout: default
 codename: SensitiveDataBlur
 title: "Személyes adatok blurözése képernyőképekről"
-tags: sensitive data blur screenshot
+tags: sensitive data blur screenshot mieset
 authors: Hartmann Ábel
 ---
 
@@ -151,8 +151,8 @@ A ChatGPT továbbá alaposan végigpásztázta a képeket a kért információk 
 
 Az eredményekből vette legszemléletesebb példák az alábbi képek mentén láthatók:
 
-![Dashboard kezdőképernyő](image/portfolitracker_2.png){width=1080}
-![Dashboard kezdőképernyő](image/portfolitracker_1.png){width=1080}
+![Dashboard kezdőképernyő](image/portfolitracker_2.png){: width="1080"}
+![Dashboard kezdőképernyő](image/portfolitracker_1.png){: width="1080"}
 
 ## Tanulságok
 

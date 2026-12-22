@@ -47,7 +47,7 @@ Az ágens nem csupán a fordtításhoz szükséges részleteket javította meg, 
 Ugyanakkor még további hibák merültek fel az alkalmazással. A problémákat magas szinten felhasználóként fogalmaztam meg a modellnek, hogy javítsa azokat. Az egyes hibákat különböző iterációkban javítottam. A javított elemek a következők voltak:
 - A keresés esetében nem tudta kezelni az API válaszát (valószínűleg változott a séma)
 ![error](error.png)
--Előadók kiválasztásakor üres képernyő fogadott
+- Előadók kiválasztásakor üres képernyő fogadott
 - Az előadót kiválasztva nem csupán az albumai látszódtak, hanem az összes, az előadóhoz releváns album
 - Lapozás külön gombokra történt, tekerhető (scrollable) gesztus helyett
 

@@ -15,7 +15,7 @@ Docker, Node JS, n8n és ChatGPT segítségével létrehoztam egy diplomaterv sa
 * Az n8n workflow csak lokálisan hostolva ingyenes, ennek a felépítéséhez van is egy bemutató a hivatalos oldalukon, viszont az a tapasztalatom, hogy érdemes ettől eltérni és magunknak készíteni a docker volume-ot és container-t, ugyanis a Docker Desktop app-ban generáltak tényleges fájljait rendkívül körülményes utólag módosítani (márpedig erre többször is szükség volt).
 * Érdemes két külön beszélgetést folytatni az MI-vel, egyet a feladat nagyobb lépéseinek megtárgyalásához (például: "Kész a bejövő emailben kapott adatok feldolgozása, hogyan keresünk ezek alapján az Excel dokumentumban?"), egyet pedig az egyes lépések során felmerülő apróbb kérdések részletezéséhez (például: "Hogyan lehet biztonságosan API key-t tárolni n8n-ben?").
 * Nem mindent jó n8n-ben megvalósítani, mert egyes funkciók fizetősek és Function Node-ba nem lehet külső Node modulokat importálni. Helyette használható egy másik docker konténerben futó Node JS szerver, ez egy docker compose fájllal összefogható az n8n konténerével.
-* A Word dokumentum sablonban érdemes egyedi placeholdereket használni és ezt a behelyettesítést végző kódban is specifikálni, mert a Word néha nem úgy tördeli a sorokat, ahogy kellene, ezért a standard ' {{ }} ' placeholder-t nem feltétlenül találja meg, ha külön sorba kerül a nyitó és a záró rész.
+* A Word dokumentum sablonban érdemes egyedi placeholdereket használni és ezt a behelyettesítést végző kódban is specifikálni, mert a Word néha nem úgy tördeli a sorokat, ahogy kellene, ezért a standard ' {% raw %}{{ }}{% endraw %} ' placeholder-t nem feltétlenül találja meg, ha külön sorba kerül a nyitó és a záró rész.
 
 ## A létrehozott fájl struktúra (a teljesség igénye nélkül)
 ```
@@ -28,6 +28,7 @@ projekt/
 └── docker-compose.yaml
 ```
 Ahol:
+
 | Fájl/könyvtár | Feladata |
 | ------------- | -------- |
 | node_modules  | Függőségek + verziók |

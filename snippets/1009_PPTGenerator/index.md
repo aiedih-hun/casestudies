@@ -133,12 +133,6 @@ A végleges összehasonlításban az alábbi eredmények születtek:
 
 A pontszámok az adott kísérleti környezetben használt modellekre és felületekre vonatkoznak, ezért nem tekinthetők általános modellrangsornak.
 
-<!--
-Ha készítettél külön eredménytáblázatot képként, például results_table.png
-néven, ezt a sort hagyd bent. Ha nincs ilyen kép, ezt a blokkot töröld.
-
-![A modellek összehasonlító eredménye](image/results_table.png "Összehasonlító eredmények")
--->
 
 ## A generált eredmények vizuális összehasonlítása
 

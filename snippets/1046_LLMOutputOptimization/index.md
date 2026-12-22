@@ -2,7 +2,7 @@
 layout: default
 codename: LLMOutputOptimization
 title: LLM-promptok és kimenetek egyszerűsítése információkinyerési feladatokban
-tags: snippets
+tags: snippets mieset
 authors: Kovács Nóra Anna
 ---
 

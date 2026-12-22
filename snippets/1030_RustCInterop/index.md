@@ -2,7 +2,7 @@
 layout: default
 codename: RustCInterop
 title: C és Rust interoperabilitás beágyazott (no_std) rendszerekben
-tags: rust c ffi interop embedded no_std
+tags: rust c ffi interop embedded no_std mieset
 authors: Molnár Ferenc Tamás
 ---
 

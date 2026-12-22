@@ -2,7 +2,7 @@
 layout: default
 codename: MulticamVideoEditing
 title: Multicam Video Editing
-tags: davinci video multicam editing
+tags: davinci video multicam editing mieset
 authors: Hartmann Ábel
 ---
 
@@ -32,9 +32,9 @@ Ez a példa tartalmazza mindazon problémákat, amelyek nehézséget okoznak a v
 * Monitorozás a robotkar mozgástervezéséről (moveit)
 * LLM UI ablak felvétele (llm)
 
-![overhead](image/overhead.png "overhead"){width=480px} ![corner](image/corner.png "corner"){width=480px} ![side](image/side.png "side"){width=480px}
-![handcam](image/handcam.png "handcam"){width=480px} ![closeup](image/closeup.png "closeup"){width=480px} ![rviz](image/rviz.png "rviz"){width=480px}
-![moveit](image/moveit.png "moveit"){width=480px} ![llm](image/llm.png "llm"){width=480px}
+![overhead](image/overhead.png "overhead"){: width="480"} ![corner](image/corner.png "corner"){: width="480"} ![side](image/side.png "side"){: width="480"}
+![handcam](image/handcam.png "handcam"){: width="480"} ![closeup](image/closeup.png "closeup"){: width="480"} ![rviz](image/rviz.png "rviz"){: width="480"}
+![moveit](image/moveit.png "moveit"){: width="480"} ![llm](image/llm.png "llm"){: width="480"}
 ***Ábra:** a videó rétegek sorban: overhead, corner, side, handcam, closeup, llm, rviz, moveit*
 
 ## A videó rétegek előkészítése
@@ -50,7 +50,7 @@ Mivel nem valódi, már a felvételkor szinkronizált multicam felvételt kész�
 Következő lépésként vágjuk le a felvételek elindítása és leállítása miatt keletkező haszontalan részeket. Ezután, mivel korlátos a bemutatásra szánt idő és a nézőt sem szeretnénk untatni, vágjuk ki azokat a részeket, ahol nem történik mozgás a rendszerben, csak számítások a háttérben vagy ahol az emberi operátorok belelógtak a képbe. Mivel már szinkronizáltuk a nyers videó rétegeket, ezért a nyolc sávot mindig egyszerre vágjuk!
 Az egységbe zárás érdekében, a haszontalan részek kivágása után, a megmaradt nyers klipeket sávonként tegyük egy-egy csoportba (ún. Compound Clip-be), hogy később egy klipként kezelhessük a különböző nézetekhez tartozó rétegeket.
 
-![Idővonal kinézete az előkészítés végeztével](image/compoundclips.png "Idővonal kinézete az előkészítés végeztével"){width=720px}
+![Idővonal kinézete az előkészítés végeztével](image/compoundclips.png "Idővonal kinézete az előkészítés végeztével"){: width="720"}
 ***Ábra:** Idővonal kinézete az előkészítés végeztével*
 
 ### Videó szerkesztés tervezése AI eszköz segítségével
@@ -212,7 +212,7 @@ Ezt a pipelinet szinte teljes mértékben ésszerűnek és elfogadhatónak tarto
 
 Már előre eldöntöttük, hogy a 8 nézetet egyetlen Fusion Clipként olvasztjuk egybe, ami azt jelenti, hogy az összeolvasztott sávok különböző inputként lesznek jelen a Fusion gráfban. Páronként tudjuk csak szimpla Merge nodehoz kötni őket, mivel definiálnunk kell hátteret és előteret minden alkalommal, ezért a Merge nodeot a rugalmas alakíthatóság érdekben ne rakjuk bele a makróba, szervezzük azon kívül.
 
-![Fusion graph kezdő kialakítása, az AI ajánlásai alapján](image/graph_0.png){width=720px}
+![Fusion graph kezdő kialakítása, az AI ajánlásai alapján](image/graph_0.png){: width="720"}
 ***Ábra:** A Fusion gráf kezdő kialakítása, az AI ajánlásai alapján. A rétegekhez illesztett makró példányokat a rétegek tartalma alapján neveztem el, hogy könnyen átlátható legyen a láncolat. A moveit és llm nézetekhez extra Crop effekteket használtam előszerkesztés gyanánt.*
 
 ***A feladathoz nem illeszkedő, egyéb javaslatok***
@@ -238,7 +238,7 @@ Give me a graphic explanation about 2, 3 and 4 pane split screen layout recommen
 
 MI:
 
-![2 felé osztott képernyő](image/layout_2.png){width=480px} ![3 felé osztott képernyő](image/layout_3.png){width=480px} ![4 felé osztott képernyő](image/layout_4.png){width=480px}
+![2 felé osztott képernyő](image/layout_2.png){: width="480"} ![3 felé osztott képernyő](image/layout_3.png){: width="480"} ![4 felé osztott képernyő](image/layout_4.png){: width="480"}
 
 Az visszakapott ábrák alapján az derül ki, hogy az ajánlás alapvetően szó szerint felosztott képernyőről szól. Mivel a felvételeink nagyrész 16:9-es fekvő kép, aminek a nagy része hasznos felvétel, a szélek drasztikus levágása valószínűleg nem lesz számunkra járható út.
 A háromfelé osztott képernyő 1/2:1/4:1/4 arányokkal viszont egy veszteségmentes megoldás lehet.
@@ -258,11 +258,11 @@ How to organize my Fusion graph nodes if I want to change overlap order of two s
 MI:
 A mesterséges intelligencia ajánlása, hogy Switch nodeot használva, alakítsunk ki küönféle merge láncolatokat, és igény szerint váltsunk a kettő között. Ez egy ésszerű, általános megoldás, olyan esetekben is, amikor egymástól jelentősen különböző merge sorrendre is szükségünk van.
 
-![Javaslat, Switch node használatához](image/switchnode.png){width=480px}
+![Javaslat, Switch node használatához](image/switchnode.png){: width="480"}
 
 Mivel azonban csak az rviz nézetet szeretnénk több képernyő fölé lapolva is használni, erőforrás pazarló lenne feleslegesen olyan merge sorrendek felépítése, ami alig tér el az alapból használttól. Fordítsuk meg a sorrendet, és a rétegek effekt utáni kimeneteit kössük a Switch nodeba, ahol váltani akarunk, és a Switch kimenetét kössüg a Merge nodehoz. 
 
-![Fusion graph módosítása az átlapolás változtatásához](image/graph.png){width=720px}
+![Fusion graph módosítása az átlapolás változtatásához](image/graph.png){: width="720"}
 ***Ábra:** Fusion graph kiegészítése annak érdekében, hogy az eredeti merge sorrend ne jelentsen gondot az egymásra lapolásnál. Az eredeti merge sorrend okos megválasztásával elkerülhető, hogy túl sok patchelésre legyen szükség, és a gráf átláthatatlanná váljon.*
 
 ## Eredmény
@@ -272,5 +272,5 @@ A megoldási javaslatok összességében hasznosnak bizonyultak, fontosnak tarto
 
 Végezetül néhány képernyőkép a megvalósult elrendezésekből, a kész videón belül:
 
-![Elkészült videó screenshot 0](image/video0.png){width=480px} ![Elkészült videó screenshot 1](image/video1.png){width=480px} ![Elkészült videó screenshot 2](image/video2.png){width=480px}
-![Elkészült videó screenshot 3](image/video3.png){width=480px} ![Elkészült videó screenshot 4](image/video4.png){width=480px} ![Elkészült videó screenshot 5](image/video5.png){width=480px}
+![Elkészült videó screenshot 0](image/video0.png){: width="480"} ![Elkészült videó screenshot 1](image/video1.png){: width="480"} ![Elkészült videó screenshot 2](image/video2.png){: width="480"}
+![Elkészült videó screenshot 3](image/video3.png){: width="480"} ![Elkészült videó screenshot 4](image/video4.png){: width="480"} ![Elkészült videó screenshot 5](image/video5.png){: width="480"}
